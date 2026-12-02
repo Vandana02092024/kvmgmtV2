@@ -97,21 +97,28 @@ class MenuController extends Controller
      *
      * @return \Illuminate\Http\Response
      */
-    public function dashboard()
+    public function dashboard(Request $request, \App\Services\DashboardData $dashboard)
     {
+      $user = $request->user();
       $locationId = Session::get('location_id');
-      $locationIds = DB::table('user_locations')
-        ->join('locations', 'locations.id', '=', 'user_locations.location')
-        ->where('user_locations.user', \Auth::user()->id)
-        ->where('locations.status', '1')->pluck('locations.id')->all();
-      if (empty($locationIds) && $locationId) $locationIds = [$locationId];
-      $requestedLocation = request()->query('location_scope');
-      $dashboardIsCompany = !$requestedLocation || !in_array($requestedLocation, $locationIds);
-      if (!$dashboardIsCompany) $locationIds = [$requestedLocation];
-      $today = new \DateTimeImmutable('today');
-      $daysSinceSaturday = ((int) $today->format('w') + 1) % 7;
-      $weekStart = $today->modify('-'.$daysSinceSaturday.' days')->format('Y-m-d');
-      $weekEnd = (new \DateTimeImmutable($weekStart))->modify('+6 days')->format('Y-m-d');
+      $stores = DB::table('locations')->where('status', '1')
+        ->whereIn('id', DB::table('user_locations')->where('user', $user->id)->select('location'))
+        ->orderBy('location')->get();
+      $canViewCompany = in_array($user->role, ['Owner', 'Admin'], true);
+      [$dashboardIsCompany, $dashboardStore, $dashboardLocations] = $dashboard::scope(
+        $stores, $locationId, $request->query('location_scope'), $canViewCompany
+      );
+      $locationIds = $dashboardLocations->pluck('id')->all();
+      $weekDate = $request->query('week');
+      abort_unless($weekDate === null || is_string($weekDate), 422);
+      [$start, $end] = $dashboard::week($weekDate);
+      $weekStart = $start->format('Y-m-d');
+      $weekEnd = $end->format('Y-m-d');
+      $dashboardWorkspaceMatches = $dashboardStore && (string) $dashboardStore->id === (string) $locationId;
+      $modules = array_map('trim', explode(',', (string) $user->module_access));
+      $dashboardCanSeeSales = $canViewCompany || in_array('1', $modules, true);
+      $dashboardCanSeeLabor = $canViewCompany || in_array('2', $modules, true);
+      $data = compact('dashboardStore', 'dashboardLocations', 'dashboardWorkspaceMatches', 'canViewCompany', 'dashboardCanSeeSales', 'dashboardCanSeeLabor');
 
       $data['menus']=  MenuLocation::select(['menus.id','menus.name','menus.icon','menus.route'])->distinct()->join('menus', 'menus.id', '=', 'menu_locations.menu_id')
         ->join('locations', 'locations.id', '=', 'menu_locations.location_id')->whereIn('menu_locations.location_id',$locationIds)
@@ -124,53 +131,53 @@ class MenuController extends Controller
       // in their existing feature controllers and routes.
       $data['dashboardWeekStart'] = $weekStart;
       $data['dashboardWeekEnd'] = $weekEnd;
-      $data['dashboardCalendarWeek'] = $today->format('W');
-      $currentStoreWeek = DB::table('salesections')
-        ->whereIn('location_id', $locationIds)->where('nameDep', 'sale')
-        ->whereBetween('dataDate', [$weekStart, $weekEnd])
-        ->orderBy('dataDate', 'desc')->value('storeNo');
-      $data['dashboardStoreWeek'] = $currentStoreWeek;
-      $data['dashboardGrossSales'] = DB::table('salesections')
-        ->whereIn('location_id', $locationIds)->where('nameDep', 'sale')
-        ->whereBetween('dataDate', [$weekStart, $weekEnd])->sum('amount');
-
-      $netSales = $saleTax = 0;
-      foreach ($locationIds as $dashboardLocationId) {
-        if (function_exists('getNetSale')) $netSales += getNetSale($dashboardLocationId, $weekStart, $weekEnd);
-        if (function_exists('getSaleTax')) $saleTax += getSaleTax($dashboardLocationId, $weekStart, $weekEnd);
+      $data['dashboardCalendarWeek'] = $end->format('W');
+      $weekly = DB::table('salesections')->whereIn('location_id', $locationIds)->whereBetween('dataDate', [$weekStart, $weekEnd]);
+      $sales = (clone $weekly)->where('nameDep', 'sale')->where('amount', '<>', '');
+      $data['dashboardStoreWeek'] = $dashboardStore ? (clone $weekly)->where('storeNo', '>', 0)
+        ->orderByDesc('dataDate')->value('storeNo') : null;
+      $data['dashboardGrossSales'] = (clone $sales)->sum('amount');
+      $data['dashboardHasSales'] = (clone $sales)->exists();
+      $labor = $dashboardCanSeeLabor ? $dashboard->weeklyLabor($locationIds, $weekStart, $weekEnd) : [];
+      $coveredSales = (clone $weekly)->whereIn('location_id', array_keys($labor));
+      $receipts = (clone $coveredSales)->where('nameDep', 'rec')->groupBy('location_id')
+        ->selectRaw('location_id, SUM(amount) AS total')->pluck('total', 'location_id');
+      $tax = (clone $coveredSales)->where('nameDep', 'adj')->where('nameId', 9)->groupBy('location_id')
+        ->selectRaw('location_id, SUM(amount) AS total')->pluck('total', 'location_id');
+      $ratioSales = $ratioCost = $ratioStores = 0;
+      foreach ($labor as $storeId => $cost) {
+        $net = ($receipts[$storeId] ?? 0) - ($tax[$storeId] ?? 0);
+        if ($net <= 0) continue;
+        $ratioSales += $net;
+        $ratioCost += $cost;
+        $ratioStores++;
       }
-      $laborTotal = 0;
-      if (function_exists('getLaberRate')) {
-        foreach ($locationIds as $dashboardLocationId) {
-          $locationStoreWeek = DB::table('salesections')->where('location_id', $dashboardLocationId)
-            ->where('nameDep', 'sale')->whereBetween('dataDate', [$weekStart, $weekEnd])
-            ->orderBy('dataDate', 'desc')->value('storeNo');
-          if ($locationStoreWeek) $laborTotal += getLaberRate($dashboardLocationId, $locationStoreWeek);
-        }
-      }
-      $data['dashboardLaborTotal'] = $laborTotal;
-      $data['dashboardLaborRatio'] = ($netSales - $saleTax) > 0
-        ? ($laborTotal / ($netSales - $saleTax)) * 100
-        : 0;
+      $data['dashboardLaborTotal'] = array_sum($labor);
+      $data['dashboardLaborCoverage'] = count($labor);
+      $data['dashboardLaborRatioStores'] = $ratioStores;
+      $data['dashboardLaborRatio'] = $dashboardCanSeeSales && $ratioSales > 0 ? $ratioCost / $ratioSales * 100 : null;
+      $data['dashboardStoreTotals'] = (clone $sales)->groupBy('location_id')
+        ->selectRaw('location_id, SUM(amount) AS total')->pluck('total', 'location_id');
 
-      $data['dashboardOpenProblems'] = DB::table('customer_problems')
-        ->whereIn('location', $locationIds)->where('status', 'Not Resolved')->count();
-      $data['dashboardPendingClaims'] = DB::table('reimbursements')
+      $data['dashboardProblemsByStore'] = DB::table('customer_problems')
+        ->whereIn('location', $locationIds)->where('status', 'Not Resolved')
+        ->groupBy('location')->selectRaw('location, COUNT(*) AS total')->pluck('total', 'location');
+      $data['dashboardClaimsByStore'] = DB::table('reimbursements')
         ->whereIn('location_id', $locationIds)
         ->whereIn('status', ['Pending', 'Approved Pending', 'Approval Pending', 'Payment Pending'])
-        ->count();
+        ->groupBy('location_id')->selectRaw('location_id, COUNT(*) AS total')->pluck('total', 'location_id');
+      $data['dashboardOpenProblems'] = $data['dashboardProblemsByStore']->sum();
+      $data['dashboardPendingClaims'] = $data['dashboardClaimsByStore']->sum();
 
-      $dailySalesRows = DB::table('salesections')
+      $dailySalesRows = (clone $sales)
         ->select('dataDate', DB::raw('SUM(amount) as total'))
-        ->whereIn('location_id', $locationIds)->where('nameDep', 'sale')
-        ->whereBetween('dataDate', [$weekStart, $weekEnd])
         ->groupBy('dataDate')->get();
       $dailySales = [];
       for ($day = 0; $day < 7; $day++) {
         $date = (new \DateTimeImmutable($weekStart))->modify('+'.$day.' days');
         $dailySales[$date->format('Y-m-d')] = [
           'label' => $date->format('D'),
-          'amount' => 0,
+          'amount' => null,
         ];
       }
       foreach ($dailySalesRows as $dailySalesRow) {
@@ -186,25 +193,27 @@ class MenuController extends Controller
         ->select('sales.name', DB::raw('SUM(salesections.amount) as amount'))
         ->whereIn('salesections.location_id', $locationIds)->where('salesections.nameDep', 'sale')
         ->whereBetween('salesections.dataDate', [$weekStart, $weekEnd])
+        ->where('salesections.amount', '<>', '')
         ->groupBy('sales.id', 'sales.name')->orderBy('amount', 'desc')->limit(4)->get();
 
-      $data['dashboardPayrollHistory'] = DB::table('laborheadersections')
-        ->select('start_week', 'end_week', 'start_date', 'end_date', 'total_amount')
-        ->whereIn('location_id', $locationIds)->orderBy('start_week', 'desc')->limit(4)->get();
+      $data['dashboardPayrollHistory'] = $dashboardCanSeeLabor ? DB::table('laborheadersections')
+        ->whereIn('location_id', $locationIds)->where('end_date', '<=', $weekEnd)
+        ->selectRaw('start_date, end_date, SUM(total_amount) AS total_amount, COUNT(DISTINCT location_id) AS store_count')
+        ->groupBy('start_date', 'end_date')->orderByDesc('end_date')->orderByDesc('start_date')->limit(4)
+        ->get()->reverse()->values() : collect();
       $data['dashboardRecentProblems'] = DB::table('customer_problems')
         ->join('locations', 'locations.id', '=', 'customer_problems.location')
         ->select('customer_problems.id', 'customer_problems.location as location_id', 'locations.location as locationName', 'locations.location_code as locationCode', 'customer_problems.customer_name', 'customer_problems.customer_last_name', 'customer_problems.problem', 'customer_problems.status', 'customer_problems.filled_date', 'customer_problems.created_at')
         ->whereIn('customer_problems.location', $locationIds)->orderBy('customer_problems.created_at', 'desc')->limit(4)->get();
       $data['dashboardSalesHistory'] = DB::table('salesections')
         ->join('locations', 'locations.id', '=', 'salesections.location_id')
-        ->select('salesections.location_id', 'locations.location as locationName', 'salesections.storeNo', DB::raw('MAX(salesections.dataDate) as dataDate'), DB::raw('SUM(salesections.amount) as amount'))
+        ->select('salesections.location_id', 'locations.location as locationName', 'salesections.storeNo', DB::raw('MAX(salesections.dataDate) as dataDate'), DB::raw('MAX(salesections.id) as recordId'), DB::raw('SUM(salesections.amount) as amount'))
         ->whereIn('salesections.location_id', $locationIds)->where('salesections.nameDep', 'sale')
         ->groupBy('salesections.location_id', 'locations.location', 'salesections.storeNo', DB::raw('DATE_SUB(salesections.dataDate, INTERVAL MOD(DAYOFWEEK(salesections.dataDate), 7) DAY)'))
-        ->orderBy('dataDate', 'desc')->limit(4)->get();
+        ->where('salesections.dataDate', '<=', $weekEnd)->orderBy('dataDate', 'desc')->limit(4)->get();
 
       $data['dashboardLocationCount'] = count($locationIds);
       $data['dashboardIsCompany'] = $dashboardIsCompany;
-      $data['dashboardLocations'] = DB::table('locations')->whereIn('id', $locationIds)->orderBy('location')->get();
 
 
         return view('home',$data);

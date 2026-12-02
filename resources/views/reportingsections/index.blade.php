@@ -2,16 +2,9 @@
 
 @section('content')
  <!-- <link media="all" type="text/css" rel="stylesheet" href="https://kvmgmt.com/plugins/datatable/dataTables.bootstrap.min.css"> -->
-<link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/1.10.19/css/jquery.dataTables.min.css">
-<script type="text/javascript" src="https://cdn.datatables.net/1.10.19/js/jquery.dataTables.min.js"></script>
-<script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.10.6/moment.min.js"></script>
-<script type="text/javascript" src="https://www.gstatic.com/charts/loader.js"></script>
 <!-- <link rel="stylesheet" type="text/css" href="https://cdnjs.cloudflare.com/ajax/libs jqueryui/1.12.1/jquery-ui.css"> -->
-<link rel="stylesheet" type="text/css" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-datetimepicker/4.17.47/css/bootstrap-datetimepicker.css">
-<script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-datetimepicker/4.17.47/js/bootstrap-datetimepicker.min.js"></script>
 <!-- <script src="http://ajax.googleapis.com/ajax/libs/jquery/1.10.2/jquery.min.js"></script> -->
 <script type="text/javascript" src="{{ asset('js/bootstrap-multiselect.js') }}"></script>
-<link type="text/css" rel="stylesheet" href="https://cdn.datatables.net/buttons/1.5.6/css/buttons.dataTables.min.css">
 <link rel="stylesheet" href="{{ asset('css/bootstrap-multiselect.css') }}" type="text/css">
 <style>
   html, body {
@@ -25,25 +18,6 @@
 #chartdiv {
     width: 100%;
     height: 100%;
-}
-span.multiselect-native-select {
-    position: relative;
-    width: 100%;
-    display: block;
-    text-align: left;
-}button.multiselect.dropdown-toggle.btn.btn-default{
-  width: 100%;
-  text-align: left;
-  overflow: hidden;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  min-height: 42px;
-  white-space: nowrap;
-}
-.btn-group {
-    width: 100%;
-    position: relative;
 }
  td.details-control {
     background: url('img/details_open.png') no-repeat center center;
@@ -69,7 +43,7 @@ table.dataTable thead .sorting_asc, .sorting_desc, .sorting {
 
  </style>
 
-<section id="dashboard-page" class="wrap">
+<section id="dashboard-page" class="wrap kv-report-page">
 	<div class="container-fluid">
 		<div class="row">
 			<div class="col-sm-12">
@@ -77,7 +51,7 @@ table.dataTable thead .sorting_asc, .sorting_desc, .sorting {
 					<h3 class="heading">
 						<span class="kv-hero-title"><i class="fa fa-bar-chart"></i><span>Reports &amp; Analytics</span></span>
 						<span class="kv-report-actions">
-							<a class="v-btn v-btn-primary kv-report-primary-action" id="print_data" href="{{'#'}}">PDF REPORT</a>
+							<a class="v-btn v-btn-primary kv-report-primary-action" id="print_data" href="{{'#'}}">Print / PDF</a>
 							<!-- <a class="v-btn v-btn-primary kv-report-secondary-action" href="{{ url('/dashboard') }}">MENU</a> -->
 						</span>
 					</h3>
@@ -88,19 +62,20 @@ table.dataTable thead .sorting_asc, .sorting_desc, .sorting {
 			<div class="col-md-12 top-filter">
 				<div class="widget">
 					<div class="widget-content">
+						<form id="report-filters" data-base-url="{{ url('/') }}" novalidate>
+							@csrf
 						<ul class="inline filter-list">
 							<li class="filter-item">
-								{{ csrf_field() }}
-								<label>Start Date</label>
-								<input type="text" name="" class="form-control filter-sm" value="<?php echo date('m-d-Y',strtotime('-30 days'));?>" autocomplete="off" id="weeklyDatePicker" name="datepick" placeholder=" From ">
+								<label for="weeklyDatePicker">Start Date</label>
+								<input type="text" class="form-control filter-sm" value="{{ $reportStart }}" autocomplete="off" id="weeklyDatePicker" placeholder="MM-DD-YYYY">
 							</li>
 							<li class="filter-item">
-								<label>End Date</label>
-								<input type="text" name="" class="form-control filter-sm"   value="<?php echo date('m-d-Y');?>" autocomplete="off" id="weeklyDatePicker1" name="datepick" placeholder=" To ">
+								<label for="weeklyDatePicker1">End Date</label>
+								<input type="text" class="form-control filter-sm" value="{{ $reportEnd }}" autocomplete="off" id="weeklyDatePicker1" placeholder="MM-DD-YYYY">
 							</li>
 							<li class="filter-item">
-								<label>Sort By</label>
-								<select class="form-control filter-sm" id="sort-by" onchange="abc(this.value);">
+								<label for="sort-by">Sort By</label>
+								<select class="form-control filter-sm" id="sort-by">
 									<option value="">Select</option>
 									<?php
 									$selected = '';
@@ -112,7 +87,7 @@ table.dataTable thead .sorting_asc, .sorting_desc, .sorting {
 								</select>
 							</li>
 							<li class="filter-item">
-								<label>Location</label>
+								<label for="loc">Location</label>
 								<select class="form-control multi-dropdown filter-sm" id="loc" multiple="multiple">
 									<!-- <option value=''>Select Location</option> -->
 									<?php
@@ -126,7 +101,7 @@ table.dataTable thead .sorting_asc, .sorting_desc, .sorting {
 								</select>
 							</li>
 							<li class="filter-item">
-								<label>Sales</label>
+								<label for="sales">Sales</label>
 								<select class="form-control multi-dropdown" id="sales" multiple="multiple">
 									<!-- <option value=''>Select Sales</option> -->
 									<?php foreach($sales as $k=>$v){ ?>
@@ -136,7 +111,7 @@ table.dataTable thead .sorting_asc, .sorting_desc, .sorting {
 								</select>
 							</li>
 							<li class="filter-item">
-								<label>Discounts</label>
+								<label for="discount">Discounts</label>
 								<select class="form-control multi-dropdown" id="discount" multiple="multiple">
 								<!-- 	<option value=''>Select Discounts</option> -->
 									<?php foreach($discount as $k=>$v){ ?>
@@ -146,7 +121,7 @@ table.dataTable thead .sorting_asc, .sorting_desc, .sorting {
 								</select>
 							</li>
 							<li class="filter-item">
-								<label>Adjustments</label>
+								<label for="adjustment">Adjustments</label>
 								<select class="form-control multi-dropdown" id="adjustment" multiple="multiple">
 									<!-- <option value=''>Select Adjustment</option> -->
 									<?php foreach($adjustment as $k=>$v){ ?>
@@ -156,7 +131,7 @@ table.dataTable thead .sorting_asc, .sorting_desc, .sorting {
 								</select>
 							</li>
 							<li class="filter-item">
-								<label>Receipts</label>
+								<label for="receipt">Receipts</label>
 								<select class="form-control multi-dropdown" id="receipt" multiple="multiple">
 									<!-- <option value=''>Select Receipt</option> -->
 									<?php foreach($receipt as $k=>$v){ ?>
@@ -166,7 +141,7 @@ table.dataTable thead .sorting_asc, .sorting_desc, .sorting {
 								</select>
 							</li>
 							<li class="filter-item">
-								<label>Data By</label>
+								<label for="sort-by1">Data By</label>
 								<select class="form-control filter-sm" id="sort-by1">
 									<option value="">Select</option>
 									<?php
@@ -179,7 +154,7 @@ table.dataTable thead .sorting_asc, .sorting_desc, .sorting {
 								</select>
 							</li>
 							<!-- <li class="filter-item">
-								<label>Data By</label>
+								<label for="sort-by1">Data By</label>
 								  <div class="radio" id="sort-by1">
 									<?php
 									$checked = '';
@@ -188,10 +163,12 @@ table.dataTable thead .sorting_asc, .sorting_desc, .sorting {
 									<?php } ?>
 								</div>
 							</li> -->
-							<li class="filter-item">
-								<input class="v-btn v-btn-primary " type="submit" name="submit" id="submit_alert" value="Submit">
-							</li>
 						</ul>
+						<div class="kv-report-filter-actions">
+							<p id="report-status" role="status" aria-live="polite"></p>
+							<button type="submit" id="submit_alert" class="kv-report-submit">Apply filters</button>
+						</div>
+						</form>
 
 					</div>
 				</div>
@@ -211,28 +188,55 @@ table.dataTable thead .sorting_asc, .sorting_desc, .sorting {
     margin-bottom: 15px;}
 	.stats p{    font-size: 11px;
     color: #272727;}
-	.filter-list{display: inline-block;}
-	.filter-list .filter-item{display: inline-block; padding:0 9px; border-right: 1px solid #eee; margin-bottom: 5px;}
-	.filter-list .filter-item:last-child{padding-right: 0; border-right: 0;}
-	.filter-list .filter-item .filter-sm{width: 100px;}
-	/* Keep the filter dropdown menus outside the widget's clipping boundary. */
+	/* Keep menus above report results, with no clipping by the filter card. */
 	.top-filter { position: relative; z-index: 30; }
-	.top-filter .widget { position: relative; overflow: visible !important; }
-	.top-filter .widget-content { overflow: visible !important; }
+	.top-filter .widget, .top-filter .widget-content { overflow: visible !important; }
+	.top-filter .filter-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 145px), 1fr)); align-items: end; gap: 10px 12px; padding: 0; margin: 0; }
+	.top-filter .filter-list > .filter-item { min-width: 0; padding: 0; margin: 0; border: 0; }
+	.top-filter .filter-item > label { display: block; margin-bottom: 4px; }
+	.top-filter .filter-item > .form-control,
 	.top-filter .multiselect-native-select,
-	.top-filter .multiselect-native-select .btn-group { position: relative; }
-	.multiselect{max-width: 130px!important; min-width: 130px!important;}
-	.top-filter .filter-list .filter-item .multiselect-native-select,
-	.top-filter .filter-list .filter-item .multiselect-native-select .btn-group { width: 156px; }
-	.top-filter button.multiselect { width: 156px!important; min-width: 156px!important; max-width: 156px!important; }
-	.top-filter .multiselect-selected-text { display: inline-block; min-width: 0; max-width: calc(100% - 22px); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-	.top-filter button.multiselect .caret { flex: 0 0 auto; margin-left: 8px; }
-	.top-filter .multiselect-container { z-index: 2000; min-width: 100%; max-width: 320px; max-height: 300px; overflow-x: hidden; overflow-y: auto; }
-	@media (max-width: 900px) {
-		.top-filter .filter-list .filter-item .multiselect-native-select,
-		.top-filter .filter-list .filter-item .multiselect-native-select .btn-group { width: 32vw; max-width: 156px; min-width: 110px; }
-		.top-filter button.multiselect { width: 32vw!important; min-width: 110px!important; max-width: 156px!important; }
-	}
+	.top-filter .multiselect-native-select .btn-group { display: block; width: 100%; min-width: 0; }
+	.top-filter .filter-item > .form-control,
+	.top-filter button.multiselect { min-height: 38px; border: 1px solid #aebfd3; border-radius: 6px; color: #18314f; background: #fff; box-shadow: none; font-size: 12px; }
+	.top-filter button.multiselect { display: flex; float: none; align-items: center; justify-content: space-between; gap: 8px; text-align: left; }
+	.top-filter button.multiselect:hover, .top-filter .open > button.multiselect { border-color: #5279a5; color: #18314f; background: #f0f5fb; }
+	.top-filter .multiselect-selected-text { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+	.top-filter button.multiselect .caret { flex: 0 0 auto; }
+	.top-filter .multiselect-container { z-index: 40; right: 0; left: 0; min-width: 0; width: 100%; margin-top: 4px; padding: 4px; overflow-x: hidden; overflow-y: auto; border: 1px solid #aebfd3; border-radius: 6px; background: #fff; box-shadow: 0 8px 22px rgba(14,32,55,.18); }
+	.top-filter .multiselect-container > li > a { padding: 0; border-radius: 4px; color: #18314f; background: #fff; white-space: normal; }
+	.top-filter .multiselect-container > li > a > label.checkbox { display: flex; align-items: flex-start; gap: 7px; height: auto; padding: 7px 6px !important; color: inherit; font-size: 12px; line-height: 1.4; overflow-wrap: anywhere; }
+	.top-filter .multiselect-container > li > a > label > input[type=checkbox] { position: static; flex: 0 0 auto; margin: 2px 0 0; accent-color: #17467c; }
+	.top-filter .multiselect-container > li > a:hover,
+	.top-filter .multiselect-container > li > a:focus { color: #18314f; background: #edf3fa; }
+	.top-filter .multiselect-container > li.active > a,
+	.top-filter .multiselect-container > li.kv-report-option-selected > a,
+	.top-filter .multiselect-container > li.multiselect-all > a:has(input:checked) { color: #153b68; background: #dcecff; font-weight: 700; }
+	.top-filter .multiselect-container > li.kv-report-option-selected > a > label.checkbox { font-weight: inherit; }
+	.top-filter .multiselect-container > li > a:focus-visible,
+	.top-filter button.multiselect:focus-visible { outline: 2px solid #2863a5; outline-offset: -2px; }
+	.top-filter .multiselect-filter { position: sticky; top: -4px; z-index: 1; padding: 3px 0 5px; background: #fff; }
+	.top-filter .multiselect-filter .input-group { display: flex; align-items: stretch; width: 100%; margin: 0; }
+	.top-filter .multiselect-filter .input-group-addon,
+	.top-filter .multiselect-filter .input-group-btn { display: flex; flex: 0 0 auto; width: auto; align-items: center; }
+	.top-filter .multiselect-filter .input-group-addon,
+	.top-filter .multiselect-filter .multiselect-clear-filter { padding: 5px 6px; }
+	.top-filter .multiselect-filter .multiselect-search { flex: 1 1 0; width: 0; min-width: 0; padding: 5px 6px; color: #18314f; }
+	.kv-report-filter-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 10px 16px; margin-top: 14px; padding-top: 12px; border-top: 1px solid #e3eaf2; }
+	#report-status { flex: 1 1 180px; margin: 0; font-size: 12px; color: #425c79; }
+	#report-status[data-state="error"] { color: #9d2525; }
+	.kv-report-submit { min-height: 38px; padding: 8px 18px; border: 1px solid #193d66; border-radius: 6px; background: #193d66; color: #fff; font-size: 12px; font-weight: 700; }
+	.kv-report-submit:hover { background: #24537f; }
+	.kv-report-submit:disabled { opacity: .7; cursor: wait; }
+	.kv-report-submit:focus-visible, .kv-report-detail-toggle:focus-visible { outline: 2px solid #2863a5; outline-offset: 2px; }
+	.kv-report-page .widget-header h4 { margin: 0; color: #183653; font-size: 15px; }
+	.kv-report-table-scroll, .kv-report-page #report_data { overflow-x: auto; }
+	.kv-report-page #current_date { min-width: 405px; margin: 0; }
+	.kv-report-table td, .kv-report-table th, .kv-report-detail-table td, .kv-report-detail-table th { white-space: nowrap; }
+	.kv-report-detail-toggle { min-width: 26px; min-height: 26px; border: 1px solid #aebfd3; border-radius: 5px; background: #edf3fa; color: #183653; font-weight: 700; }
+	.kv-report-empty { padding: 24px 16px; color: #425c79; font-size: 13px; }
+	#myModal.kv-report-flow-modal { z-index: 1300; }
+	.ui-datepicker { z-index: 1201 !important; }
 	#chartdiv-pre {width: 100%; height: 300px;}
 	#chartdiv-month {width: 100%;height: 300px;}
 	#linechart-test1 {width: 100%; height: 300px;}
@@ -244,7 +248,7 @@ table.dataTable thead .sorting_asc, .sorting_desc, .sorting {
 			<div class="col-md-12">
 				<div class="widget">
 					<div class="widget-header" style="padding-bottom: 0">
-						<h4 class="">Reporting Data Chart</h4>
+						<h4 id="report-overview-title">Amounts by category and location</h4>
 					</div>
 					<div class="widget-content"  style=" padding: 0;">
 						<div id="chartdiv" style="height:300px;width: 100%;"></div>
@@ -258,14 +262,10 @@ table.dataTable thead .sorting_asc, .sorting_desc, .sorting {
 		<div class="row">
       <div class="col-md-12">
         <div class="widget">
-          <div class="widget-content" style="min-height: 300px;">
-            <div class="responsive-table" id="report_data">
-              <table id="example" class="display nowrap" style="width:100%">
-                    <thead  id="table_thead">
-
-                    </thead>
-                </table>
-            </div>
+          <div class="widget-header"><h4>Report results</h4></div>
+          <div class="widget-content">
+            <p class="text-muted">Each row shows sales totals by location. Expand a row for the category breakdown.</p>
+            <div class="responsive-table" id="report_data"><p class="kv-report-empty">Select filters to view results.</p></div>
           </div>
         </div>
       </div>
@@ -274,11 +274,11 @@ table.dataTable thead .sorting_asc, .sorting_desc, .sorting {
 			<div class="col-md-6">
 				<div class="widget">
 					<div class="widget-header" style="padding-bottom: 10px;">
-						<h4 class="">Current Reporting Data - <span style="font-size: 14px;">{{ session()->get('locationName') }}</span>
+						<h4 class="">Current Reporting Data - <span style="font-size: 14px;">{{ $locationName }}</span>
 						</h4>
 					</div>
 					<div class="widget-content"  style=" padding: 0;">
-						<div style="height:190px;width: 100%;">
+						<div class="kv-report-table-scroll">
 							<table id="current_date" class="table display nowrap" style="width:100%; border: 1px solid #fff;">
 
 								@foreach($currentData as $key=>$val)
@@ -287,7 +287,7 @@ table.dataTable thead .sorting_asc, .sorting_desc, .sorting {
 								@foreach($preYear as $key3=>$val3)
 								<tr style="background: #ddd" class="cur_data">
 									<th></th>
-									<th>Today<br>(<?php echo date("m/Y") ?>)</th>
+									<th>Today<br>(<?php echo date("m/d/Y") ?>)</th>
 									<th>Current<br>Month<br>(<?php echo date("m/Y") ?>)</th>
 									<th>Current<br>Year<br>(<?php echo date("Y") ?>)</th>
 									<th>Previous<br>Year<br>(<?php echo date("Y",strtotime("-1 year")) ?>)</th>
@@ -315,7 +315,7 @@ table.dataTable thead .sorting_asc, .sorting_desc, .sorting {
 								</tr>
 
 								<tr>
-									<td class="cur_td"><b>Net Sales</b></td>
+									<td class="cur_td"><b>Receipts</b></td>
 									<td>${{$val->rec_sales}}</td>
 									<td>${{$val1->rec_sales}}</td>
 									<td>${{$val2->rec_sales}}</td>
@@ -337,7 +337,7 @@ table.dataTable thead .sorting_asc, .sorting_desc, .sorting {
 					<div class="col-md-12">
 						<h4 class="stats-row" style="float: left;">Last Week - Total Amount</h4>
 						<div style="float: right; font-size: 20px;">
-						<span style="font-size: 14px;">Flow Chart - </span><a href="#" class="chart-icon" style="color: #f6c622;" data-toggle="modal" data-target="#myModal"><i class="fa fa-line-chart" aria-hidden="true"></i></a>
+						<span style="font-size: 14px;">Flow Chart - </span><a href="#myModal" class="chart-icon" aria-label="View weekly and monthly flow charts" data-toggle="modal" data-target="#myModal"><i class="fa fa-line-chart" aria-hidden="true"></i></a>
 						</div>
 					</div>
 				</div>
@@ -364,7 +364,7 @@ table.dataTable thead .sorting_asc, .sorting_desc, .sorting {
 					</div>
 					<div class="col-md-3">
 						<div class="stats">
-							<h4>Net Sales</h4>
+							<h4>Receipts</h4>
 							<p>${{$val3->rec_sales}}</p>
 						</div>
 					</div>
@@ -397,7 +397,7 @@ table.dataTable thead .sorting_asc, .sorting_desc, .sorting {
 					</div>
 					<div class="col-md-3">
 						<div class="stats">
-							<h4>Net Sales</h4>
+							<h4>Receipts</h4>
 							<p>${{$val4->rec_sales}}</p>
 						</div>
 					</div>
@@ -405,13 +405,13 @@ table.dataTable thead .sorting_asc, .sorting_desc, .sorting {
 				</div>
 				<div>
 				<!-- <a href="#" data-toggle="modal" data-target="#myModal"><i class="fa fa-line-chart" aria-hidden="true"></i></a> -->
-				<div class="modal fade" id="myModal" role="dialog">
+				<div class="modal fade kv-report-flow-modal" id="myModal" role="dialog" aria-labelledby="report-flow-title">
     				<div class="modal-dialog modal-lg">
     					 <div class="modal-content">
     					 	<div class="modal-header">
 					          <button type="button" class="close" data-dismiss="modal">&times;</button>
-					          <h4 class="modal-title">Month & Week - Flow Chart</h4>
-					          <span style="font-size: 14px;">{{ session()->get('locationName') }}</span>
+					          <h4 class="modal-title" id="report-flow-title">Monthly and weekly flow charts</h4>
+					          <span style="font-size: 14px;">{{ $locationName }}</span>
 					        </div>
 					        <div class="modal-body">
 					        	<div class="container-fluid">
@@ -441,7 +441,7 @@ table.dataTable thead .sorting_asc, .sorting_desc, .sorting {
 
 				<div class="widget">
 					<div class="widget-header">
-						<h4><span id="dynCont"></span>Total Sales by Location </h4>
+						<h4>Sales amount by location</h4>
 					</div>
 					<div class="widget-content">
 						<div id="linechart-test1">	</div>
@@ -456,7 +456,7 @@ table.dataTable thead .sorting_asc, .sorting_desc, .sorting {
 			<div class="col-md-6">
 				<div class="widget">
 					<div class="widget-header">
-				<h4>Total Units by Location</h4>
+				<h4>Sales units by location</h4>
 				</div>
 				<div class="widget-content">
 						<div id="linechart-test2"></div>
@@ -466,26 +466,21 @@ table.dataTable thead .sorting_asc, .sorting_desc, .sorting {
 		</div>
 	</div>
 </section>
-<script src="https://www.amcharts.com/lib/3/amcharts.js"></script>
-<script src="https://www.amcharts.com/lib/3/serial.js"></script>
-<script src="https://www.amcharts.com/lib/3/themes/none.js"></script>
-<script src="https://cdn.datatables.net/buttons/1.5.6/js/dataTables.buttons.min.js"></script>
-<script src="https://cdn.datatables.net/buttons/1.5.6/js/buttons.flash.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.1.3/jszip.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.1.53/pdfmake.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.1.53/vfs_fonts.js"></script>
-<script src="https://cdn.datatables.net/buttons/1.5.6/js/buttons.html5.min.js"></script>
+<script src="{{ asset('plugins/amchart/amcharts.js') }}"></script>
+<script src="{{ asset('plugins/amchart/serial.js') }}"></script>
+<script src="{{ asset('plugins/amchart/light.js') }}"></script>
 <script type="text/javascript">
 $(function () {
     // Initialize the multi-select dropdown independently from optional datepicker
     // plugins so a missing datepicker CDN cannot leave native list boxes visible.
     if ($.fn.multiselect) {
-        $('.multi-dropdown').multiselect({
+        $('.top-filter .multi-dropdown').multiselect({
             includeSelectAllOption: true,
             selectAllText: ' Select All',
             enableFiltering: true,
             enableCaseInsensitiveFiltering: true,
             maxHeight: 300,
+            selectedClass: 'kv-report-option-selected',
             buttonWidth: '100%',
             numberDisplayed: 1,
             nonSelectedText: 'Choose options',
@@ -493,193 +488,25 @@ $(function () {
             allSelectedText: 'All selected'
         });
     }
-    if ($.fn.datetimepicker) {
-        $('#weeklyDatePicker').datetimepicker({ format: 'MM-DD-YYYY' });
-        $('#weeklyDatePicker1').datetimepicker({ format: 'MM-DD-YYYY' });
+    if ($.fn.datepicker) {
+        $('#weeklyDatePicker, #weeklyDatePicker1').datepicker({ dateFormat: 'mm-dd-yy' });
     }
 });
-// function fetch_data(fetchLink){
-// }
-	$(document).ready(function() {
-		var strDate = $('#weeklyDatePicker').val();
-		var endDate = $('#weeklyDatePicker1').val();
-		var sortBy = $('#sort-by').val();
-		var sortBy1 = $('#sort-by1').val();
-		if(sortBy1==2){
-			var sign = '';
-		}
-		else{
-			var sign = '$';
-		}
-		// var locationGroupBy = $('#location-group-by').val();
-		var location = ($('#loc').val()).toString()?($('#loc').val()).toString():0;
-		var sale = ($('#sales').val()).toString()?($('#sales').val()).toString():0;
-		var discount = ($('#discount').val()).toString()?($('#discount').val()).toString():0;
-		var adjustment = ($('#adjustment').val()).toString()?($('#adjustment').val()).toString():0;
-		var receipt = ($('#receipt').val()).toString()?($('#receipt').val()).toString():0;
-
-		var url =  "{{ url('/') }}/reportingsections/printReportData/"+strDate+"/"+endDate+"/"+sortBy+"/"+sortBy1+"/"+location+"/"+sale+"/"+discount+"/"+adjustment+"/"+receipt;
-		// var val =  "{{ url('/') }}/viewReportingData/"+strDate+"/"+endDate+"/"+sortBy+"/"+location+"/"+sale+"/"+discount+"/"+adjustment+"/"+receipt;
-		// fetch_data(val);
-    	// Add event listener for opening and closing details
-    	// $.fn.DataTable.ext.pager.numbers_length = 5;
-    	// $('button.multiselect').addClass('form-control');
-    	$.ajax({
-			type:       "POST",
-			dataType:   "json",
-			url:        "{{ url('/') }}/chartData",
-			context: document.body,
-			global: false,
-			async: true,
-       		data: { strDate : strDate, endDate : endDate, sortBy : sortBy, sortBy1 : sortBy1, location : location, sale : sale, dis : discount, adj : adjustment, rec : receipt },
-        success: function (response) {
-        	var graphdata= response['graph_data'];
-        	var graphs= response['graphs'];
-        	// $("#report_data").html(response['table_data']);
-
-        	chart(graphdata,graphs,sign);
-        },
-        error: function (response) {
+$(function () {
+    var modal = $('#myModal').appendTo(document.body);
+    var flowCharts;
+    modal.on('shown.bs.modal', function () {
+        if (!window.AmCharts) {
+            $('#chartdiv-pre, #chartdiv-month').text('Charts could not load. Refresh the page to retry.');
+            return;
         }
-});
-    	var _token = $('input[name="_token"]').val();
-    	$.ajax({
-			type:       "post",
-			dataType:   "html",
-			url:        "{{ url('/') }}/viewReportingData",
-       		data: { strDate : strDate, endDate : endDate, sortBy : sortBy, sortBy1 : sortBy1, location : location, sale : sale, dis : discount, adj : adjustment, rec : receipt, _token : _token },
-        success: function (response) {
-        	$("#report_data").html(response);
-        console.log(response,'+++++');
-        },
-        error: function (response) {
+        if (flowCharts) {
+            flowCharts.forEach(function (chart) { chart.invalidateSize(); });
+            return;
         }
-    });
-    	    	var _token = $('input[name="_token"]').val();
-    	$.ajax({
-			type:       "POST",
-			dataType:   "json",
-			url:        "{{ url('/') }}/linechartData",
-			context: document.body,
-			global: false,
-			async: true,
-       		data: { strDate : strDate, endDate : endDate, sortBy : sortBy, sortBy1 : sortBy1, location : location, sale : sale, dis : discount, adj : adjustment, rec : receipt, _token : _token },
-        success: function (response) {
-        	var result1= response['result'];
-        	var graphline1= response['graphline'];
-        	// $("#report_data").html(response['table_data']);
-
-
-        	chartline(result1,graphline1);
-        },
-        error: function (response) {
-
-        }
-});
-    			var _token = $('input[name="_token"]').val();
-    	$.ajax({
-			type:       "POST",
-			dataType:   "json",
-			url:        "{{ url('/') }}/linechartUnit",
-			context: document.body,
-			global: false,
-			async: true,
-       		data: { strDate : strDate, endDate : endDate, sortBy : sortBy, location : location, sale : sale, _token : _token },
-        success: function (response) {
-        	var result2= response['result'];
-        	var graphUnit2= response['graphUnit'];
-        	// $("#report_data").html(response['table_data']);
-
-
-        	chartUnit(result2,graphUnit2);
-        },
-        error: function (response) {
-
-        }
-});
-function abc(val)
-{
-	//alert('well'+val);
-	if(val==0)
-		val = 'Daily';
-	if(val==1)
-	val = 'Weekly';
-	if(val==2)
-	val = 'Monthly';
-	if(val==3)
-	val = 'Yearly';
-	$('#dynCont').html(val+' ');
-}
-});
-
-//print
-
-	$("#print_data").click(function () {
-// function genratePdf() {
-		var strDate = $('#weeklyDatePicker').val();
-		var endDate = $('#weeklyDatePicker1').val();
-		var sortBy = $('#sort-by').val();
-		var sortBy1 = $('#sort-by1').val();
-		if(sortBy1==2){
-			var sign = '';
-		}
-		else{
-			var sign = '$';
-		}
-		// var locationGroupBy = $('#location-group-by').val();
-		var location = ($('#loc').val()).toString()?($('#loc').val()).toString():0;
-		var sale = ($('#sales').val()).toString()?($('#sales').val()).toString():0;
-		var discount = ($('#discount').val()).toString()?($('#discount').val()).toString():0;
-		var adjustment = ($('#adjustment').val()).toString()?($('#adjustment').val()).toString():0;
-		var receipt = ($('#receipt').val()).toString()?($('#receipt').val()).toString():0;
-
-    	 var url =  "{{ url('/') }}/reportingsections/printReportData/"+strDate+"/"+endDate+"/"+sortBy+"/"+sortBy1+"/"+location+"/"+sale+"/"+discount+"/"+adjustment+"/"+receipt;
-
-			$("#print_data").attr("href",url);
-    	 // console.log(url);
-		 // fetch_data(val);
-});
-	//print
-function chart(graphdata,graphs,sign) {
-		var chart = AmCharts.makeChart("chartdiv", {
-			"legend": {
-			    "useGraphSettings": true,
-			    "position": "top"
-			  },
-			  "type": "serial",
-			     "theme": "none",
-			  "categoryField": "department",
-			  "rotate": false,
-			  "startDuration": 1,
-			  "categoryAxis": {
-			    "gridPosition": "start",
-			    "position": "left"
-			  },
-			  "trendLines": [],
-			  "graphs":graphs,
-			  "guides": [],
-			  "valueAxes": [
-			    {
-			      "id": "ValueAxis-1",
-			      "position": "top",
-			      "axisAlpha": 0,
-			      "unitPosition": "left",
-			      "unit": sign
-
-			    }
-			  ],
-			  "allLabels": [],
-			  "balloon": {},
-			  "titles": [],
-			  "dataProvider": graphdata,
-			    "export": {
-			      "enabled": true
-			     }
-			});
-}
-var chart1 = AmCharts.makeChart("chartdiv-pre", {
+var weeklyChart = AmCharts.makeChart("chartdiv-pre", {
 	"type": "serial",
-     "theme": "none",
+     "theme": "light",
 	"categoryField": "dept",
 	"rotate": true,
 	"startDuration": 1,
@@ -727,7 +554,7 @@ var chart1 = AmCharts.makeChart("chartdiv-pre", {
 			"amount": "{{str_replace(',','',$val3->adj_sales)}}"
 		},
 		{
-			"dept": 'Net Sales',
+			"dept": 'Receipts',
 			"amount": "{{str_replace(',','',$val3->rec_sales)}}"
 		}
 	],
@@ -736,9 +563,9 @@ var chart1 = AmCharts.makeChart("chartdiv-pre", {
      }
 
 });
-var chart2 = AmCharts.makeChart("chartdiv-month", {
+var monthlyChart = AmCharts.makeChart("chartdiv-month", {
 	"type": "serial",
-     "theme": "none",
+     "theme": "light",
 	"categoryField": "dept",
 	"rotate": true,
 	"startDuration": 1,
@@ -787,7 +614,7 @@ var chart2 = AmCharts.makeChart("chartdiv-month", {
 			"amount": "{{str_replace(',','',$val4->adj_sales)}}"
 		},
 		{
-			"dept": 'Net Sales',
+			"dept": 'Receipts',
 			"amount": "{{str_replace(',','',$val4->rec_sales)}}"
 		}
 	],
@@ -795,200 +622,18 @@ var chart2 = AmCharts.makeChart("chartdiv-month", {
     	"enabled": true
      }
 });
-function chartline(result1,graphline1) {
-	var chart3 = AmCharts.makeChart("linechart-test1", {
 
-        "type": "serial",
-        "theme": "none",
-        "pathToImages": "http://www.amcharts.com/lib/3/images/",
-        "dataDateFormat": "YYYY-MM-DD",
-        "valueAxes": [{
-            "id":"v1",
-            "axisAlpha": 0,
-            "position": "left",
-			  "unitPosition": "left",
-			      "unit": "$"
-        }],
-        "graphs": graphline1,
-
-
-        "chartCursor": {
-            "cursorPosition": "mouse",
-            "pan": true,
-             "valueLineEnabled":true,
-             "valueLineBalloonEnabled":true
-        },
-        "categoryField": "sortBy",
-        "categoryAxis": {
-            "parseDates": false,
-            "dashLength": 1,
-            "minorGridEnabled": true,
-            "position": "top"
-        },
-        exportConfig:{
-          menuRight: '20px',
-          menuBottom: '50px',
-          menuItems: [{
-          icon: 'http://www.amcharts.com/lib/3/images/export.png',
-          format: 'png'
-          }]
-        },
-        "dataProvider": result1
-    }
-);
-}
-function chartUnit(result2,graphUnit2) {
-	var chart4 = AmCharts.makeChart("linechart-test2", {
-        "type": "serial",
-        "theme": "none",
-        "pathToImages": "http://www.amcharts.com/lib/3/images/",
-        // "dataDateFormat": "YYYY-MM-DD",
-        "valueAxes": [{
-            "id":"v1",
-            "axisAlpha": 0,
-            "position": "left",
-			"unitPosition": "right",
-
- "unitPosition": "Unit"
-
-        }],
-        "graphs": graphUnit2,
-
-        "chartCursor": {
-            "cursorPosition": "mouse",
-            "pan": true,
-             "valueLineEnabled":true,
-             "valueLineBalloonEnabled":true
-        },
-        "categoryField": "name",
-        "categoryAxis": {
-            "parseDates": false,
-            "dashLength": 1,
-            "minorGridEnabled": true,
-            "position": "bottom"
-        },
-        exportConfig:{
-          menuRight: '20px',
-          menuBottom: '50px',
-          menuItems: [{
-          icon: 'http://www.amcharts.com/lib/3/images/export.png',
-          format: 'png'
-          }]
-        },
-        "dataProvider": result2
-    }
-);
-}
-
-
-	$("#submit_alert").click(function () {
-
-		var strDate = $('#weeklyDatePicker').val();
-		var endDate = $('#weeklyDatePicker1').val();
-		var sortBy = $('#sort-by').val();
-		var sortBy1 = $('#sort-by1').val();
-		if(sortBy1==2){
-			var sign = '';
-		}
-		else{
-			var sign = '$';
-		}
-		// var locationGroupBy = $('#location-group-by').val();
-		var location = ($('#loc').val()).toString()?($('#loc').val()).toString():0;
-		var sale = ($('#sales').val()).toString()?($('#sales').val()).toString():0;
-		var discount = ($('#discount').val()).toString()?($('#discount').val()).toString():0;
-		var adjustment = ($('#adjustment').val()).toString()?($('#adjustment').val()).toString():0;
-		var receipt = ($('#receipt').val()).toString()?($('#receipt').val()).toString():0;
-    	 // var val =  "{{ url('/') }}/viewReportingData/"+strDate+"/"+endDate+"/"+sortBy+"/"+location+"/"+sale+"/"+discount+"/"+adjustment+"/"+receipt;
-		 // fetch_data(val);
-    	var _token = $('input[name="_token"]').val();
-    	$.ajax({
-			type:       "POST",
-			dataType:   "json",
-			url:        "{{ url('/') }}/chartData",
-			context: document.body,
-			global: false,
-			async: true,
-       		data: { strDate : strDate, endDate : endDate, sortBy : sortBy, sortBy1 : sortBy1, location : location, sale : sale, dis : discount, adj : adjustment, rec : receipt, _token : _token },
-        success: function (response) {
-        	var graphdata= response['graph_data'];
-        	var graphs= response['graphs'];
-        	// $("#report_data").html(response['table_data']);
-
-        	// console.log(response);
-        	chart(graphdata,graphs,sign);
-        },
-        error: function (response) {
-
-        }
-});
-			var _token = $('input[name="_token"]').val();
-  			$.ajax({
-			type:       "post",
-			dataType:   "html",
-			url:        "{{ url('/') }}/viewReportingData",
-       		data: { strDate : strDate, endDate : endDate, sortBy : sortBy, sortBy1 : sortBy1, location : location, sale : sale, dis : discount, adj : adjustment, rec : receipt, _token : _token },
-        success: function (response) {
-        	$("#report_data").html(response);
-
-        	console.log(response);
-        },
-        error: function (response) {
-        }
+        flowCharts = [weeklyChart, monthlyChart];
     });
-    	var _token = $('input[name="_token"]').val();
-    	$.ajax({
-			type:       "POST",
-			dataType:   "json",
-			url:        "{{ url('/') }}/linechartData",
-			context: document.body,
-			global: false,
-			async: true,
-       		data: { strDate : strDate, endDate : endDate, sortBy : sortBy, location : location, sale : sale, dis : discount, adj : adjustment, rec : receipt, _token : _token },
-        success: function (response) {
-        	var result1= response['result'];
-        	var graphline1= response['graphline'];
-        	// $("#report_data").html(response['table_data']);
-
-
-        	chartline(result1,graphline1);
-        },
-        error: function (response) {
-
-        }
-		});
-		var _token = $('input[name="_token"]').val();
-    	$.ajax({
-			type:       "POST",
-			dataType:   "json",
-			url:        "{{ url('/') }}/linechartUnit",
-			context: document.body,
-			global: false,
-			async: true,
-       		data: { strDate : strDate, endDate : endDate, sortBy : sortBy, location : location, sale : sale, _token : _token },
-        success: function (response) {
-        	var result2= response['result'];
-        	var graphUnit2= response['graphUnit'];
-        	// $("#report_data").html(response['table_data']);
-
-
-        	chartUnit(result2,graphUnit2);
-        },
-        error: function (response) {
-
-        }
-});
-
-
 });
 function chart(graphdata,graphs,sign) {
-	var chart = AmCharts.makeChart("chartdiv", {
+    return AmCharts.makeChart("chartdiv", {
 		"legend": {
 	    "useGraphSettings": true,
 	    "position": "top"
 		  },
 		  "type": "serial",
-		     "theme": "none",
+		     "theme": "light",
 		  "categoryField": "department",
 		  "rotate": false,
 		  "startDuration": 1,
@@ -1018,10 +663,10 @@ function chart(graphdata,graphs,sign) {
 		});
 }
 function chartline(result1,graphline1) {
-	var chart3 = AmCharts.makeChart("linechart-test1", {
+    return AmCharts.makeChart("linechart-test1", {
         "type": "serial",
-        "theme": "none",
-        "pathToImages": "http://www.amcharts.com/lib/3/images/",
+        "theme": "light",
+        "pathToImages": "{{ asset('plugins/amchart/images') }}/",
         "dataDateFormat": "YYYY-MM-DD",
         "valueAxes": [{
             "id":"v1",
@@ -1049,7 +694,7 @@ function chartline(result1,graphline1) {
           menuRight: '20px',
           menuBottom: '50px',
           menuItems: [{
-          icon: 'http://www.amcharts.com/lib/3/images/export.png',
+          icon: '{{ asset('plugins/amchart/images') }}/export.png',
           format: 'png'
           }]
         },
@@ -1059,10 +704,11 @@ function chartline(result1,graphline1) {
 }
 
 function chartUnit(result2,graphUnit2) {
-	var chart4 = AmCharts.makeChart("linechart-test2", {
+    return AmCharts.makeChart("linechart-test2", {
         "type": "serial",
-        "theme": "none",
-        "pathToImages": "http://www.amcharts.com/lib/3/images/",
+        "theme": "light",
+        "legend": {"position": "top"},
+        "pathToImages": "{{ asset('plugins/amchart/images') }}/",
         // "dataDateFormat": "YYYY-MM-DD",
         "valueAxes": [{
             "id":"v1",
@@ -1090,7 +736,7 @@ function chartUnit(result2,graphUnit2) {
           menuRight: '20px',
           menuBottom: '50px',
           menuItems: [{
-          icon: 'http://www.amcharts.com/lib/3/images/export.png',
+          icon: '{{ asset('plugins/amchart/images') }}/export.png',
           format: 'png'
           }]
         },
@@ -1106,18 +752,6 @@ function chartUnit(result2,graphUnit2) {
 //     //chart.zoomToIndexes(chart.dataProvider.length - 40, chart.dataProvider.length - 1);
 //     chart.zoomToIndexes(0, 20);
 // }
-function abc(val)
-{
-	//alert('well'+val);
-	if(val==0)
-		val = 'Daily';
-	if(val==1)
-	val = 'Weekly';
-	if(val==2)
-	val = 'Monthly';
-	if(val==3)
-	val = 'Yearly';
-	$('#dynCont').html(val+' ');
-}
 </script>
+<script src="{{ asset('js/reporting-filters.js') }}?v={{ filemtime(base_path('js/reporting-filters.js')) }}"></script>
 @endsection

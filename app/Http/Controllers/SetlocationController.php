@@ -74,7 +74,8 @@ class SetlocationController extends Controller
      */
     public function store(Request $request)
     {
-        $location = $request->get('location');
+        $data = $request->validate(['location' => ['required', 'integer', 'min:1'], 'week' => ['nullable', 'date_format:Y-m-d']]);
+        $location = $data['location'];
 		$allowedLocations = DB::table('locations')
 			->join('user_locations', 'user_locations.location', '=', 'locations.id')
 			->where('user_locations.user', Auth::user()->id)
@@ -85,7 +86,9 @@ class SetlocationController extends Controller
 		}
 		$this->activateLocation($location);
 		if ($request->query('dashboard')) {
-			return \Redirect::to('dashboard?location_scope='.$location);
+			return \Redirect::to('dashboard?'.http_build_query(array_filter([
+				'location_scope' => $location, 'week' => $data['week'] ?? null,
+			])));
 		}
 		return \Redirect::back();
 	}

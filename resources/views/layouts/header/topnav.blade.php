@@ -18,14 +18,16 @@
 @php
     $currentSection = Request::segment(1);
 
+    $canOpenCompanyDashboard = in_array(Auth::user()->role, ['Owner', 'Admin'], true);
+    $companyDashboardUrl = url('/dashboard') . ($currentSection === 'dashboard' && request()->has('week') && isset($dashboardWeekStart) ? '?week='.$dashboardWeekStart : '');
     // Settings pages use an explicit company flag when opened from the
     // company dashboard; store settings keep their selected location context.
     $isCompanySettingsPage = in_array(Auth::user()->role, ['Owner', 'Admin'])
         && request()->query('company') == '1'
         && in_array($currentSection, ['location', 'user', 'product', 'seller', 'vendor', 'category']);
     $showCompanySettingsTabs = in_array(Auth::user()->role, ['Owner', 'Admin'])
-        && ($isCompanySettingsPage || ($currentSection == 'dashboard' && !request()->query('location_scope')));
-    $companyOverview = ($currentSection == 'dashboard' && !request()->query('location_scope'))
+        && ($isCompanySettingsPage || ($currentSection == 'dashboard' && ($dashboardIsCompany ?? false)));
+    $companyOverview = ($currentSection == 'dashboard' && ($dashboardIsCompany ?? false))
         || $isCompanySettingsPage;
     $companySettingsNavigation = [
         ['label' => 'Company Dashboard', 'icon' => 'fa-building-o', 'url' => url('/dashboard'), 'sections' => ['dashboard']],
@@ -127,10 +129,13 @@
                 <i class="fa fa-building-o"></i>
                 <label class="sr-only" for="kvCurrentLocation">Current location</label>
                 <span class="kv-location-label">LOCATION:</span>
-                <select class="kv-location-select" id="kvCurrentLocation" name="location" onchange="if (this.value === 'all') { window.location.href = '{{ url('/dashboard') }}'; } else { if ('{{ Request::segment(1) }}' === 'dashboard' || '{{ $isCompanySettingsPage ? '1' : '0' }}' === '1') { this.form.action = '{{ url('/setlocation') }}?dashboard=1'; } this.form.submit(); }">
-                    <option value="all" {{ $companyOverview ? 'selected' : '' }}>All Locations (Company Overview)</option>
+                @if($currentSection === 'dashboard' && request()->has('week') && isset($dashboardWeekStart))
+                    <input type="hidden" name="week" value="{{ $dashboardWeekStart }}">
+                @endif
+                <select class="kv-location-select" id="kvCurrentLocation" name="location" onchange="if (this.value === 'all') { window.location.href = '{{ $companyDashboardUrl }}'; } else { if ('{{ Request::segment(1) }}' === 'dashboard' || '{{ $isCompanySettingsPage ? '1' : '0' }}' === '1') { this.form.action = '{{ url('/setlocation') }}?dashboard=1'; } this.form.submit(); }">
+                    @if($canOpenCompanyDashboard)<option value="all" {{ $companyOverview ? 'selected' : '' }}>All Locations (Company Overview)</option>@endif
                     @foreach(session()->get('all_locations', []) as $locationId => $locationName)
-                        <option value="{{ $locationId }}" {{ ($currentSection == 'dashboard' && request()->query('location_scope') == $locationId) || (!$companyOverview && (string) session()->get('location_id') === (string) $locationId) ? 'selected' : '' }}>{{ $locationName }}</option>
+                        <option value="{{ $locationId }}" @selected(!$companyOverview && (string) ($dashboardStore->id ?? session()->get('location_id')) === (string) $locationId)>{{ $locationName }}</option>
                     @endforeach
                 </select>
             </form>
@@ -193,6 +198,11 @@
             </div>
         @else
             @foreach($navigation as $item)
+                @continue($currentSection === 'dashboard' && $item['key'] !== 'dashboard' && (
+                    empty($dashboardWorkspaceMatches) ||
+                    (in_array($item['key'], ['sales', 'reports'], true) && empty($dashboardCanSeeSales)) ||
+                    ($item['key'] === 'labor' && empty($dashboardCanSeeLabor))
+                ))
                 <a class="kv-tab kv-tab-dashboard {{ in_array($currentSection, $item['sections']) ? 'is-active' : '' }}" href="{{ $item['url'] }}">
                     <i class="fa {{ $item['icon'] }}"></i><span>{{ $item['label'] }}</span>
                 </a>
@@ -229,7 +239,7 @@
         <div class="kv-nav-context-wrap">
             <div class="kv-nav-context" aria-label="Current store">
                 <i class="fa fa-map-marker"></i>
-                <span>{{ $companyOverview ? 'Company Overview' : $activeLocationName }}</span>
+                <span>{{ $companyOverview ? 'Company Overview' : ($dashboardStore->location ?? $activeLocationName) }}</span>
             </div>
         </div>
     </div>
