@@ -414,7 +414,7 @@ label { margin-bottom: 5px; color: #475c75; font-size: 12px; }
 .kv-claims-hero h3.heading { display: flex !important; flex-direction: row !important; align-items: center !important; justify-content: space-between !important; gap: 16px; width: 100%; }
 .kv-claims-hero .kv-hero-title { flex: 1 1 auto; min-width: 0; }
 .kv-claims-hero h3.heading > .v-btn,
-.kv-claims-hero .kv-claim-header-actions { flex: 0 0 auto; margin: 0 0 0 auto !important; align-self: center; }
+.kv-claims-hero .kv-claim-header-actions { flex: 0 0 auto; align-self: center; }
 .kv-claims-hero h3.heading > .kv-claim-primary-action { border-color: #f2bd3b !important; color: #17263b !important; background: #f2bd3b !important; }
 .kv-claims-hero h3.heading > .kv-claim-primary-action:hover { border-color: #ffd15e !important; background: #ffd15e !important; }
 .kv-claims-hero h3.heading > .kv-claim-back { border-color: rgba(255,255,255,.3) !important; color: #fff !important; background: rgba(255,255,255,.1) !important; }
@@ -532,6 +532,65 @@ label { margin-bottom: 5px; color: #475c75; font-size: 12px; }
 .kv-claim-form-page .kv-claim-form .kv-approved-amount-field .form-control { width: 100% !important; }
 .kv-claim-form-page .kv-claim-form .kv-approved-amount-actions { display: flex; align-items: center; gap: 12px; }
 .kv-claim-form-page .kv-claim-form .kv-approved-amount-actions .v-btn { box-sizing: border-box; height: 30px; min-height: 30px; margin: 0; padding: 0 20px; }
+/* Compact reimbursement form styled to match the Zips claim reference. */
+.kv-module-screen .main-content > #dashboard-page.kv-claim-form-page.wrap { width: min(calc(100% - 24px), 1500px); margin-top: 8px; padding: 10px; }
+.kv-claim-form-page .kv-page-hero.kv-claims-hero { min-height: 42px; margin: 0 0 8px; padding: 5px 10px; border-radius: 6px; background: linear-gradient(105deg,#0d2747,#174c83); box-shadow: none; }
+.kv-claim-form-page .kv-claims-hero h3.heading { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 8px; }
+.kv-claim-form-page .kv-claims-hero .kv-claim-back { justify-self: start; min-height: 26px; padding: 4px 10px; border-radius: 5px; font-size: 10px; }
+.kv-claim-form-page .kv-claim-page-title { grid-column: 2; color: #fff; font-size: 16px; font-weight: 800; text-align: center; }
+.kv-claim-form-page .kv-claim-header-actions { grid-column: 3; justify-self: end; gap: 5px; }
+.kv-claim-form-page .kv-claim-header-actions .kv-claim-menu,
+.kv-claim-form-page .kv-claim-header-actions .kv-claim-pdf { min-height: 26px; padding: 4px 10px; border-radius: 5px; font-size: 10px; }
+.kv-claim-form-page .kv-claim-form .main-detail { padding: 8px 10px 12px; }
+.kv-claim-form-page .kv-claim-section-heading { min-height: 28px; margin: 8px 0 6px !important; padding: 5px 9px; border: 0; border-radius: 4px; color: #fff; background: linear-gradient(100deg,#0c2b50,#174a7d); }
+.kv-claim-form-page .kv-claim-section-heading span { color: #fff; font-size: 12px; }
+.kv-claim-form-page .kv-claim-section-heading span:before { width: 0; height: 0; margin: 0; }
+.kv-claim-form-page .kv-claim-section-heading small { display: none; }
+.kv-claim-form-page .kv-claim-form .main-detail > .kv-claim-grid-row { grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-rows: min-content; gap: 3px 10px !important; margin: 0 0 3px !important; }
+.kv-claim-form-page .kv-claim-form .main-detail > .kv-claim-grid-row > #claimDetail { grid-column: 3; grid-row: 1; }
+.kv-claim-form-page .kv-claim-form .main-detail > .kv-claim-grid-row > .kv-original-claim-check { grid-column: 3; grid-row: 2; }
+.kv-claim-form-page .kv-claim-form .main-detail > .kv-claim-edit-primary-row { display: grid; }
+.kv-claim-form-page .kv-claim-form .main-detail > .kv-claim-edit-primary-row > #claimDetail { grid-column: 3; grid-row: 1; }
+.kv-claim-form-page .kv-claim-form .main-detail > .kv-claim-edit-primary-row > #claimDetail input { width: 100% !important; max-width: 180px; }
+.kv-claim-form-page .kv-claim-form label:not(.radio-inline) { margin-bottom: 2px; color: #17385c; font-size: 11px; }
+.kv-claim-form-page .kv-claim-form .form-control { min-height: 28px; height: 28px; padding: 4px 7px; border-radius: 4px; color: #17385c; font-size: 10px; }
+.kv-claim-form-page .kv-claim-form textarea.form-control { min-height: 30px; height: 30px; }
+.kv-claim-form-page .kv-claim-form .describe-garments { margin: 8px 0 6px; padding: 0 6px 6px; border: 1px solid #dce5ef; border-radius: 5px; background: #fff; }
+.kv-claim-form-page .kv-claim-form .describe-garments .row { min-height: 27px; margin: 0 -6px 4px; padding: 3px 7px; border-radius: 4px 4px 0 0; background: linear-gradient(100deg,#0c2b50,#174a7d); }
+.kv-claim-form-page .kv-claim-form .describe-garments h4 { margin: 0; color: #fff; font-size: 11px; }
+.kv-claim-form-page .kv-claim-form .describe-garments .kv-claim-inline-total { display: flex; align-items: center; justify-content: flex-end; gap: 5px; }
+.kv-claim-form-page .kv-claim-form .kv-claim-inline-total > label { margin: 0; color: #fff; font-size: 10px; }
+.kv-claim-form-page .kv-claim-form .kv-claim-inline-total-value { display: flex; align-items: center; gap: 2px; color: #fff; font-size: 9px; }
+.kv-claim-form-page .kv-claim-form .kv-claim-inline-total #total_desc { width: 68px !important; max-width: 68px; min-width: 0; height: 21px; min-height: 21px; padding: 2px 4px; text-align: right; }
+.kv-claim-form-page .kv-claim-form .kv-claim-inline-total .help-block { position: absolute; z-index: 2; margin: 24px 0 0; padding: 2px 4px; color: #a94442; background: #fff; font-size: 8px; }
+.kv-claim-form-page .kv-claim-form .describe-garments .add_decription { min-height: 23px; padding: 3px 8px; border-radius: 4px; font-size: 9px; }
+.kv-claim-form-page .kv-claim-form #search_table { min-width: 0; table-layout: fixed; }
+.kv-claim-form-page .kv-claim-form #search_table thead th { padding: 5px 4px; color: #17385c; font-size: 8px; }
+.kv-claim-form-page .kv-claim-form #search_table thead th:nth-child(1) { width: 17%; }
+.kv-claim-form-page .kv-claim-form #search_table thead th:nth-child(2) { width: 10%; }
+.kv-claim-form-page .kv-claim-form #search_table thead th:nth-child(3) { width: 8%; }
+.kv-claim-form-page .kv-claim-form #search_table thead th:nth-child(4) { width: 13%; }
+.kv-claim-form-page .kv-claim-form #search_table thead th:nth-child(5) { width: 19%; }
+.kv-claim-form-page .kv-claim-form #search_table thead th:nth-child(6) { width: 15%; }
+.kv-claim-form-page .kv-claim-form #search_table thead th:nth-child(7) { width: 8%; }
+.kv-claim-form-page .kv-claim-form #search_table tbody td { padding: 3px; }
+.kv-claim-form-page .kv-claim-form #search_table .form-control { min-height: 24px; height: 24px; padding: 3px 5px; color: #17385c; font-size: 9px; }
+.kv-claim-form-page .kv-claim-form #search_table .v-btn { width: 22px; height: 22px; }
+.kv-claim-form-page .kv-claim-form .kv-claim-total-row { margin: 4px 0; padding: 4px 0; }
+.kv-claim-form-page .kv-claim-form .kv-claim-total-row .form-control { max-width: 160px; }
+.kv-claim-form-page .kv-claim-form .kv-claim-terms { margin-bottom: 4px; padding: 5px 8px; border-radius: 4px; }
+.kv-claim-form-page .kv-claim-form .kv-claim-terms p { color: #17385c; font-size: 9px !important; line-height: 1.4; }
+.kv-claim-form-page .kv-claim-form .kv-claim-proof-amount { width: 100px !important; height: 24px; min-height: 24px; padding: 3px 6px; }
+.kv-claim-form-page .kv-claim-form .office-use-section { margin-top: 8px; padding: 7px; border-radius: 5px; }
+.kv-claim-form-page .kv-claim-form .office-use-section h5 { margin: -7px -7px 6px; padding: 4px 7px; border-radius: 4px 4px 0 0; color: #fff; background: linear-gradient(100deg,#0c2b50,#174a7d); font-size: 11px; }
+.kv-claim-form-page .kv-claim-form .office-use-section h5 > i { width: 17px; height: 17px; color: #fff; background: #079a73; }
+.kv-claim-form-page .kv-claim-form .office-use-section .row { gap: 4px 0; }
+.kv-claim-form-page .kv-claim-form .add-btn { min-height: 29px; padding: 4px 13px; font-size: 10px; }
+@media print {
+    .kv-claim-form-page .kv-claims-hero .kv-claim-back,
+    .kv-claim-form-page .kv-claim-header-actions,
+    .kv-claim-form-page .kv-claim-form .text-center { display: none !important; }
+}
 .top-10{top:10px;}
 .kv-claim-form-page .kv-claim-form .kv-approved-amount-meta { color: #526780; font-size: 11px; }
 .kv-claim-form-page .kv-claim-form #total_desc { max-width: 240px; padding-left: 28px; }
@@ -1047,6 +1106,164 @@ body .main-content .kv-page-hero.kv-claims-hero h3.heading > a.v-btn.kv-claim-pr
 .kv-weekly-ledger .summary-bx > .widget-content > .kv-summary-grid > [class*="col-"]:last-child .custom-table.kv-summary-labor thead th {
     color: #fff !important;
     background: #7629d7 !important;
+}
+
+/* Keep weekly totals in a compact, scrollable sidebar beside the daily entry. */
+.kv-weekly-ledger .kv-weekly-workspace {
+    display: grid;
+    grid-template-columns: minmax(210px, 210px) minmax(0, 1fr);
+    align-items: start;
+    gap: 16px;
+}
+.kv-weekly-ledger .kv-weekly-summary-sidebar {
+    position: sticky;
+    top: 12px;
+    max-height: calc(100vh - 24px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+}
+.kv-weekly-ledger .kv-weekly-summary-sidebar > .row,
+.kv-weekly-ledger .kv-weekly-summary-sidebar > .row > .col-sm-12 {
+    width: 100%;
+    margin: 0;
+    padding: 0;
+}
+.kv-weekly-ledger .kv-weekly-summary-sidebar .summary-bx > .widget-content > .kv-summary-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+.kv-weekly-ledger .kv-weekly-summary-sidebar .summary-bx > .widget-content > .kv-summary-grid > [class*="col-"] {
+    flex: 0 0 auto;
+    width: 100%;
+}
+.kv-weekly-ledger .kv-weekly-summary-sidebar .summary-bx .custom-table {
+    width: 100%;
+    margin: 0;
+}
+.kv-weekly-ledger .kv-weekly-summary-sidebar .summary-bx .custom-table > tbody {
+    display: table-row-group !important;
+    height: auto !important;
+    max-height: none !important;
+    overflow: visible !important;
+}
+.kv-weekly-ledger .kv-weekly-summary-sidebar .summary-bx .custom-table:not(.kv-summary-compact) > tbody {
+    display: block !important;
+    max-height: 190px !important;
+    overflow-y: auto !important;
+}
+.kv-weekly-ledger .kv-weekly-summary-sidebar .summary-bx .custom-table > thead,
+.kv-weekly-ledger .kv-weekly-summary-sidebar .summary-bx .custom-table > tfoot {
+    display: table !important;
+    width: 100%;
+    table-layout: fixed;
+}
+.kv-weekly-ledger .kv-weekly-summary-sidebar .kv-summary-stack {
+    order: -1;
+    flex-direction: row;
+    gap: 7px;
+    margin-bottom: 2px;
+}
+.kv-weekly-ledger .kv-weekly-summary-sidebar .kv-summary-stack > .custom-table.kv-summary-compact {
+    flex: 1 1 0;
+    min-width: 0;
+}
+.kv-weekly-ledger .kv-weekly-summary-sidebar .kv-summary-stack .custom-table thead th { padding: 7px 4px !important; font-size: 8px !important; }
+.kv-weekly-ledger .kv-weekly-summary-sidebar .kv-summary-stack .custom-table tbody td { padding: 5px 4px !important; font-size: 8px !important; }
+.kv-weekly-ledger .kv-weekly-ledger-main { min-width: 0; }
+.kv-weekly-ledger .kv-daily-entry-card {
+    display: grid;
+    grid-template-columns: minmax(70px, .62fr) minmax(0, 1.8fr);
+    align-items: center;
+    gap: 7px;
+    padding: 6px;
+}
+.kv-weekly-ledger .kv-daily-entry-card h4 { margin: 0; }
+.kv-weekly-ledger .kv-daily-entry-fields { gap: 5px; }
+.kv-weekly-ledger .kv-daily-entry-field { gap: 2px; }
+.kv-weekly-ledger .kv-daily-entry-field > small { font-size: 9px; }
+.kv-weekly-ledger .kv-daily-entry-input input:not([type="hidden"]) { height: 27px !important; min-height: 27px !important; }
+.kv-weekly-ledger .kv-daily-entry-fields.is-single-field { grid-column: 2; }
+/* Compact the full-week table while retaining a horizontal scroll on smaller viewports. */
+.kv-weekly-ledger .widget.form-layout:not(.summary-bx) .kv-ledger-matrix:not(.is-daily-focus) {
+    width: 100%;
+    min-width: 1200px;
+    table-layout: fixed;
+}
+.kv-weekly-ledger .kv-ledger-matrix:not(.is-daily-focus) thead tr.thead-Dark th { padding: 6px 4px !important; }
+.kv-weekly-ledger .kv-ledger-matrix:not(.is-daily-focus) thead tr:not(.thead-Dark) th { padding: 4px 3px !important; }
+.kv-weekly-ledger .kv-ledger-matrix:not(.is-daily-focus) tbody td,
+.kv-weekly-ledger .kv-ledger-matrix:not(.is-daily-focus) tbody th { padding: 3px 4px !important; }
+.kv-weekly-ledger .kv-ledger-matrix:not(.is-daily-focus) tbody .form-control {
+    width: 100% !important;
+    max-width: 56px;
+    min-width: 36px !important;
+    height: 23px !important;
+    min-height: 23px !important;
+    padding: 2px 4px !important;
+    font-size: 9px !important;
+}
+.kv-weekly-ledger .kv-ledger-matrix:not(.is-daily-focus) .sales-comment-trigger {
+    min-width: 18px !important;
+    width: 18px;
+    height: 18px;
+    padding: 1px;
+    font-size: 10px;
+}
+.kv-weekly-ledger .kv-daily-focus-layout { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+.kv-weekly-ledger .kv-focus-section { max-height: none; overflow: visible; }
+.kv-weekly-ledger .kv-focus-section > h3 { position: static; }
+.kv-weekly-ledger .kv-focus-card-grid { display: flex; flex-direction: column; gap: 0; padding: 0 8px; }
+.kv-weekly-ledger .kv-daily-entry-card {
+    grid-template-columns: minmax(58px, .55fr) minmax(0, 1.45fr);
+    gap: 4px;
+    padding: 4px 2px;
+    border: 0;
+    border-bottom: 1px solid #edf1f5;
+    border-radius: 0;
+}
+.kv-weekly-ledger .kv-daily-entry-card h4 { font-size: 9px; }
+.kv-weekly-ledger .kv-daily-entry-fields { gap: 3px; }
+.kv-weekly-ledger .kv-daily-entry-field > small { font-size: 8px; line-height: 1.1; }
+.kv-weekly-ledger .kv-daily-entry-input { flex-wrap: wrap !important; gap: 2px; }
+.kv-weekly-ledger .kv-daily-entry-input input:not([type="hidden"]) {
+    flex: 0 1 76px;
+    width: 76px !important;
+    max-width: 76px;
+    min-width: 30px !important;
+    height: 22px !important;
+    min-height: 22px !important;
+    padding: 2px 3px !important;
+    font-size: 9px !important;
+}
+.kv-weekly-ledger .kv-daily-entry-input input.sale {
+    flex: 1 1 0;
+    width: 0 !important;
+    max-width: 76px;
+}
+.kv-weekly-ledger .kv-daily-entry-input .sales-comment-trigger {
+    flex: 0 0 18px !important;
+    width: 18px;
+    min-width: 18px !important;
+    height: 18px;
+    padding: 1px;
+    font-size: 10px;
+}
+.kv-weekly-ledger .kv-focus-row-subhead { padding: 7px 2px 4px; border-bottom: 1px solid #e4eaf1; color: #61748a; font-size: 9px; font-weight: 800; text-transform: uppercase; }
+@media (max-width: 1050px) {
+    .kv-weekly-ledger .kv-weekly-workspace { grid-template-columns: minmax(230px, 270px) minmax(0, 1fr); gap: 12px; }
+    .kv-weekly-ledger .kv-daily-focus-layout { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+@media (max-width: 767px) {
+    .kv-weekly-ledger .kv-weekly-workspace { grid-template-columns: 1fr; }
+    .kv-weekly-ledger .kv-weekly-summary-sidebar { position: static; max-height: 42vh; }
+    .kv-weekly-ledger .kv-daily-focus-layout { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .kv-weekly-ledger .kv-daily-entry-card { grid-template-columns: minmax(58px, .55fr) minmax(0, 1.45fr); gap: 4px; }
+    .kv-weekly-ledger .kv-weekly-summary-sidebar .kv-summary-stack { flex-direction: row; }
+    .kv-weekly-ledger .kv-daily-entry-fields.is-single-field { grid-column: 2; }
+}
+@media (max-width: 480px) {
+    .kv-weekly-ledger .kv-daily-focus-layout { grid-template-columns: 1fr; }
 }
 
 @media (max-width: 767px) {

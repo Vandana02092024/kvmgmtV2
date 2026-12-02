@@ -164,6 +164,8 @@
             </div>
          </div>
          </div> -->
+      <div class="kv-weekly-workspace">
+      <aside class="kv-weekly-summary-sidebar" aria-label="Weekly sales summary">
       <div class="row">
          <div class="col-sm-12">
             <div class="widget-nw form-layout  summary-bx">
@@ -334,6 +336,8 @@
             </div>
          </div>
       </div>
+      </aside>
+      <main class="kv-weekly-ledger-main">
       <div class="kv-ledger-viewbar" role="group" aria-label="Weekly sales entry view">
          <div class="kv-ledger-view-switch">
             <button type="button" class="is-active" data-ledger-view="daily"><i class="fa fa-calendar-check-o"></i> Daily Focus Entry <small>Recommended</small></button>
@@ -349,18 +353,14 @@
             <button type="button" class="btn btn-primary fs-fw" data-toggle="modal" data-target="#dailyEntryPdfModal"><i class="fa fa-upload"></i> Upload PDF</button>
          </div>
          <div class="kv-daily-focus-layout">
-            <div class="kv-daily-focus-sections">
-               <section class="kv-focus-section kv-focus-sales" data-focus-group="sale"><h3><span>1</span> Sales &amp; Garment Services</h3><div class="kv-focus-card-grid"></div></section>
-               <section class="kv-focus-section kv-focus-adjustments" data-focus-group="adj"><h3><span>3</span> Adjustments &amp; Tax</h3><div class="kv-focus-card-grid"></div></section>
-            </div>
-            <aside class="kv-daily-focus-side">
-               <section class="kv-daily-reconciliation"><h3><i class="fa fa-calculator"></i> Day Reconciliation</h3>
-                  <dl><div><dt>Gross sales</dt><dd data-day-total="sales">$0.00</dd></div><div><dt>Total receipts</dt><dd data-day-total="receipts">$0.00</dd></div><div><dt>Over / short</dt><dd data-day-total="over">$0.00</dd></div></dl>
-               </section>
-               <section class="kv-focus-section kv-focus-discounts" data-focus-group="dis"><h3><span>2</span> Discounts &amp; Credits</h3><div class="kv-focus-card-grid"></div></section>
-               <section class="kv-focus-section kv-focus-receipts" data-focus-group="rec"><h3><span>4</span> Drawer &amp; Tender Receipts</h3><div class="kv-focus-card-grid"></div></section>
-               <section class="kv-focus-section" data-focus-group="metrics"><h3><span>5</span> Customer Activity</h3><div class="kv-focus-card-grid"></div></section>
-            </aside>
+            <!-- <section class="kv-daily-reconciliation"><h3><i class="fa fa-calculator"></i> Day Reconciliation</h3>
+               <dl><div><dt>Gross sales</dt><dd data-day-total="sales">$0.00</dd></div><div><dt>Total receipts</dt><dd data-day-total="receipts">$0.00</dd></div><div><dt>Over / short</dt><dd data-day-total="over">$0.00</dd></div></dl>
+            </section> -->
+            <section class="kv-focus-section kv-focus-sales" data-focus-group="sale"><h3><span>1</span> Sales &amp; Garment Services</h3><div class="kv-focus-card-grid"></div></section>
+            <section class="kv-focus-section kv-focus-discounts" data-focus-group="dis"><h3><span>2</span> Discounts &amp; Credits</h3><div class="kv-focus-card-grid"></div></section>
+            <section class="kv-focus-section kv-focus-adjustments" data-focus-group="adj"><h3><span>3</span> Adjustments &amp; Tax</h3><div class="kv-focus-card-grid"></div></section>
+            <section class="kv-focus-section kv-focus-receipts" data-focus-group="rec"><h3><span>4</span> Receipts</h3><div class="kv-focus-card-grid"></div></section>
+            <section class="kv-focus-section" data-focus-group="metrics"><h3><span>5</span> Customer Activity</h3><div class="kv-focus-card-grid"></div></section>
          </div>
          <p class="kv-daily-focus-footnote"><i class="fa fa-info-circle"></i> Use Full Week Matrix to compare or edit multiple days together.</p>
       </div>
@@ -428,7 +428,6 @@
                               <tr class="thead-Dark">
                                  <th width="130px">Date</th>
                                  <th colspan="2" id="day1" class="text-center"><?php echo date('l m-d-Y',strtotime($dates[0])); ?></th>
-                                 <!--<th colspan="2" id="day2" class="text-center"><?php echo date('l m-d-Y',strtotime($dates[1])); ?></th>-->
                                  <th colspan="2" id="day3" class="text-center"><?php echo date('l m-d-Y',strtotime($dates[2]));; ?></th>
                                  <th colspan="2" id="day4" class="text-center"><?php echo date('l m-d-Y',strtotime($dates[3]));; ?></th>
                                  <th colspan="2" id="day5" class="text-center"><?php echo date('l m-d-Y',strtotime($dates[4]));; ?></th>
@@ -439,8 +438,6 @@
                                  <th></th>
                                  <th class="text-center" style="width:59px;">Units</th>
                                  <th class="text-center">Amount</th>
-                                 <!--<th class="text-center" style="width:59px;">Units</th>
-                                    <th class="text-center">Amount</th>-->
                                  <th class="text-center" style="width:59px;">Units</th>
                                  <th class="text-center">Amount</th>
                                  <th class="text-center" style="width:59px;">Units</th>
@@ -1066,6 +1063,8 @@
       <button type="button" id="ClickMe" class="v-btn v-btn-primary">Save Now</button><span id="sales-autosave-status" class="sales-autosave-status" role="status" aria-live="polite">Auto-save is on</span>
       <div id="sales-save-error" class="alert alert-danger" role="alert" hidden></div>
    </div>
+      </main>
+      </div>
 </section>
 @include('salesections.sales-comments')
 <!--
@@ -2700,16 +2699,24 @@
       focusPanel.querySelector('.kv-daily-focus-heading p').textContent = 'Daily Operational Input Matrix · ' + selectedDate;
 
       var groups = [
-         {key:'sale', rowClass:'saleColumn'},
-         {key:'dis', rowClass:'disColumn'},
-         {key:'adj', rowClass:'adjColumn'},
-         {key:'rec', rowClass:'recColumn'},
-         {key:'metrics', rowClass:'metricColumn'}
+         {key:'sale', rows:[{selector:'saleColumn'}]},
+         {key:'dis', rows:[{selector:'disColumn'}]},
+         {key:'adj', rows:[{selector:'adjColumn'}]},
+         {key:'rec', rows:[{selector:'recColumn'}]},
+         {key:'metrics', rows:[{selector:'metricColumn'}]}
       ];
       groups.forEach(function (group) {
          var section = focusPanel.querySelector('[data-focus-group="' + group.key + '"] .kv-focus-card-grid');
          section.innerHTML = '';
-         Array.prototype.forEach.call(table.tBodies[0].querySelectorAll('tr.' + group.rowClass), function (row) {
+         group.rows.forEach(function (rowGroup) {
+         var rows = table.tBodies[0].querySelectorAll('tr.' + rowGroup.selector);
+         if (rowGroup.title && rows.length) {
+            var subhead = document.createElement('div');
+            subhead.className = 'kv-focus-row-subhead';
+            subhead.textContent = rowGroup.title;
+            section.appendChild(subhead);
+         }
+         Array.prototype.forEach.call(rows, function (row) {
             if (row.cells.length <= selectedStart + 1) return;
             var controls = [];
             [selectedStart, selectedStart + 1].forEach(function (index) {
@@ -2743,6 +2750,7 @@
             });
             card.appendChild(fields);
             section.appendChild(card);
+         });
          });
       });
       updateReconciliation();

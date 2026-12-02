@@ -84,13 +84,11 @@ $(function() {
 				<div class="page-heading kv-page-hero kv-claims-hero">
 
 					<h3 class="heading">
-						<span class="kv-hero-title"><i class="fa fa-file-text-o"></i><span>Edit Claim Form</span></span>
+						<a class="v-btn v-btn-primary kv-claim-back" href="{{ url('/reimbursement') }}"><i class="fa fa-arrow-left" aria-hidden="true"></i> BACK</a>
+						<span class="kv-claim-page-title">ZIPS REIMBURSEMENT FORM</span>
 						<span class="kv-claim-header-actions">
-							<a class="v-btn v-btn-secondary" target="_blank"
-								href="{{ url('/rembursementPdf/' . $reimbursement->id) }}">
-									<i class="fa fa-file-pdf-o"></i> PDF
-							</a>
-							<a class="v-btn v-btn-primary" href="{{ url('/reimbursement') }}"><i class="fa fa-arrow-left " style="margin-right: 5px"> </i>BACK</a>
+							<a class="v-btn v-btn-primary kv-claim-menu" href="{{ url('/reimbursement') }}">MENU</a>
+							<a class="v-btn v-btn-primary kv-claim-pdf" target="_blank" href="{{ url('/rembursementPdf/' . $reimbursement->id) }}">PDF</a>
 						</span>
 					</h3>
 				</div>
@@ -134,11 +132,11 @@ $(function() {
 	                                    @endif
 
 									</div>
-									<div class="col-md-3">
+									<!-- <div class="col-md-3">
 										<label class="radio-inline">
 										  <input type="radio" id="pri" name="zip_type" {{ $reimbursement->zip_type == 1 ? 'checked' : '' }} value="1">USE EXISTING PROBLEM REPORT
 										</label>
-								    </div>
+								    </div> -->
 									<div id="dvPRI" class="col-md-6{{ $errors->has('report_id') ? ' has-error' : '' }}" style="display: none">
 									    {{ Form::select('report_id', $reportIds, null, ['class' => 'selectlist form-control col-md-5','id' => 'custID']) }}
 
@@ -154,7 +152,7 @@ $(function() {
 							   </div>
 					<div class="kv-claim-section-heading"><span>Claim and customer details</span><small>Start with the claim reference, then enter the customer’s contact information.</small></div>
 								
-							<div class="row kv-claim-grid-row">
+							<div class="row kv-claim-grid-row kv-claim-edit-primary-row">
 									<div class="col-md-3 {{ $errors->has('today_date') ? ' has-error' : '' }}" >
                             			<label>Today’s Date</label>
 	                                    <div>
@@ -181,39 +179,28 @@ $(function() {
 			                                    @endif
 										</div>
 	                                </div>
-	                                <div class="col-md-3 {{ $errors->has('original_claim_check') ? ' has-error' : '' }}">
+	                                <div class="col-md-3 kv-original-claim-check {{ $errors->has('original_claim_check') ? ' has-error' : '' }}">
 	                                    <label>Do you have your original Claim check? </label>
 	                                    <div>
-	                                    	<label class="radio-inline">
-											{!! Form::radio('original_claim_check', '1', true,['id' => 'cc1']) !!}
-													Yes
-										     
-										    </label>
-										    <label class="radio-inline">
-											{!! Form::radio('original_claim_check', '0', true,['id' => 'cc2']) !!}
-													No
-										      
-										    </label>
-	                                    </div>	
-										@if ($errors->has('original_claim_check'))
-			                                        <span class="help-block">
-			                                            <strong>{{ $errors->first('original_claim_check') }}</strong>
-			                                        </span>
-			                                    @endif
+	                                        <label class="radio-inline">
+	                                            {!! Form::radio('original_claim_check', '1', true,['id' => 'cc1']) !!}
+	                                            Yes
+	                                        </label>
+	                                        <label class="radio-inline">
+	                                            {!! Form::radio('original_claim_check', '0', true,['id' => 'cc2']) !!}
+	                                            No
+	                                        </label>
+	                                    </div>
+	                                    @if ($errors->has('original_claim_check'))<span class="help-block"><strong>{{ $errors->first('original_claim_check') }}</strong></span>@endif
 	                                </div>
-									
-					<div id="claimDetail" class="col-md-3 {{ $errors->has('claim_detail') ? ' has-error' : '' }}">
-		                                    <label>Check Number</label>
-		                                    <div>
-											{!! Form::text('claim_detail', null, ['class' => 'form-control numbersOnly']) !!}
-											&nbsp;<span id="errmsg"></span>
-											@if ($errors->has('claim_detail'))
-			                                        <span class="help-block">
-			                                            <strong>{{ $errors->first('claim_detail') }}</strong>
-			                                        </span>
-			                                    @endif
-											</div>
-		                                </div>
+	                                <div id="claimDetail" class="col-md-3 {{ $errors->has('claim_detail') ? ' has-error' : '' }}">
+	                                    <label>Check Number</label>
+	                                    <div>
+	                                        {!! Form::text('claim_detail', null, ['class' => 'form-control numbersOnly']) !!}
+	                                        &nbsp;<span id="errmsg"></span>
+	                                        @if ($errors->has('claim_detail'))<span class="help-block"><strong>{{ $errors->first('claim_detail') }}</strong></span>@endif
+	                                    </div>
+	                                </div>
 									
                                 </div>
 				<div class="row kv-claim-fields-wide kv-claim-grid-row">
@@ -465,8 +452,14 @@ $(function() {
                                  <div class="row_blank" style="height:10px;"></div>
                                 <div class="describe-garments">
 								<div class="row">
-									<div class="col-md-9">	
+									<div class="col-md-5">
 										<h4>DESCRIBE ITEM(S):</h4>
+									</div>
+									<div class="col-md-4 kv-claim-inline-total{{ $errors->has('total_desc') ? ' has-error' : '' }}">
+										<label for="total_desc">Total</label>
+										<div class="kv-claim-inline-total-value"><span>$</span>{!! Form::text('total_desc', null, ['class' => 'form-control currency', 'readonly', 'id' => 'total_desc']) !!}
+											@if ($errors->has('total_desc'))<span class="help-block"><strong>{{ $errors->first('total_desc') }}</strong></span>@endif
+										</div>
 									</div>
 									<div class="col-md-3">
 										<a class="btn btn-danger btn-sm pull-right garmentdis_add add-btn add_decription">+ Add More</a>
@@ -542,20 +535,6 @@ $(function() {
 
 							</div>
 							
-							
-							<div class="row kv-claim-total-row"><div class="col-md-4 {{ $errors->has('total_desc') ? ' has-error' : '' }}">
-	                                    <label>Total</label>
-	                                    <div style="position:relative;">
-										<span class="dolor">$</span>
-										{!! Form::text('total_desc', null, ['class' => 'form-control currency','readonly','id'=>'total_desc'])!!}
-										
-										@if ($errors->has('total_desc'))
-			                                        <span class="help-block">
-			                                            <strong>{{ $errors->first('total_desc') }}</strong>
-			                                        </span>
-			                                    @endif
-										</div>
-	                                </div></div>
 							
 							 <div class="kv-claim-section-heading"><span>Claim total and proof of purchase</span><small>Enter the total item value and the customer’s settlement offer.</small></div>
 							 <div class="row_blank" style="height:5px;"></div>
