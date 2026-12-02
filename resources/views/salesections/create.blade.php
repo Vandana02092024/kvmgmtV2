@@ -428,7 +428,6 @@
                               <tr class="thead-Dark">
                                  <th width="130px">Date</th>
                                  <th colspan="2" id="day1" class="text-center"><?php echo date('l m-d-Y',strtotime($dates[0])); ?></th>
-                                 <!--<th colspan="2" id="day2" class="text-center"><?php echo date('l m-d-Y',strtotime($dates[1])); ?></th>-->
                                  <th colspan="2" id="day3" class="text-center"><?php echo date('l m-d-Y',strtotime($dates[2]));; ?></th>
                                  <th colspan="2" id="day4" class="text-center"><?php echo date('l m-d-Y',strtotime($dates[3]));; ?></th>
                                  <th colspan="2" id="day5" class="text-center"><?php echo date('l m-d-Y',strtotime($dates[4]));; ?></th>
@@ -439,8 +438,6 @@
                                  <th></th>
                                  <th class="text-center" style="width:59px;">Units</th>
                                  <th class="text-center">Amount</th>
-                                 <!--<th class="text-center" style="width:59px;">Units</th>
-                                    <th class="text-center">Amount</th>-->
                                  <th class="text-center" style="width:59px;">Units</th>
                                  <th class="text-center">Amount</th>
                                  <th class="text-center" style="width:59px;">Units</th>

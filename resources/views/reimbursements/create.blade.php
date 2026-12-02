@@ -74,8 +74,12 @@ $(function() {
 
 				<div class="page-heading kv-page-hero kv-claims-hero">
 					<h3 class="heading">
-						<span class="kv-hero-title"><i class="fa fa-file-text-o"></i><span>New Claim Form</span></span>
-						<a class="v-btn v-btn-primary" href="{{ url('/reimbursement') }}"><i class="fa fa-arrow-left " style="margin-right: 5px"> </i>BACK</a>
+						<a class="v-btn v-btn-primary kv-claim-back" href="{{ url('/reimbursement') }}"><i class="fa fa-arrow-left" aria-hidden="true"></i> BACK</a>
+						<span class="kv-claim-page-title">ZIPS REIMBURSEMENT FORM</span>
+						<span class="kv-claim-header-actions">
+							<a class="v-btn v-btn-primary kv-claim-menu" href="{{ url('/reimbursement') }}">MENU</a>
+							<button type="button" class="v-btn v-btn-primary kv-claim-pdf" onclick="window.print()">PDF</button>
+						</span>
 					</h3>
 				</div>
 
@@ -97,6 +101,8 @@ $(function() {
 						{{ csrf_field() }}
 						{!! Form::hidden('userRole', $userRole, ['class' => 'form-control ownerCheck']) !!}
                             <div class="main-detail loass_container ">
+								{!! Form::hidden('zip_type', 0) !!}
+								{{-- Existing Problem Report selection is intentionally hidden on the new claim form.
 								<div class="form-group row{{ $errors->has('zip_type') ? ' has-error' : '' }}">
 							   	  <div class="">
 							   	  	<div class="col-md-3">
@@ -127,6 +133,7 @@ $(function() {
 									</div>
 								</div>
 							   </div>
+								--}}
 								<div class="kv-claim-section-heading"><span>Claim and customer details</span><small>Start with the claim reference, then enter the customer’s contact information.</small></div>
 							
 							
@@ -159,7 +166,7 @@ $(function() {
 			                                    @endif
 										</div>
 	                                </div>
-	                                <div class="col-md-3 {{ $errors->has('original_claim_check') ? ' has-error' : '' }}">
+	                                <div class="col-md-3 kv-original-claim-check {{ $errors->has('original_claim_check') ? ' has-error' : '' }}">
 	                                    <label>Do you have your original Claim check? </label>
 	                                    <div>
 	                                    	<label class="radio-inline">
@@ -453,8 +460,14 @@ $(function() {
                                 <div class="row_blank" style="height:10px;"></div>
                                 <div class="describe-garments">
 								<div class="row">
-									<div class="col-md-9">	
+									<div class="col-md-5">
 										<h4>DESCRIBE ITEM(S):</h4>
+									</div>
+									<div class="col-md-4 kv-claim-inline-total{{ $errors->has('total_desc') ? ' has-error' : '' }}">
+										<label for="total_desc">Total</label>
+										<div class="kv-claim-inline-total-value"><span>$</span><input type="text" readonly name="total_desc" id="total_desc" class="form-control currency">
+											@if ($errors->has('total_desc'))<span class="help-block"><strong>{{ $errors->first('total_desc') }}</strong></span>@endif
+										</div>
 									</div>
 									<div class="col-md-3">
 										<a class="btn btn-danger btn-sm pull-right garmentdis_add add-btn add_decription">+ Add More</a>
@@ -513,19 +526,6 @@ $(function() {
 								</table>
 
 							</div>
-							
-								<div class="row kv-claim-total-row"><div class="col-md-4 {{ $errors->has('total_desc') ? ' has-error' : '' }}">
-	                                    <label>Total</label>
-	                                    <div style="position:relative;">
-										<span class="dolor">$</span>
-										<input type="text" readonly name="total_desc" id="total_desc" class="form-control currency">
-										@if ($errors->has('total_desc'))
-			                                        <span class="help-block">
-			                                            <strong>{{ $errors->first('total_desc') }}</strong>
-			                                        </span>
-			                                    @endif
-										</div>
-	                                </div></div>
 							
                             <div class="kv-claim-section-heading"><span>Claim total and proof of purchase</span><small>Enter the total item value and the customer’s settlement offer.</small></div>
                             <div class="row_blank" style="height:5px;"></div>
