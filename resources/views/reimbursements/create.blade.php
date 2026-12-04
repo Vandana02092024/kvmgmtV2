@@ -94,7 +94,7 @@ $(function() {
 </style>
 
 
-<section id="dashboard-page" class="wrap kv-claim-form-page">
+<section id="dashboard-page" class="wrap kv-claim-form-page" style="display:none;">
 	<div class="container-fluid">		
 		<div class="row">
 			<div class="col-sm-12">
@@ -941,7 +941,7 @@ within ten (10) business days of final resolution. Copies of this document are n
 </section>
 
 <section>
-	<div class="container">
+	<div class="container-fluid">
 		<div class="row">
 			<div class="col-sm-12">
 				<div class="page-heading kv-page-hero kv-claims-hero">
