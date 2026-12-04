@@ -48,69 +48,6 @@
       max-width: 30px !important;
       box-sizing: border-box;
    }
-      .kv-daily-entry-fields1.is-single-field {
-    display: grid !important;
-    grid-template-columns: minmax(0, 1fr) !important;
-    width: 100% !important;
-}
-
-/* Single field label */
-.kv-daily-entry-fields1.is-single-field .kv-daily-entry-field2 {
-    width: 100% !important;
-    min-width: 0 !important;
-}
-
-/* Amount wrapper */
-.kv-daily-entry-fields1.is-single-field .kv-daily-entry-input1 {
-    display: block !important;
-    width: 100% !important;
-    min-width: 0 !important;
-}
-
-/* Amount ke andar $ + input + comment button */
-.kv-daily-entry-fields1.is-single-field
-.kv-daily-entry-input1 > div {
-    display: flex !important;
-    width: 100% !important;
-    min-width: 0 !important;
-}
-
-/* Single field Amount input full width */
-.kv-daily-entry-fields1.is-single-field
-.kv-daily-entry-input1 > div input {
-    flex: 1 1 0 !important;
-    width: 0 !important;
-    min-width: 0 !important;
-    max-width: none !important;
-}
-
-
-.kv-daily-entry-fields1:not(.is-single-field) {
-    display: grid !important;
-    grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.3fr) !important;
-    gap: 5px;
-    width: 100%;
-}
-
-/* Units input width small */
-.kv-daily-entry-fields1:not(.is-single-field)
-.kv-daily-entry-field2:first-child
-.kv-daily-entry-input1 > input {
-    flex: 0 0 40px !important;
-    width: 40px !important;
-    min-width: 40px !important;
-    max-width: 40px !important;
-}
-
-/* Normal Amount input remaining width */
-.kv-daily-entry-fields1:not(.is-single-field)
-.kv-daily-entry-field2:last-child
-.kv-daily-entry-input1 > div input {
-    flex: 1 1 0 !important;
-    width: 0 !important;
-    min-width: 0 !important;
-    max-width: none !important;
-}
    .kv-ledger-matrix .units-col {
       width: 40px;
    }
@@ -118,51 +55,74 @@
    .kv-ledger-matrix .amount-col {
       width: 50px;
    }
+   /* Daily ledger inputs share the Sales Amount box size. */
+   .kv-daily-entry-card {
+      --entry-width: 72px;
+      --amount-controls: 3em;
+   }
+
    .kv-daily-entry-fields1 {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 5px;
-   }
-
-   .kv-daily-entry-fields1.is-single-field{
-      display: grid;
-      grid-template-columns: 1fr;
-   }
-
-   .kv-daily-entry-field2 {
-      display: flex;
-      flex-direction: column;
-      width: 100%;
+      grid-template-columns: minmax(0, var(--entry-width)) minmax(0, calc(var(--entry-width) + var(--amount-controls)));
+      gap: 10px;
       min-width: 0;
    }
 
-   .kv-daily-entry-field2 .kv-daily-entry-input1 {
-      /* display: block; */
-      width: 100%;
-      min-width: 100%;
+   .kv-daily-entry-fields1.is-single-field {
+      grid-template-columns: minmax(0, 1fr);
    }
 
-   .kv-daily-entry-field2 .kv-daily-entry-input1 > input {
-      width: 100% !important;
-      box-sizing: border-box;
+   :is(.kv-focus-discounts, .kv-focus-adjustments, .kv-focus-receipts) .kv-daily-entry-fields1.is-single-field {
+      justify-self: end;
+      width: min(100%, calc(var(--entry-width) + var(--amount-controls)));
    }
 
-   .kv-daily-entry-field2 .kv-daily-entry-input1 > div {
+   :is(.kv-focus-discounts, .kv-focus-adjustments, .kv-focus-receipts) .kv-daily-entry-input1 > div {
+      justify-content: flex-end;
+   }
+
+   .kv-daily-column-head .kv-daily-entry-fields1 {
+      grid-column: 2;
+      font-weight: 600;
+   }
+
+   .kv-daily-entry-field2,
+   .kv-daily-entry-input1 {
+      display: block;
+      min-width: 0;
+   }
+
+   .kv-daily-entry-input1,
+   .kv-daily-entry-input1 > div {
       display: flex;
       align-items: center;
       gap: 5px;
+   }
+
+   .kv-daily-entry-input1 > div {
       width: 100%;
       min-width: 0;
    }
 
-   .kv-daily-entry-field2 .kv-daily-entry-input1 > div input {
-      flex: 1 1 0 !important;
-      width: 0 !important;
-      min-width: 0 !important;
-      max-width: none !important;
+   .kv-daily-entry-card .kv-daily-entry-input1 input.form-control {
       box-sizing: border-box;
+      flex: 0 1 var(--entry-width);
+      width: var(--entry-width) !important;
+      min-width: 0 !important;
+      max-width: 100% !important;
+      /* height: 38px;
+      padding: 4px 6px; */
+      border: 1px solid #cfdcef;
+      border-radius: 7px;
    }
-   
+
+   .kv-daily-entry-input1 .sales-comment-trigger {
+      flex-shrink: 0;
+   }
+
+   :is(.kv-focus-discounts, .kv-focus-adjustments, .kv-focus-receipts) .kv-daily-entry-input1 input.form-control {
+      padding: 2px 4px;
+   }
 </style>
 <?php
    function getDatesFromRange($start_date, $end_date, $format = 'Y-m-d') {
@@ -3183,6 +3143,7 @@
       groups.forEach(function (group) {
          var section = focusPanel.querySelector('[data-focus-group="' + group.key + '"] .kv-focus-card-grid');
          section.innerHTML = '';
+         var columns = [];
          group.rows.forEach(function (rowGroup) {
          var rows = table.tBodies[0].querySelectorAll('tr.' + rowGroup.selector);
          if (rowGroup.title && rows.length) {
@@ -3209,13 +3170,16 @@
             card.appendChild(title);
             var fields = document.createElement('div');
             fields.className = 'kv-daily-entry-fields1';
-            if (controls.length === 1) fields.classList.add('is-single-field');
             controls.forEach(function (control) {
                var field = document.createElement('label');
                field.className = 'kv-daily-entry-field2';
                var fieldTitle = document.createElement('small');
                var unit = control.input.getAttribute('unit');
-               fieldTitle.textContent = unit === 'count' ? 'Count' : (unit === 'units' ? 'Units' : 'Amount');
+               var column = unit === 'count' ? 'Count' : (unit === 'units' ? 'Units' : 'Amount');
+               if (columns.indexOf(column) === -1) columns.push(column);
+               field.dataset.column = column;
+               fieldTitle.className = 'sr-only';
+               fieldTitle.textContent = title.textContent + ' ' + column;
                var inputWrap = document.createElement('span');
                inputWrap.className = 'kv-daily-entry-input1';
                moveCellContent(control.cell, inputWrap);
@@ -3226,6 +3190,27 @@
             card.appendChild(fields);
             section.appendChild(card);
          });
+         });
+         if (!columns.length) return;
+         // Keep a missing units input from shifting the amount into its column.
+         if (columns.indexOf('Units') > 0) columns.reverse();
+         var heading = document.createElement('div');
+         heading.className = 'kv-daily-entry-card kv-daily-column-head';
+         heading.setAttribute('aria-hidden', 'true');
+         var headings = document.createElement('div');
+         headings.className = 'kv-daily-entry-fields1';
+         columns.forEach(function (column) {
+            var label = document.createElement('span');
+            label.textContent = column;
+            headings.appendChild(label);
+         });
+         heading.appendChild(headings);
+         section.insertBefore(heading, section.firstChild);
+         section.querySelectorAll('.kv-daily-entry-fields1').forEach(function (fields) {
+            fields.classList.toggle('is-single-field', columns.length === 1);
+         });
+         section.querySelectorAll('.kv-daily-entry-field2').forEach(function (field) {
+            field.style.gridColumn = columns.indexOf(field.dataset.column) + 1;
          });
       });
       updateReconciliation();

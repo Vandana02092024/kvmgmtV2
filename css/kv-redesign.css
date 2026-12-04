@@ -5513,7 +5513,7 @@ body .main-content .kv-page-hero.kv-claims-hero h3.heading>a.v-btn.kv-claim-prim
 /* Keep weekly totals in a compact, scrollable sidebar beside the daily entry. */
 .kv-weekly-ledger .kv-weekly-workspace {
     display: grid;
-    grid-template-columns: minmax(210px, 210px) minmax(0, 1fr);
+    grid-template-columns: minmax(240px, 240px) minmax(0, 1fr);
     align-items: start;
     gap: 16px;
 }
@@ -5522,6 +5522,8 @@ body .main-content .kv-page-hero.kv-claims-hero h3.heading>a.v-btn.kv-claim-prim
     position: sticky;
     top: 12px;
     max-height: calc(100vh - 24px);
+    min-width: 0;
+    overflow-x: hidden;
     overflow-y: auto;
     overscroll-behavior: contain;
 }
@@ -5537,6 +5539,7 @@ body .main-content .kv-page-hero.kv-claims-hero h3.heading>a.v-btn.kv-claim-prim
     display: flex;
     flex-direction: column;
     gap: 4px;
+    overflow: visible;
 }
 
 .kv-weekly-ledger .kv-weekly-summary-sidebar .summary-bx>.widget-content>.kv-summary-grid>[class*="col-"] {
@@ -5559,6 +5562,7 @@ body .main-content .kv-page-hero.kv-claims-hero h3.heading>a.v-btn.kv-claim-prim
 .kv-weekly-ledger .kv-weekly-summary-sidebar .summary-bx .custom-table:not(.kv-summary-compact)>tbody {
     display: block !important;
     max-height: 190px !important;
+    overflow-x: hidden !important;
     overflow-y: auto !important;
 }
 
@@ -5574,7 +5578,6 @@ body .main-content .kv-page-hero.kv-claims-hero h3.heading>a.v-btn.kv-claim-prim
     flex-direction: column;
     gap: 7px;
     margin-bottom: 2px;
-    overflow-x: auto;
 }
 
 .kv-weekly-ledger .kv-weekly-summary-sidebar .kv-summary-stack>.custom-table.kv-summary-compact {
@@ -5690,7 +5693,7 @@ body .main-content .kv-page-hero.kv-claims-hero h3.heading>a.v-btn.kv-claim-prim
 }
 
 .kv-weekly-ledger .kv-daily-focus-layout {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: minmax(0, 1.25fr) repeat(3, minmax(0, 1fr));
     gap: 10px;
 }
 
@@ -5778,9 +5781,6 @@ body .main-content .kv-page-hero.kv-claims-hero h3.heading>a.v-btn.kv-claim-prim
         gap: 12px;
     }
 
-    .kv-weekly-ledger .kv-daily-focus-layout {
-        grid-template-columns: repeat(4, minmax(0, 1fr));
-    }
 }
 
 @media (max-width: 767px) {
