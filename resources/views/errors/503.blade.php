@@ -5,6 +5,8 @@
 
         <link href="https://fonts.googleapis.com/css?family=Lato:100" rel="stylesheet" type="text/css">
 
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        {!! Html::style('css/typography.css?v='.filemtime(base_path('css/typography.css'))) !!}
         <style>
             html, body {
                 height: 100%;
@@ -32,7 +34,7 @@
             }
 
             .title {
-                font-size: 72px;
+                font-size: calc((72px + var(--kv-text-growth, 0px)) * var(--app-font-scale, 1));
                 margin-bottom: 40px;
             }
         </style>

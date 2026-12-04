@@ -10,7 +10,7 @@ body {
 
 body {
     line-height: 20px;
-    font-size: 16px;
+    font-size: var(--kv-text-body, 16px);
     font-family: 'Open Sans', sans-serif;
     background-color: #6784ab;
     color: #fff;
@@ -69,7 +69,7 @@ form {
 
 label {
     font-weight: 600;
-    font-size: 14px;
+    font-size: var(--kv-text-body, 14px);
     margin-bottom: 1px;
 }
 
@@ -149,19 +149,19 @@ label {
 /*text-size*/
 
 .text-xs {
-    font-size: 14px;
+    font-size: var(--kv-text-body, 14px);
 }
 
 .text-sm {
-    font-size: 18px;
+    font-size: calc((18px + var(--kv-text-growth, 0px)) * var(--app-font-scale, 1));
 }
 
 .text-md {
-    font-size: 20px;
+    font-size: calc((20px + var(--kv-text-growth, 0px)) * var(--app-font-scale, 1));
 }
 
 .text-lg {
-    font-size: 26px;
+    font-size: calc((26px + var(--kv-text-growth, 0px)) * var(--app-font-scale, 1));
 }
 
 
@@ -214,12 +214,12 @@ label {
 
 .list-xs>li {
     padding: 5px 0;
-    font-size: 14px;
+    font-size: var(--kv-text-body, 14px);
 }
 
 .list-sm>li {
     padding: 10px 0;
-    font-size: 16px;
+    font-size: var(--kv-text-body, 16px);
 }
 
 
@@ -250,7 +250,7 @@ label {
     white-space: nowrap;
     vertical-align: middle;
     cursor: pointer;
-    font-size: 16px;
+    font-size: var(--kv-text-body, 16px);
     border: 1px solid transparent;
     box-shadow: none;
     outline: none;
@@ -261,27 +261,27 @@ label {
 
 .btn-xs {
     padding: 2px 5px;
-    font-size: 14px;
+    font-size: var(--kv-text-body, 14px);
 }
 
 .btn-sm {
     padding: 3px 10px;
-    font-size: 16px;
+    font-size: var(--kv-text-body, 16px);
 }
 
 .btn-md {
     padding: 5px 12px;
-    font-size: 18px;
+    font-size: calc((18px + var(--kv-text-growth, 0px)) * var(--app-font-scale, 1));
 }
 
 .btn-lg {
     padding: 7px 14px;
-    font-size: 20px;
+    font-size: calc((20px + var(--kv-text-growth, 0px)) * var(--app-font-scale, 1));
 }
 
 .btn-xlg {
     padding: 14px 16px;
-    font-size: 22px;
+    font-size: calc((22px + var(--kv-text-growth, 0px)) * var(--app-font-scale, 1));
 }
 
 
@@ -357,7 +357,7 @@ label {
 .icon-xs {
     width: 25px;
     height: 25px;
-    font-size: 16px;
+    font-size: var(--kv-text-body, 16px);
     vertical-align: middle;
     display: table;
 }
@@ -369,7 +369,7 @@ label {
 .icon-sm {
     width: 35px;
     height: 35px;
-    font-size: 20px
+    font-size: calc((20px + var(--kv-text-growth, 0px)) * var(--app-font-scale, 1))
 }
 
 .icon-sm>i {
@@ -379,7 +379,7 @@ label {
 .icon-md {
     width: 45px;
     height: 45px;
-    font-size: 24px
+    font-size: calc((24px + var(--kv-text-growth, 0px)) * var(--app-font-scale, 1))
 }
 
 .icon-md>i {
@@ -389,7 +389,7 @@ label {
 .icon-lg {
     width: 65px;
     height: 65px;
-    font-size: 32px
+    font-size: calc((32px + var(--kv-text-growth, 0px)) * var(--app-font-scale, 1))
 }
 
 .icon-lg>i {
@@ -399,7 +399,7 @@ label {
 .icon-xlg {
     width: 100px;
     height: 100px;
-    font-size: 58px
+    font-size: calc((58px + var(--kv-text-growth, 0px)) * var(--app-font-scale, 1))
 }
 
 .icon-xlg>i {
@@ -859,7 +859,7 @@ td a.fa {
 .required-mark-field {
     color: red;
     display: block;
-    font-size: 14px;
+    font-size: var(--kv-text-body, 14px);
 }
 
 .alert-dismissable .close,
@@ -912,7 +912,7 @@ td a.fa {
 .tags {
     padding: 1px 8px;
     display: inline-block;
-    font-size: 13px;
+    font-size: var(--kv-text-body, 13px);
     color: #fff
 }
 
@@ -956,7 +956,7 @@ td a.fa {
     display: inline-block;
     min-width: 10px;
     padding: 3px 7px;
-    font-size: 14px;
+    font-size: var(--kv-text-body, 14px);
     font-weight: 700;
     color: #fff;
     line-height: 1;
@@ -1008,7 +1008,7 @@ td a.fa {
 }
 
 .progress-bar {
-    font-size: 12px;
+    font-size: var(--kv-text-caption, 12px);
     line-height: 12px;
 }
 
@@ -1366,7 +1366,7 @@ td a.fa {
 }
 
 h3.heading {
-    font-size: 27px;
+    font-size: calc((27px + var(--kv-text-growth, 0px)) * var(--app-font-scale, 1));
     text-align: center;
 }
 
@@ -1386,7 +1386,7 @@ h3.heading>a:first-child {
     color: #d8d8d8;
     margin-left: 5px;
     cursor: pointer;
-    font-size: 13px;
+    font-size: var(--kv-text-body, 13px);
 }
 
 .widget .bdr-top-1 {
@@ -1403,7 +1403,7 @@ th {
 
 .widget .widget-title {
     margin-bottom: 0;
-    font-size: 18px;
+    font-size: calc((18px + var(--kv-text-growth, 0px)) * var(--app-font-scale, 1));
 }
 
 .widget .widget-title>span {
@@ -1796,7 +1796,7 @@ input.ng-pristine {
 
 .ng-error {
     color: red;
-    font-size: 14px;
+    font-size: var(--kv-text-body, 14px);
 }
 
 a.btn.btn-danger.btn-sm.pull-right.garmentdis_add,
@@ -1818,5 +1818,5 @@ a.btn.btn-danger.btn-sm.pull-right.search_add {
 }
 
 .custom-table .form-control {
-    font-size: 14px!important;
+    font-size: var(--kv-text-body, 14px)!important;
 }

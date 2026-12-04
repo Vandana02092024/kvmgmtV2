@@ -3,7 +3,7 @@
    background: #f6c622;
    color: #382f2f;
    padding: 5px 10px;
-   font-size: 15px;
+   font-size: var(--kv-text-body, 15px);
    }
    .highlight-field  textarea
    {

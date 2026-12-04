@@ -29,10 +29,10 @@ tr.shown td.details-control {
 
 
 .cur_data th{
-	font-size:14px;
+	font-size:var(--kv-text-body, 14px);
 }
 .cur_td {
-    font-size: 14px;
+    font-size: var(--kv-text-body, 14px);
 }
 table.dataTable thead .sorting_asc, .sorting_desc, .sorting {
     background-image: none !important;
@@ -180,13 +180,13 @@ table.dataTable thead .sorting_asc, .sorting_desc, .sorting {
     margin-bottom: 10px;
     box-shadow: 0 1px 3px #ddd;
 }
-.stats-row{font-size: 16px;
+.stats-row{font-size: var(--kv-text-body, 16px);
     margin-bottom: 10px;
     font-weight: 700;}
-	.stats h4{font-size: 16px;
+	.stats h4{font-size: var(--kv-text-body, 16px);
     color: #9a9a9a;
     margin-bottom: 15px;}
-	.stats p{    font-size: 13px;
+	.stats p{    font-size: var(--kv-text-body, 13px);
     color: #272727;}
 	/* Keep menus above report results, with no clipping by the filter card. */
 	.top-filter { position: relative; z-index: 30; }
@@ -198,14 +198,14 @@ table.dataTable thead .sorting_asc, .sorting_desc, .sorting {
 	.top-filter .multiselect-native-select,
 	.top-filter .multiselect-native-select .btn-group { display: block; width: 100%; min-width: 0; }
 	.top-filter .filter-item > .form-control,
-	.top-filter button.multiselect { min-height: 38px; border: 1px solid #aebfd3; border-radius: 6px; color: #18314f; background: #fff; box-shadow: none; font-size: 14px; }
+	.top-filter button.multiselect { min-height: 38px; border: 1px solid #aebfd3; border-radius: 6px; color: #18314f; background: #fff; box-shadow: none; font-size: var(--kv-text-body, 14px); }
 	.top-filter button.multiselect { display: flex; float: none; align-items: center; justify-content: space-between; gap: 8px; text-align: left; }
 	.top-filter button.multiselect:hover, .top-filter .open > button.multiselect { border-color: #5279a5; color: #18314f; background: #f0f5fb; }
 	.top-filter .multiselect-selected-text { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 	.top-filter button.multiselect .caret { flex: 0 0 auto; }
 	.top-filter .multiselect-container { z-index: 40; right: 0; left: 0; min-width: 0; width: 100%; margin-top: 4px; padding: 4px; overflow-x: hidden; overflow-y: auto; border: 1px solid #aebfd3; border-radius: 6px; background: #fff; box-shadow: 0 8px 22px rgba(14,32,55,.18); }
 	.top-filter .multiselect-container > li > a { padding: 0; border-radius: 4px; color: #18314f; background: #fff; white-space: normal; }
-	.top-filter .multiselect-container > li > a > label.checkbox { display: flex; align-items: flex-start; gap: 7px; height: auto; padding: 7px 6px !important; color: inherit; font-size: 14px; line-height: 1.4; overflow-wrap: anywhere; }
+	.top-filter .multiselect-container > li > a > label.checkbox { display: flex; align-items: flex-start; gap: 7px; height: auto; padding: 7px 6px !important; color: inherit; font-size: var(--kv-text-body, 14px); line-height: 1.4; overflow-wrap: anywhere; }
 	.top-filter .multiselect-container > li > a > label > input[type=checkbox] { position: static; flex: 0 0 auto; margin: 2px 0 0; accent-color: #17467c; }
 	.top-filter .multiselect-container > li > a:hover,
 	.top-filter .multiselect-container > li > a:focus { color: #18314f; background: #edf3fa; }
@@ -223,18 +223,18 @@ table.dataTable thead .sorting_asc, .sorting_desc, .sorting {
 	.top-filter .multiselect-filter .multiselect-clear-filter { padding: 5px 6px; }
 	.top-filter .multiselect-filter .multiselect-search { flex: 1 1 0; width: 0; min-width: 0; padding: 5px 6px; color: #18314f; }
 	.kv-report-filter-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 10px 16px; margin-top: 14px; padding-top: 12px; border-top: 1px solid #e3eaf2; }
-	#report-status { flex: 1 1 180px; margin: 0; font-size: 14px; color: #425c79; }
+	#report-status { flex: 1 1 180px; margin: 0; font-size: var(--kv-text-body, 14px); color: #425c79; }
 	#report-status[data-state="error"] { color: #9d2525; }
-	.kv-report-submit { min-height: 38px; padding: 8px 18px; border: 1px solid #193d66; border-radius: 6px; background: #193d66; color: #fff; font-size: 14px; font-weight: 700; }
+	.kv-report-submit { min-height: 38px; padding: 8px 18px; border: 1px solid #193d66; border-radius: 6px; background: #193d66; color: #fff; font-size: var(--kv-text-body, 14px); font-weight: 700; }
 	.kv-report-submit:hover { background: #24537f; }
 	.kv-report-submit:disabled { opacity: .7; cursor: wait; }
 	.kv-report-submit:focus-visible, .kv-report-detail-toggle:focus-visible { outline: 2px solid #2863a5; outline-offset: 2px; }
-	.kv-report-page .widget-header h4 { margin: 0; color: #183653; font-size: 17px; }
+	.kv-report-page .widget-header h4 { margin: 0; color: #183653; font-size: calc((17px + var(--kv-text-growth, 0px)) * var(--app-font-scale, 1)); }
 	.kv-report-table-scroll, .kv-report-page #report_data { overflow-x: auto; }
 	.kv-report-page #current_date { min-width: 405px; margin: 0; }
 	.kv-report-table td, .kv-report-table th, .kv-report-detail-table td, .kv-report-detail-table th { white-space: nowrap; }
 	.kv-report-detail-toggle { min-width: 26px; min-height: 26px; border: 1px solid #aebfd3; border-radius: 5px; background: #edf3fa; color: #183653; font-weight: 700; }
-	.kv-report-empty { padding: 24px 16px; color: #425c79; font-size: 15px; }
+	.kv-report-empty { padding: 24px 16px; color: #425c79; font-size: var(--kv-text-body, 15px); }
 	#myModal.kv-report-flow-modal { z-index: 1300; }
 	.ui-datepicker { z-index: 1201 !important; }
 	#chartdiv-pre {width: 100%; height: 300px;}
@@ -274,7 +274,7 @@ table.dataTable thead .sorting_asc, .sorting_desc, .sorting {
 			<div class="col-md-6">
 				<div class="widget">
 					<div class="widget-header" style="padding-bottom: 10px;">
-						<h4 class="">Current Reporting Data - <span style="font-size: 16px;">{{ $locationName }}</span>
+						<h4 class="">Current Reporting Data - <span style="font-size: var(--kv-text-body, 16px);">{{ $locationName }}</span>
 						</h4>
 					</div>
 					<div class="widget-content"  style=" padding: 0;">
@@ -336,8 +336,8 @@ table.dataTable thead .sorting_asc, .sorting_desc, .sorting {
 				<div class="row">
 					<div class="col-md-12">
 						<h4 class="stats-row" style="float: left;">Last Week - Total Amount</h4>
-						<div style="float: right; font-size: 22px;">
-						<span style="font-size: 16px;">Flow Chart - </span><a href="#myModal" class="chart-icon" aria-label="View weekly and monthly flow charts" data-toggle="modal" data-target="#myModal"><i class="fa fa-line-chart" aria-hidden="true"></i></a>
+						<div style="float: right; font-size: calc((22px + var(--kv-text-growth, 0px)) * var(--app-font-scale, 1));">
+						<span style="font-size: var(--kv-text-body, 16px);">Flow Chart - </span><a href="#myModal" class="chart-icon" aria-label="View weekly and monthly flow charts" data-toggle="modal" data-target="#myModal"><i class="fa fa-line-chart" aria-hidden="true"></i></a>
 						</div>
 					</div>
 				</div>
@@ -411,7 +411,7 @@ table.dataTable thead .sorting_asc, .sorting_desc, .sorting {
     					 	<div class="modal-header">
 					          <button type="button" class="close" data-dismiss="modal">&times;</button>
 					          <h4 class="modal-title" id="report-flow-title">Monthly and weekly flow charts</h4>
-					          <span style="font-size: 16px;">{{ $locationName }}</span>
+					          <span style="font-size: var(--kv-text-body, 16px);">{{ $locationName }}</span>
 					        </div>
 					        <div class="modal-body">
 					        	<div class="container-fluid">

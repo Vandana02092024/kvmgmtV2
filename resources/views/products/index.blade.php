@@ -158,17 +158,17 @@
 	.kv-location-modal  .modal-header { padding: 10px 22px; color: #fff; background: linear-gradient(110deg, #142e4c, #20436d); border-bottom: 0; }
 	.kv-location-modal  .modal-header h4,
 	.kv-location-modal  .modal-header .modal-title { margin: 0 0 4px; color: #fff !important; font-weight: 700; }
-	.kv-location-modal  .modal-header p { margin: 0; color: #d6e2ef; font-size: 14px; }
+	.kv-location-modal  .modal-header p { margin: 0; color: #d6e2ef; font-size: var(--kv-text-body, 14px); }
 	.kv-location-modal  .modal-header .close { color: #fff; opacity: .85; text-shadow: none; }
 	.kv-location-modal  .kv-product-submit,
 	.kv-location-modal  .kv-product-submit:hover,
 	.kv-location-modal  .kv-product-submit:focus,
-	.kv-location-modal  .kv-product-submit:active { min-height: 30px; margin: 0; padding: 8px 18px !important; border: 1px solid #f2bd3b !important; border-radius: 7px; color: #17263b !important; background: #f2bd3b !important; box-shadow: none !important; font-size: 14px; font-weight: 700; line-height: 20px; }
+	.kv-location-modal  .kv-product-submit:active { min-height: 30px; margin: 0; padding: 8px 18px !important; border: 1px solid #f2bd3b !important; border-radius: 7px; color: #17263b !important; background: #f2bd3b !important; box-shadow: none !important; font-size: var(--kv-text-body, 14px); font-weight: 700; line-height: 20px; }
 	.kv-location-modal  .modal-footer .btn-default { min-height: 30px; margin: 0; padding: 8px 18px; border-radius: 7px; }
 	.kv-location-modal  .modal-body { padding: 20px 22px 8px; }
 	.kv-product-form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 18px; }
 	.kv-product-form-grid .form-group { margin: 0; }
-	.kv-product-form-grid label { display: block; margin-bottom: 6px; color: #34506f; font-size: 14px; font-weight: 600; text-transform: uppercase; }
+	.kv-product-form-grid label { display: block; margin-bottom: 6px; color: #34506f; font-size: var(--kv-text-body, 14px); font-weight: 600; text-transform: uppercase; }
 	.kv-product-form-grid .form-control { height: 40px; border-color: #cbd8e7; border-radius: 6px; box-shadow: none; }
 	.kv-location-modal  .modal-footer { padding: 14px 22px; border-top: 1px solid #e7edf4; }
 	@media (max-width: 560px) { .kv-product-form-grid { grid-template-columns: 1fr; } }

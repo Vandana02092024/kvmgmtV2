@@ -250,7 +250,7 @@ textarea.form-control.animated {
 						
 						<div class="row form-group">
 							<div class="row">
-								<label class="col-sm-2" style="margin-left:31px;font-size:14px;">COMMENT</label>
+								<label class="col-sm-2" style="margin-left:31px;font-size:var(--kv-text-body, 14px);">COMMENT</label>
 								<div class="col-sm-6"><textarea name="comments" id="comments" class="form-control animated">{{ $original_order_detail[0]->comments }}</textarea></div>
 							</div>
 						</div>

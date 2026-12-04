@@ -544,7 +544,7 @@ $dates = getDatesFromRange($sDate, $eDate);
 
 <style type="text/css">
    .quick-info>li{vertical-align: middle;}
-   .quick-info>li>span{font-size: 22px; margin-right: 20px; font-weight:800}
+   .quick-info>li>span{font-size: calc((22px + var(--kv-text-growth, 0px)) * var(--app-font-scale, 1)); margin-right: 20px; font-weight:800}
    .custom-table .form-control{height: 20px; font-weight: normal; border-color: #eee; text-align: center; margin-bottom:0;}
    .custom-table{margin-bottom:0;}
    .custom-table>thead{    background-color: #382f2f;
@@ -553,7 +553,7 @@ $dates = getDatesFromRange($sDate, $eDate);
 
    .custom-table>tbody>tr>th,
    .custom-table>tbody>tr>td,
-   .custom-table>thead>tr>th{    padding: 4px 10px!important; font-size: 14px; font-weight: bold; border-bottom:0; border-top: 0; }
+   .custom-table>thead>tr>th{    padding: 4px 10px!important; font-size: var(--kv-text-body, 14px); font-weight: bold; border-bottom:0; border-top: 0; }
    .custom-table>tbody>tr:nth-child(odd){}
 
 
