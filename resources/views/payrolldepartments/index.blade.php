@@ -20,7 +20,8 @@
 				<br />
 			</div>
 		</div>
-        @if(Session::has('message'))<div class="alert alert-success">{{ Session::get('message') }}</div>@endif
+        @include('shared.settings-record-status')
+    @if(Session::has('message'))<div class="alert alert-success">{{ Session::get('message') }}</div>@endif
         <div class="row"><div class="col-sm-12 col-xs-12"><div class="widget"><div class="widget-content"><div class="responsive-table">
             <table id="example" class="table table-striped table-bordered" cellspacing="0" width="100%"><thead><tr><th>PAYROLL DEPARTMENT</th><th>ACTION</th></tr></thead><tbody>
                 @foreach($payrolldepartments as $payrolldep)<tr><td>{{ $payrolldep->name }}</td><td>

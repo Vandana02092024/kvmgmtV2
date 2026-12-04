@@ -75,13 +75,13 @@
     .kv-location-modal .modal-dialog { width: min(620px, calc(100% - 24px)); margin: 7vh auto 20px; }
     .kv-location-modal .modal-content { overflow: visible; border: 1px solid #dce5ef; border-radius: 12px; box-shadow: 0 18px 48px rgba(15,35,61,.24); }
     .kv-location-modal .modal-header { position: relative; padding: 10px 20px; border: 0; color: #fff; background: linear-gradient(112deg,#122b49,#1b3d68); border-radius: 11px 11px 0 0; }
-    .kv-location-modal .modal-title { margin: 0 32px 4px 0; color: #fff; font-size: 17px; font-weight: 700; }
-    .kv-location-modal .modal-header p { margin: 0; color: #cfdaea; font-size: 11px; }
-    .kv-location-modal .modal-header .close { position: absolute; top: 12px; right: 16px; color: #fff; font-size: 25px; opacity: .85; text-shadow: none; }
+    .kv-location-modal .modal-title { margin: 0 32px 4px 0; color: #fff; font-size: 19px; font-weight: 700; }
+    .kv-location-modal .modal-header p { margin: 0; color: #cfdaea; font-size: 13px; }
+    .kv-location-modal .modal-header .close { position: absolute; top: 12px; right: 16px; color: #fff; font-size: 27px; opacity: .85; text-shadow: none; }
     .kv-location-modal .modal-body { padding: 18px 20px; }
     .kv-settings-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 13px 16px; }
     .kv-settings-fields .form-group { min-width: 0; margin: 0; }
-    .kv-settings-fields .form-group > label { display: block; margin-bottom: 6px; color: #526780; font-size: 11px; font-weight: 700; text-transform: uppercase; }
+    .kv-settings-fields .form-group > label { display: block; margin-bottom: 6px; color: #526780; font-size: 13px; font-weight: 700; text-transform: uppercase; }
     .kv-settings-fields .form-control { height: 38px; border: 1px solid #d1dce9; border-radius: 6px; box-shadow: none; }
     .kv-settings-fields .kv-settings-location-field { grid-column: 1 / -1; }
     .kv-location-multiselect { position: relative; }
@@ -91,12 +91,12 @@
     .kv-location-multiselect.is-open .kv-location-multiselect-menu { display: block; }
     .kv-location-search { width: 100%; height: 34px; margin-bottom: 6px; padding: 6px 9px; border: 1px solid #d7e0eb; border-radius: 5px; }
     .kv-location-options { max-height: 180px; overflow-y: auto; }
-    .kv-location-option { display: block; margin: 0; padding: 7px 8px; border-radius: 4px; color: #334d68; font-size: 12px; font-weight: 400; cursor: pointer; }
+    .kv-location-option { display: block; margin: 0; padding: 7px 8px; border-radius: 4px; color: #334d68; font-size: 14px; font-weight: 400; cursor: pointer; }
     .kv-location-option:hover { background: #f1f5f9; }
     .kv-location-option input { margin: 0 7px 0 0; vertical-align: middle; }
     .kv-location-select-all { margin-bottom: 4px; border-bottom: 1px solid #e9eef4; font-weight: 600; }
     .kv-location-modal .modal-footer { display: flex; justify-content: flex-end; gap: 8px; padding: 13px 20px; border-top: 1px solid #e6edf4; border-radius: 0 0 11px 11px; background: #f8fafc; }
-    .kv-location-modal .modal-footer .btn { min-height: 36px; margin: 0; padding: 8px 14px; border-radius: 7px; font-size: 11px; font-weight: 700; }
+    .kv-location-modal .modal-footer .btn { min-height: 36px; margin: 0; padding: 8px 14px; border-radius: 7px; font-size: 13px; font-weight: 700; }
     .kv-location-modal .kv-settings-submit { border: 1px solid #f2bd3b; color: #17263b; background: #f2bd3b; }
     .kv-location-modal .kv-settings-submit:hover,
     .kv-location-modal .kv-settings-submit:focus { border-color: #ffd15e; color: #17263b; background: #ffd15e; }

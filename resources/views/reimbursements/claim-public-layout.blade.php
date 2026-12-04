@@ -10,7 +10,7 @@ body.kv-public-claim .main-content{float:none;width:100%;padding:0!important;mar
 .kv-public-claim .kv-claim-form-page .kv-claim-form .main-detail{border:1px solid #dce5ef}
 .kv-public-claim .kv-claim-form-page .kv-claim-form .kv-claim-grid-row .form-group{margin-bottom:0}
 .kv-public-claim .kv-claim-form-page .kv-claim-form input[readonly]{background:#f8fafc}
-.kv-public-claim .kv-claim-form-page .kv-claim-form .claim-store-note{margin:0 0 16px;color:#718198;font-size:11px}
+.kv-public-claim .kv-claim-form-page .kv-claim-form .claim-store-note{margin:0 0 16px;color:#718198;font-size:13px}
 .kv-public-claim .kv-claim-form-page .kv-claim-form .claim-item-action{border:0;cursor:pointer}
 .kv-public-claim button:disabled{opacity:.5;cursor:default}
 .kv-public-claim .claim-total-value{display:block;max-width:240px;padding-left:28px}
@@ -19,7 +19,7 @@ body.kv-public-claim .main-content{float:none;width:100%;padding:0!important;mar
 .kv-public-claim .claim-item-amount .dolor{position:absolute;top:10px;left:9px}
 .kv-public-claim .errors{padding:12px 16px;margin-bottom:16px;border:1px solid #ebc1bd;border-radius:8px;background:#fff0ef;color:#8b2b25}
 .kv-public-claim .panel{padding:24px;margin:24px auto;max-width:900px}
-.kv-public-claim footer{text-align:center;font-size:11px;color:#718198;padding:0 16px 24px}
+.kv-public-claim footer{text-align:center;font-size:13px;color:#718198;padding:0 16px 24px}
 .kv-public-claim [hidden]{display:none!important}
 </style></head>
 <body class="kv-app-body kv-section-reimbursement kv-module-screen kv-public-claim"><main class="main-content">@yield('content')</main><footer>Your information is shared with the store to review your claim.</footer></body></html>

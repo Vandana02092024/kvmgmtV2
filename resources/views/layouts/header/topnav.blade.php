@@ -33,8 +33,9 @@
         ['label' => 'Company Dashboard', 'icon' => 'fa-building-o', 'url' => url('/dashboard'), 'sections' => ['dashboard']],
         ['label' => 'Locations', 'icon' => 'fa-map-marker', 'url' => url('/location?company=1'), 'sections' => ['location']],
         ['label' => 'Users', 'icon' => 'fa-users', 'url' => url('/user?company=1'), 'sections' => ['user']],
-        ['label' => 'Products', 'icon' => 'fa-cube', 'url' => url('/product?company=1'), 'sections' => ['product']],
-        ['label' => 'Vendors', 'icon' => 'fa-truck', 'url' => url('/seller?company=1'), 'sections' => ['seller', 'vendor']],
+        // Temporarily hidden; uncomment to restore Products and Vendors in company settings.
+        // ['label' => 'Products', 'icon' => 'fa-cube', 'url' => url('/product?company=1'), 'sections' => ['product']],
+        // ['label' => 'Vendors', 'icon' => 'fa-truck', 'url' => url('/seller?company=1'), 'sections' => ['seller', 'vendor']],
         ['label' => 'Categories', 'icon' => 'fa-tags', 'url' => url('/category?company=1'), 'sections' => ['category']],
     ];
 
@@ -219,8 +220,10 @@
                     <li class="{{ $currentSection == 'user' ? 'active' : '' }}"><a href="{{ url('/user?location_scope=' . session()->get('location_id')) }}"><i class="fa fa-users"></i> Users</a></li>
                     <li class="{{ $currentSection == 'asign_loaction' ? 'active' : '' }}"><a href="{{ url('/asign_loaction') }}"><i class="fa fa-th-list"></i> Menu assignments</a></li>
                     <li class="kv-settings-heading">Catalog</li>
+                    {{-- Temporarily hidden; uncomment to restore Products and Vendors in store settings.
                     <li class="{{ $currentSection == 'product' ? 'active' : '' }}"><a href="{{ url('/product?location_scope=' . session()->get('location_id')) }}"><i class="fa fa-cube"></i> Products</a></li>
                     <li class="{{ in_array($currentSection, ['seller', 'vendor']) ? 'active' : '' }}"><a href="{{ url('/seller?location_scope=' . session()->get('location_id')) }}"><i class="fa fa-truck"></i> Vendors</a></li>
+                    --}}
                     <li class="{{ $currentSection == 'category' ? 'active' : '' }}"><a href="{{ url('/category?location_scope=' . session()->get('location_id')) }}"><i class="fa fa-tags"></i> Categories</a></li>
                     <li class="kv-settings-heading">Sales setup</li>
                     <li class="{{ $currentSection == 'discount' ? 'active' : '' }}"><a href="{{ url('/discount') }}"><i class="fa fa-tags"></i> Discounts &amp; Credits</a></li>

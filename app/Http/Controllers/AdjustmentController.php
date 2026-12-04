@@ -29,7 +29,7 @@ class AdjustmentController extends Controller
      */
     public function index($openAddModal = false, $openEditId = null)
     {
-        $adjustments = \DB::table('adjustments')->select('adjustments.*')->orderBy('sorting_order', 'asc')->get();
+        $adjustments = \App\Support\SettingsRecordStatus::apply(\DB::table('adjustments'), 'adjustments.status', $openEditId)->select('adjustments.*')->orderBy('sorting_order', 'asc')->get();
 		$locations = $this->locations;
 		$locationSelections = [];
 		foreach (\DB::table('adjustment_locations')->select('adjustment', 'location')->distinct()->get() as $link) {

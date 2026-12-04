@@ -13,7 +13,7 @@
     <div class="container">
         <div class="row">
             <div class="col-md-12 text-center">
-                <h4 class="mt-4 mb-5" style="font-size: 32px"> SELECT A LOCATION</h4>
+                <h4 class="mt-4 mb-5" style="font-size: 34px"> SELECT A LOCATION</h4>
             </div>
         </div>
         <div class="row" style="margin-top: 40px;">

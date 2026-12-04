@@ -23,7 +23,7 @@ class CategoryController extends Controller
     public function index()
     {
         //$categories = Category::all();
-		$categories = Category::orderBy('rank')->get();
+		$categories = \App\Support\SettingsRecordStatus::apply(Category::query(), 'categories.status')->orderBy('rank')->get();
         return view('categories.index', compact('categories'));
     }
 
@@ -34,7 +34,7 @@ class CategoryController extends Controller
      */
     public function create()
     {
-        $categories = Category::orderBy('rank')->get();
+        $categories = \App\Support\SettingsRecordStatus::apply(Category::query(), 'categories.status')->orderBy('rank')->get();
         return view('categories.index', compact('categories'))->with('openAddCategoryModal', true);
     }
 
@@ -69,7 +69,7 @@ class CategoryController extends Controller
      */
     public function edit(Category $category)
     {
-        $categories = Category::orderBy('rank')->get();
+        $categories = \App\Support\SettingsRecordStatus::apply(Category::query(), 'categories.status', $category->id ?? null)->orderBy('rank')->get();
         return view('categories.index', compact('categories'))->with('openEditCategoryId', $category->id);
     }
 

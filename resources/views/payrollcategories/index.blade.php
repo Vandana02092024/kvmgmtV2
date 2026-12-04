@@ -22,7 +22,8 @@
 				<br />
 			</div>
 		</div>
-        @if(Session::has('message'))
+        @include('shared.settings-record-status')
+    @if(Session::has('message'))
         <div class="alert alert-success">{{ Session::get('message') }}</div>@endif
         <div class="row">
             <div class="col-sm-12 col-xs-12">

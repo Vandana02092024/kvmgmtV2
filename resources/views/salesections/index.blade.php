@@ -38,9 +38,8 @@
         box-sizing: border-box;
     }
 
-    #from_date,
-    #to_date {
-        width: 190px;
+    #report_date_range {
+        width: 160px;
         min-width: 150px;
     }
 
@@ -51,9 +50,14 @@
 
     #searchButton {
         cursor: pointer;
-        font-size: 18px;
+        font-size: 20px;
         padding: 5px;
+        border: 0;
+        background: transparent;
+        color: inherit;
     }
+    #searchButton { min-height: 36px; padding: 7px 14px; border: 1px solid #193d66; border-radius: 6px; color: #fff; background: #193d66; font-size: 13px; font-weight: 700; white-space: nowrap; }
+    #searchButton:hover { background: #24537f; }
 
     /* Keep DataTables Show Entries on one line */
     #example_length {
@@ -122,27 +126,25 @@
             </div>
         @endif
 
+        @if($errors->hasAny(['date', 'search', 'from', 'to']))
+            <div class="alert alert-danger" role="alert">{{ $errors->first('date') ?: $errors->first('search') ?: $errors->first('from') ?: $errors->first('to') }}</div>
+        @endif
+
         <div class="row">
             <div class="col-sm-12">
                 <div class="widget">
 					<div class="row kv-sales-toolbar">
-                        <div class="kv-sales-filters">
+                        <form class="kv-sales-filters" id="sales-report-filters" method="GET" action="{{ route('salesection.filter.data') }}">
+							<label class="sr-only" for="report_date_range">Select a reporting week</label>
 							<input
-								type="date"
-								title="From Date"
-								name="from_date"
-								id="from_date"
+								type="text"
+								title="Select the reporting week"
+								name="week_range"
+								id="report_date_range"
 								class="form-control"
-								value="{{ empty($from_date) ? '' : $from_date }}"
-							/>
-
-							<input
-								type="date"
-								title="To Date"
-								name="to_date"
-								id="to_date"
-								class="form-control"
-								value="{{ empty($to_date) ? '' : $to_date }}"
+								value="{{ !empty($selectedWeek) ? date('m-d-Y', strtotime($selectedWeek['start_date'])).' - '.date('m-d-Y', strtotime($selectedWeek['end_date'])) : '' }}"
+								placeholder="Select week"
+								autocomplete="off"
 							/>
 
 							<input
@@ -151,12 +153,12 @@
 								id="search"
 								class="form-control"
 								placeholder="WEEK #"
+                                aria-label="Store week number"
+                                value="{{ empty($selected_date) ? request('search', '') : '' }}"
 							/>
 
-							<label style="margin: 0;">
-								<i class="fa fa-search" id="searchButton"></i>
-							</label>
-						</div>
+							<button type="submit" id="searchButton">FILTER</button>
+						</form>
 
 					</div>
                     <div class="widget-content">
@@ -305,16 +307,16 @@
 $(function () {
     // The database now selects one page. Do not paginate that page again.
     $('#example').DataTable({aaSorting: [], paging: false, info: false, searching: false});
-    $('#searchButton').on('click', function () {
-        var query = $.param({search: $('#search').val(), from: $('#from_date').val(), to: $('#to_date').val()});
-        window.location.href = {!! json_encode(route('salesection.filter.data')) !!} + '?' + query;
+    $('#report_date_range').daterangepicker({
+        autoUpdateInput: false,
+        locale: { format: 'MM-DD-YYYY', separator: ' - ', cancelLabel: 'Clear' }
     });
-    $('#search').on('keypress', function (event) {
-        if (event.key === 'Enter') {
-            event.preventDefault();
-            $('#searchButton').click();
-        }
+    $('#report_date_range').on('apply.daterangepicker', function (event, picker) {
+        $(this).val(picker.startDate.format('MM-DD-YYYY') + ' - ' + picker.endDate.format('MM-DD-YYYY'));
+        $('#search').val('');
+        this.form.requestSubmit();
     });
+    $('#report_date_range').on('cancel.daterangepicker', function () { $(this).val(''); });
 });
 </script>
 

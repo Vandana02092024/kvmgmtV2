@@ -28,7 +28,7 @@ class ReceiptController extends Controller
      */
     public function index($openAddModal = false, $openEditId = null)
     {
-        $receipts =  \DB::table('receipts')->select('receipts.*')->orderBy('sorting_order', 'asc')->get();
+        $receipts =  \App\Support\SettingsRecordStatus::apply(\DB::table('receipts'), 'receipts.status', $openEditId)->select('receipts.*')->orderBy('sorting_order', 'asc')->get();
 		$locations = $this->locations;
 		$locationSelections = [];
 		foreach (\DB::table('receipt_locations')->select('receipt', 'location')->distinct()->get() as $link) {

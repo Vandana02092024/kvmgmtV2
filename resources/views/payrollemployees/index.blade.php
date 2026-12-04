@@ -21,7 +21,7 @@
 				<br />
 			</div>
 		</div>
-    <div class="row"><div class="col-sm-12"><ul class="inline-list pull-right"><li>SELECT OPTION : </li><li><select class="pull-right" name="archiveValue" id="archiveValue"><option value="all">All</option><option value="archive">Archive</option><option value="unarchive">Unarchive</option></select></li></ul></div></div>
+    @include('shared.settings-record-status')
     @if(Session::has('message'))<div class="alert alert-success">{{ Session::get('message') }}</div>@endif
     <div class="row"><div class="col-sm-12 col-xs-12"><div class="widget"><div class="widget-content"><div class="responsive-table" id="showData">
         <table id="example" class="table table-striped table-bordered" cellspacing="0" width="100%"><thead><tr><th>PAYROLL EMPLOYEE</th><th>ACTION</th></tr></thead><tbody>
@@ -49,6 +49,5 @@
 <script>
 $(function(){ $('#example').DataTable({ordering:false}); });
 $('.delete').on('submit',function(){return confirm('Do you want to delete this user?');});
-$('#archiveValue').on('change',function(){var selectedOption=$(this).val();$.ajax({type:'POST',dataType:'html',url:"{{ url('/') }}/viewAllData",data:{selectedOption:selectedOption},success:function(data){$('#showData').html(data);}});});
 </script>
 @endsection

@@ -29,8 +29,8 @@
 				<div class="page-heading kv-assign-menu-heading kv-page-hero">
 					<h3 class="heading kv-assign-menu-title">ASSIGN MENU</h3>
 					<div class="kv-assign-menu-actions">
-						<form class="widget ng-pristine ng-valid" method="POST" id="form" action="{{ url('/asign_loaction') }}">
-							{{ csrf_field() }}
+						<form class="widget ng-pristine ng-valid" method="GET" id="form" action="{{ url('/asign_loaction') }}">
+							<input type="hidden" name="record_status" value="{{ \App\Support\SettingsRecordStatus::mode() }}">
 							<select name="location" class="form-control" aria-label="Select location" onchange="$('#form').submit()">
 								<option value="">Select location</option>
 							@foreach ($list as $value)
@@ -50,6 +50,7 @@
 				</div>
 			</div>
 		</div>
+		@include('shared.settings-record-status')
 		<div class="row">
 
 			@if(Session::has('message'))

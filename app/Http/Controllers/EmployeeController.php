@@ -32,7 +32,7 @@ class EmployeeController extends Controller
         //$employees = Employee::all();
 		
 		
-         $employees = \DB::table('employees')
+         $employees = \App\Support\SettingsRecordStatus::apply(\DB::table('employees'), 'employees.status')
             ->join('locations', 'employees.emplocation', '=', 'locations.id')            
             ->select('employees.*', 'locations.location')
             ->get();

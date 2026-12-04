@@ -27,7 +27,8 @@
 			</div>
 		</div>
 
-		@if(Session::has('message'))
+		@include('shared.settings-record-status')
+    @if(Session::has('message'))
             <div class="alert alert-success">
                 {{ Session::get('message') }}
             </div>
@@ -104,6 +105,7 @@
 							<h4 class="modal-title" id="addLocationTitle">Add Location</h4>
 						</div>
 						<div class="modal-body">
+							@if($errors->has('location_create'))<div class="alert alert-danger" role="alert">{{ $errors->first('location_create') }}</div>@endif
 							<div class="kv-location-fields">
 								<div class="form-group{{ $errors->has('location_code') ? ' has-error' : '' }}">
 									<label for="new-location-code">LOCATION CODE</label>
@@ -123,15 +125,31 @@
 								<div class="form-group">
 									<label for="new-location-rank">RANK</label>
 									<input id="new-location-rank" type="text" name="rank" class="form-control" value="{{ old('rank') }}">
+									@if($errors->has('rank'))<span class="help-block">{{ $errors->first('rank') }}</span>@endif
 								</div>
 								<div class="form-group">
 									<label for="new-location-rate">RATE</label>
 									<input id="new-location-rate" type="text" name="rate" class="form-control" value="{{ old('rate') }}">
+									@if($errors->has('rate'))<span class="help-block">{{ $errors->first('rate') }}</span>@endif
 								</div>
 								<div class="form-group">
 									<label for="new-location-entity">ENTITY</label>
 									<input id="new-location-entity" type="text" name="entity_name" class="form-control" value="{{ old('entity_name') }}">
+									@if($errors->has('entity_name'))<span class="help-block">{{ $errors->first('entity_name') }}</span>@endif
 								</div>
+								@if(in_array(Auth::user()->role, ['Owner', 'Admin'], true))
+								<div class="form-group kv-location-copy-settings{{ $errors->has('copy_settings_from') ? ' has-error' : '' }}">
+									<label for="new-location-copy-settings">COPY SETTINGS FROM LOCATION</label>
+									<select id="new-location-copy-settings" name="copy_settings_from" class="form-control" aria-describedby="new-location-copy-settings-note">
+										<option value="">Do not copy settings</option>
+										@foreach($settingsSourceLocations as $sourceLocation)
+											<option value="{{ $sourceLocation->id }}" @selected((string) old('copy_settings_from') === (string) $sourceLocation->id)>{{ $sourceLocation->location }} ({{ $sourceLocation->location_code }})</option>
+										@endforeach
+									</select>
+									<small class="kv-location-note" id="new-location-copy-settings-note">Copies sales setup, payroll categories and departments, menu settings and vendor delivery days. Employees and reports are not copied.</small>
+									@if($errors->has('copy_settings_from'))<span class="help-block">{{ $errors->first('copy_settings_from') }}</span>@endif
+								</div>
+								@endif
 							</div>
 						</div>
 						<div class="modal-footer">
@@ -214,7 +232,7 @@
 			$('#editLocationModal{{ $openEditLocationId }}').modal('show');
 		@endif
 	} );
-	@if ($errors->has('location_code') || $errors->has('location'))
+	@if ($errors->hasAny(['location_code', 'location', 'startdate', 'rank', 'rate', 'entity_name', 'copy_settings_from', 'location_create']))
 		$('#addLocationModal').modal('show');
 	@endif
 	$(".delete").on("submit", function(){

@@ -29,7 +29,7 @@ class SaleController extends Controller
      */
     public function index($openAddModal = false, $openEditId = null)
     {
-        $sales = \DB::table('sales')->select('sales.*')->orderBy('sorting_order', 'asc')->get();
+        $sales = \App\Support\SettingsRecordStatus::apply(\DB::table('sales'), 'sales.status', $openEditId)->select('sales.*')->orderBy('sorting_order', 'asc')->get();
 		$locations = $this->locations;
 		$locationSelections = [];
 		foreach (\DB::table('sale_locations')->select('sale', 'location')->distinct()->get() as $link) {

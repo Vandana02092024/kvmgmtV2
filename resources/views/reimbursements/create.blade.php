@@ -35,7 +35,7 @@ $(function() {
   }
   #describe-garment-table>thead>tr>th
   {
-  	font-size: 12px;
+    font-size: 14px;
 
   }
   textarea.form-control.animated {
@@ -531,11 +531,11 @@ $(function() {
                             <div class="row_blank" style="height:5px;"></div>
                                  <div class="row kv-claim-terms">
                                 	<div class="col-md-12">
-                                       <p style="font-size:13px"><b>PROOF OF PURCHASE (one of the following):</b> 1) Original or duplicate receipt from store, 2) Itemized credit card receipt, or 3) Monthly statement from store where purchased</p>
+                                       <p style="font-size:15px"><b>PROOF OF PURCHASE (one of the following):</b> 1) Original or duplicate receipt from store, 2) Itemized credit card receipt, or 3) Monthly statement from store where purchased</p>
                                 	 </div>
                                  </div>
                                  <div class="row_blank" style="height:5px;"></div>
-                                 <div class="row kv-claim-terms"><div class="col-md-12"><p style="font-size:13px">After allowing for depreciation from age and wear, I would be willing to accept $
+                                 <div class="row kv-claim-terms"><div class="col-md-12"><p style="font-size:15px">After allowing for depreciation from age and wear, I would be willing to accept $
 								 <input type="text" name="proof_purchase" class="currency kv-claim-proof-amount">@if ($errors->has('proof_purchase'))
 			                                        <span class="help-block">
 			                                            <strong>{{ $errors->first('proof_purchase') }}</strong>
@@ -544,10 +544,10 @@ $(function() {
 								 as full settlement of this claim. I acknowledge that this listed amount is an offer made
 by me to be considered by ZIPS. Please note that once the claim is resolved, the item(s), for which you received compensation will remain in our possession.</p></div></div>
                                 <div class="row_blank" style="height:5px;"></div>
-                                 <div class="row kv-claim-terms"><div class="col-md-12"><p style="font-size:13px">Customer is responsible to ensure this form is filled out completely and legibly. Store Credit will be added to Customer account or check is mailed to the home address listed above
+                                 <div class="row kv-claim-terms"><div class="col-md-12"><p style="font-size:15px">Customer is responsible to ensure this form is filled out completely and legibly. Store Credit will be added to Customer account or check is mailed to the home address listed above
 within ten (10) business days of final resolution. Copies of this document are not provided.</p></div></div>
 <div class="row_blank" style="height:5px;"></div>
-                                 <div class="row"><div class="col-md-12"><p style="font-size:13px">The statements I made above are true and correct.</p></div></div>
+                                 <div class="row"><div class="col-md-12"><p style="font-size:15px">The statements I made above are true and correct.</p></div></div>
                                  
 
                                 <div class="office-use-section">

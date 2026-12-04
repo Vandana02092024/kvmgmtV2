@@ -30,7 +30,7 @@ class UserController extends Controller
      */
     public function index()
     {
-        $users = User::all();
+        $users = \App\Support\SettingsRecordStatus::apply(User::query(), 'users.status')->get();
         // $users = \DB::table('users')
         //     ->leftJoin('user_locations', 'users.id', '=', 'user_locations.user')
         //     ->leftJoin('locations', 'locations.id', '=', 'user_locations.location')

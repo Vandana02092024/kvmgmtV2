@@ -204,13 +204,34 @@ class SalesectionController extends Controller
 
 	public function filterdata(Request $request , $count = null)
     {
-
-    	$search = $request->query('search');
-    	$from_date = $request->query('from');
-    	$to_date = $request->query('to');
+        $validated = $request->validate([
+            'date' => 'nullable|date_format:Y-m-d',
+            'week_range' => ['nullable', 'regex:/^\d{2}-\d{2}-\d{4} - \d{2}-\d{2}-\d{4}$/'],
+            'search' => 'nullable|integer|min:0',
+            'from' => 'nullable|date_format:Y-m-d',
+            'to' => 'nullable|date_format:Y-m-d',
+        ]);
+        $selected_date = ($validated['date'] ?? null) ?: null;
+        $selectedWeek = $selected_date ? getStartAndEndDatebyweek(getWeekByDate($selected_date), $selected_date) : null;
+        if (!empty($validated['week_range'])) {
+            [$rangeStart, $rangeEnd] = explode(' - ', $validated['week_range']);
+            $rangeStartDate = \DateTime::createFromFormat('!m-d-Y', $rangeStart);
+            $rangeEndDate = \DateTime::createFromFormat('!m-d-Y', $rangeEnd);
+            if (!$rangeStartDate || !$rangeEndDate || $rangeEndDate < $rangeStartDate || $rangeStartDate->diff($rangeEndDate)->days !== 6) {
+                throw \Illuminate\Validation\ValidationException::withMessages(['week_range' => 'Select a valid seven-day reporting week.']);
+            }
+            $selectedWeek = ['start_date' => $rangeStartDate->format('Y-m-d'), 'end_date' => $rangeEndDate->format('Y-m-d')];
+            $selected_date = null;
+        }
+        $search = $validated['search'] ?? null;
+        $from_date = $validated['from'] ?? null;
+        $to_date = $validated['to'] ?? null;
 
     	$count = empty($count) ? 10 : $count;
     	$locationId = Session::get('location_id');
+        if (empty($locationId)) {
+            return redirect()->back()->with('message', 'Please select a location first.');
+        }
 
 	     $weekStartSql = 'DATE_SUB(dataDate, INTERVAL MOD(DAYOFWEEK(dataDate), 7) DAY)';
 	     $query = DB::table('salesections')
@@ -221,11 +242,13 @@ class SalesectionController extends Controller
 	        ->orderBy('periodStart', 'DESC')
         ->orderBy('dataDate', 'DESC');
 
-         if (!empty($search)) {
+         if (!$selectedWeek && !empty($search)) {
 	        $locationStartDate = DB::table('locations')->where('id', $locationId)->value('startdate');
 	        $query->whereRaw('FLOOR(DATEDIFF('.$weekStartSql.', ?)/7)+1 = ?', [$locationStartDate, $search]);
 	    }
-	    if (!empty($from_date) && !empty($to_date)) {
+	    if ($selectedWeek) {
+            $query->whereBetween('dataDate', [$selectedWeek['start_date'], $selectedWeek['end_date']]);
+        } elseif (!empty($from_date) && !empty($to_date)) {
 	        $query->whereRaw($weekStartSql.' between ? and ?', [$from_date, $to_date]);
 	    }
 	    $data = $query->paginate($count);
@@ -240,7 +263,7 @@ class SalesectionController extends Controller
 		$sDateStore = $startDate && !empty($startDate->startdate) ? strtotime($startDate->startdate) : null;
 
 		app(\App\Services\SalesReport\SalesReportDailyMetrics::class)->attachWeekly($data, $locationId);
-    		return view('salesections.index', compact('data','sDateStore','count','from_date','to_date'));
+		return view('salesections.index', compact('data','sDateStore','count','selected_date','selectedWeek'));
 	}
 
 	/**

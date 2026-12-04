@@ -18,6 +18,7 @@
     <style>
         body {
             font-family: 'Lato';
+            font-size: 16px;
         }
 
         .fa-btn {

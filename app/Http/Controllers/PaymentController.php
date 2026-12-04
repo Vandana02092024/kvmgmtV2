@@ -23,7 +23,7 @@ class PaymentController extends Controller
     public function index()
     {
         //$categories = Category::all();
-		$payments = Payment::all();
+		$payments = \App\Support\SettingsRecordStatus::apply(Payment::query(), 'payments.status')->get();
         return view('payments.index', compact('payments'));
     }
 

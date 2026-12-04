@@ -62,7 +62,7 @@
 										{!! Form::text('startdate', null, ['class' => 'form-control', 'id' => 'weeklyDatePicker', 'rows' => 2,'autocomplete' => 'off','readonly' => $salesectionsReportCount > 0 ? 'readonly' : null
 											]) !!}
 										@if($salesectionsReportCount > 0)
-											<p class="text-danger" style="font-size:12px; "><strong>Note:- Once sales data is added, the start date of the location cannot be changed.</strong></p>
+											<p class="text-danger" style="font-size:14px; "><strong>Note:- Once sales data is added, the start date of the location cannot be changed.</strong></p>
 										@endif
 										@if ($errors->has('startdate'))
 	                                        <span class="help-block">

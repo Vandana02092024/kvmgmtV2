@@ -101,7 +101,7 @@ class ProductController extends Controller
 
     private function productIndexView(array $modalState = [])
     {
-        $products = \DB::table('products')
+        $products = \App\Support\SettingsRecordStatus::apply(\DB::table('products'), 'products.status', $modalState['openEditProductId'] ?? null)
             ->leftJoin('categories', 'products.category', '=', 'categories.id')
             ->leftJoin('sellers', 'products.vendor', '=', 'sellers.id')
             ->select('products.code', 'products.rank', 'products.category as product_category_id', 'products.vendor as product_vendor_id', 'sellers.name as vname', 'products.id', 'products.name', 'products.unit', 'products.price', 'products.status', 'categories.category')

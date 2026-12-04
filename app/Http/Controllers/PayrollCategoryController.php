@@ -28,7 +28,7 @@ class PayrollCategoryController extends Controller
      */
     public function index()
     {
-        $payrollcategories = \DB::table('payroll_categories')->select('payroll_categories.*')->orderBy('sorting_order', 'asc')->get();
+        $payrollcategories = \App\Support\SettingsRecordStatus::apply(\DB::table('payroll_categories'), 'payroll_categories.status')->select('payroll_categories.*')->orderBy('sorting_order', 'asc')->get();
 	    $locations = $this->locations;
         $locationSelections = [];
         foreach ($payrollcategories as $category) {
@@ -114,7 +114,7 @@ class PayrollCategoryController extends Controller
    
     public function edit($id)
     {
-        $payrollcategories = \DB::table('payroll_categories')
+        $payrollcategories = \App\Support\SettingsRecordStatus::apply(\DB::table('payroll_categories'), 'payroll_categories.status', $id)
             ->select('payroll_categories.*')
             ->orderBy('sorting_order', 'asc')
             ->get();

@@ -28,7 +28,7 @@ class PayrollDepartmentController extends Controller
      */
     public function index()
     {
-        $payrolldepartments = \DB::table('payroll_departments')->select('payroll_departments.*')->orderBy('sorting_order', 'asc')->get();
+        $payrolldepartments = \App\Support\SettingsRecordStatus::apply(\DB::table('payroll_departments'), 'payroll_departments.status')->select('payroll_departments.*')->orderBy('sorting_order', 'asc')->get();
 		
         $locations = $this->locations;
         $locationSelections = [];
@@ -115,7 +115,7 @@ class PayrollDepartmentController extends Controller
     public function edit($id)
     {
         // Get all departments for the listing.
-        $payrolldepartments = \DB::table('payroll_departments')
+        $payrolldepartments = \App\Support\SettingsRecordStatus::apply(\DB::table('payroll_departments'), 'payroll_departments.status', $id)
             ->select('payroll_departments.*')
             ->orderBy('sorting_order', 'asc')
             ->get();

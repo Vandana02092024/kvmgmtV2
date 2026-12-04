@@ -37,7 +37,7 @@ class PayrollEmployeeController extends Controller
      */
     public function index(Request $request)
     {			
-        $payrollemployees = \DB::table('payroll_employees')->select('payroll_employees.*')->orderBy('sorting_order', 'asc')->get();
+        $payrollemployees = \App\Support\SettingsRecordStatus::apply(\DB::table('payroll_employees'), 'payroll_employees.status')->select('payroll_employees.*')->orderBy('sorting_order', 'asc')->get();
         $departments = $this->departments;
         $locations = $this->locations;
         $departmentSelections = [];
@@ -158,7 +158,7 @@ class PayrollEmployeeController extends Controller
     public function edit($id)
     {
         // Get all payroll employees for the listing and edit modals.
-        $payrollemployees = \DB::table('payroll_employees')
+        $payrollemployees = \App\Support\SettingsRecordStatus::apply(\DB::table('payroll_employees'), 'payroll_employees.status', $id)
             ->select('payroll_employees.*')
             ->orderBy('sorting_order', 'asc')
             ->get();

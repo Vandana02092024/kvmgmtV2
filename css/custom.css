@@ -38,7 +38,7 @@
 .form-layout h4 {
     margin-bottom: 5px;
     font-weight: 600;
-    font-size: 16px;
+    font-size: 18px;
 }
 
 table#custnotify_table textarea {
@@ -56,12 +56,12 @@ table#custnotify_table textarea {
 }
 
 .description p:first-child {
-    font-size: 12px;
+    font-size: 14px;
     margin-top: 55px;
 }
 
 .description p {
-    font-size: 12px;
+    font-size: 14px;
     margin-top: 10px;
 }
 
@@ -78,7 +78,7 @@ table#custnotify_table textarea {
 }
 
 ul.list>li>a {
-    font-size: 13px;
+    font-size: 15px;
 }
 
 .checkbox+.checkbox,
@@ -124,7 +124,7 @@ header .toggle-side-bar {
 
 header .quick-links>li>a {
     margin-left: 1em;
-    /*font-size: 18px;*/
+    /*font-size: 20px;*/
 }
 
 
@@ -140,7 +140,7 @@ header .quick-links>li>a {
 }
 
 .sitemap .breadcrumb>li {
-    font-size: 12px;
+    font-size: 14px;
 }
 
 
@@ -270,7 +270,7 @@ header .quick-links>li>a {
 }
 
 .stats h4.title span {
-    font-size: 12px;
+    font-size: 14px;
     margin-bottom: .5em;
 }
 
@@ -330,7 +330,7 @@ header .quick-links>li>a {
     border-radius: 50%;
     color: #fff;
     float: left;
-    font-size: 21px;
+    font-size: 23px;
     height: 44px;
     line-height: 44px;
     position: relative;
@@ -348,12 +348,12 @@ header .quick-links>li>a {
 
 .client-info h4 {
     color: #666;
-    font-size: 14px;
+    font-size: 16px;
 }
 
 .client-info h4>span {
     margin-top: 3px;
-    font-size: 11px;
+    font-size: 13px;
 }
 
 
@@ -484,7 +484,7 @@ header .quick-links>li>a {
 .userNav>li>a {
     padding: 0 1em;
     color: #202223;
-    font-size: 14px;
+    font-size: 16px;
     line-height: 50px;
 }
 
@@ -499,7 +499,7 @@ header .quick-links>li>a {
 .user-basic-info tr>td,
 .user-basic-info tr>th {
     color: #555;
-    font-size: 12px;
+    font-size: 14px;
     border-color: #eee;
 }
 
@@ -539,7 +539,7 @@ header .quick-links>li>a {
     text-align: center;
     padding: 10px 0;
     display: block;
-    font-size: 15px;
+    font-size: 17px;
     color: #828080;
     text-shadow: none;
     font-weight: 100;
@@ -562,7 +562,7 @@ header .quick-links>li>a {
 }
 
 .pricing-box .feature-list>li.active {
-    font-size: 40px;
+    font-size: 42px;
     font-weight: 600;
     color: #444
 }
@@ -595,7 +595,7 @@ header .quick-links>li>a {
 }
 
 .specific-problem h4 {
-    font-size: 13px;
+    font-size: 15px;
     margin-top: 5px;
     margin-bottom: 5px;
 }
@@ -715,7 +715,7 @@ form.delete a.fa.fa-sign-in {
 
 .desc {
     color: #000;
-    font-size: 14px;
+    font-size: 16px;
     font-weight: bold;
     margin-left: 20px;
 }
@@ -768,7 +768,7 @@ form.delete a.fa.fa-sign-in {
     width: 100%;
     height: 31px;
     padding: 6px 12px;
-    font-size: 14px;
+    font-size: 16px;
     line-height: 1.42857143;
     color: #555;
     background-color: #fff;

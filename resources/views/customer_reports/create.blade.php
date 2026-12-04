@@ -619,11 +619,11 @@
 									<thead>
 
 										<tr>
-											<th>Type <span style="cursor:pointer;float:right;font-size:20px;" data-toggle="modal" id="confirmUp1" >+</sapn></th>
-											<th>Size <span style="cursor:pointer;float:right;font-size:20px;" data-toggle="modal" id="confirmUp2" >+</sapn></th>
-											<th>Brand <span style="cursor:pointer;float:right;font-size:20px;" data-toggle="modal" id="confirmUp3" >+</sapn></th>
-											<th>Color <span style="cursor:pointer;float:right;font-size:20px;" data-toggle="modal" id="confirmUp4" >+</sapn></th>
-											<th>Material <span style="cursor:pointer;float:right;font-size:20px;" data-toggle="modal" id="confirmUp5" >+</sapn></th>
+											<th>Type <span style="cursor:pointer;float:right;font-size:22px;" data-toggle="modal" id="confirmUp1" >+</sapn></th>
+											<th>Size <span style="cursor:pointer;float:right;font-size:22px;" data-toggle="modal" id="confirmUp2" >+</sapn></th>
+											<th>Brand <span style="cursor:pointer;float:right;font-size:22px;" data-toggle="modal" id="confirmUp3" >+</sapn></th>
+											<th>Color <span style="cursor:pointer;float:right;font-size:22px;" data-toggle="modal" id="confirmUp4" >+</sapn></th>
+											<th>Material <span style="cursor:pointer;float:right;font-size:22px;" data-toggle="modal" id="confirmUp5" >+</sapn></th>
 											<th></th>
 										</tr>
 

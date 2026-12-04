@@ -47,8 +47,17 @@ class LocationController extends Controller
      */
     public function store(LocationRequest $request)
     {
-        $result = Location::create($request->all());
-        $this->menu_loaction($result->id);
+        $validated = $request->validated();
+        $sourceId = $validated['copy_settings_from'] ?? null;
+        unset($validated['copy_settings_from']);
+        try {
+            app(\App\Services\Location\LocationSettingsCopier::class)->create($validated, $sourceId ? (int) $sourceId : null);
+        } catch (\Illuminate\Database\QueryException $e) {
+            report($e);
+            return redirect()->back()->withInput()->withErrors([
+                'location_create' => 'The location could not be added. Please try again or contact support.',
+            ]);
+        }
         return redirect()->route('location.index')->with('message','Location has been added successfully!');
     }
 
@@ -76,14 +85,15 @@ class LocationController extends Controller
 
 	private function locationIndexView(array $modalState = [])
 	{
-		$locations = Location::orderBy('rank')->get();
+		$locations = \App\Support\SettingsRecordStatus::apply(Location::query(), 'locations.status', $modalState['openEditLocationId'] ?? null)->orderBy('rank')->get();
+		$settingsSourceLocations = Location::where('status', '1')->orderBy('rank')->orderBy('location')->get(['id', 'location', 'location_code']);
 		$salesReportCounts = DB::table('salesections')
 			->select('location_id', DB::raw('COUNT(id) as count'))
 			->where('nameDep', '=', 'sale')
 			->groupBy('location_id')
 			->pluck('count', 'location_id');
 
-		return view('locations.index', array_merge(compact('locations', 'salesReportCounts'), $modalState));
+		return view('locations.index', array_merge(compact('locations', 'salesReportCounts', 'settingsSourceLocations'), $modalState));
 	}
 
     /**
@@ -201,7 +211,7 @@ class LocationController extends Controller
       }
         $location->where('locations.status','1');
         $location->where('menus.status','1');
-        $data['locations']=   $location->get();
+        $data['locations'] = \App\Support\SettingsRecordStatus::apply($location, 'menu_locations.status')->get();
         $data['list'] = Location::where('status','1')->get();
         return view('locations.assign_location',$data);
     }

@@ -46,7 +46,7 @@ class SellerController extends Controller
 
         $location = Session::get('location_id');
 
-       $sellers = \DB::table('sellers')
+       $sellers = \App\Support\SettingsRecordStatus::apply(\DB::table('sellers'), 'sellers.status')
         ->leftJoin('seller_delivery_days', function ($join) use ($location) {
             $join->on('seller_delivery_days.seller_id', '=', 'sellers.id')
                 ->where('seller_delivery_days.location_id', '=', $location);

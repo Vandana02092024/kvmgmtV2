@@ -28,7 +28,7 @@ class DiscountController extends Controller
      */
     public function index($openAddModal = false, $openEditId = null)
     {
-        $discounts = \DB::table('discounts')->select('discounts.*')->orderBy('sorting_order', 'desc')->get();
+        $discounts = \App\Support\SettingsRecordStatus::apply(\DB::table('discounts'), 'discounts.status', $openEditId)->select('discounts.*')->orderBy('sorting_order', 'desc')->get();
 		$locations = $this->locations;
 		$locationSelections = [];
 		foreach (\DB::table('discount_locations')->select('discount', 'location')->distinct()->get() as $link) {
