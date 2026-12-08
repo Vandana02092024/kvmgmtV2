@@ -70,39 +70,15 @@
                                 <label>EMAIL LOCATION</label>
                                 <select class="form-control kv-user-multiselect" name="email_location[]" multiple="multiple" data-placeholder="Select email locations">
                                     @foreach($locations as $id => $location)
-                                        <option value="{{ $id }}" @if(in_array($id, old('email_location', array_values($selEmailLocations)))) selected @endif>{{ $location }}</option>
+                                        <option value="{{ $id }}" @if(in_array($id, (array) old('email_location', array_values($selEmailLocations)))) selected @endif>{{ $location }}</option>
                                     @endforeach
                                 </select>
                                 @if ($errors->has('email_location'))<span class="help-block"><strong>{{ $errors->first('email_location') }}</strong></span>@endif
                             </div>
-                            <div class="kv-user-field kv-user-location-field{{ $errors->has('location') ? ' has-error' : '' }}">
-                                <label>ADD LOCATIONS</label>
-                                @if(count($selLocations))
-                                    <div class="kv-user-assigned-locations" aria-label="Currently assigned locations">
-                                        <span class="kv-user-assigned-label">Currently assigned</span>
-                                        @foreach($locations as $id => $location)
-                                            @if(($relationshipId = array_search($id, $selLocations)) !== false)
-                                                <span class="kv-user-location-chip">
-                                                    {{ $location }}
-                                                    {!! link_to_route('resetlocation', '×', ['id' => $relationshipId, 'user' => $user->id], ['class' => 'kv-user-location-reset', 'data-toggle' => 'tooltip', 'data-placement' => 'top', 'title' => 'Remove this location', 'aria-label' => 'Remove ' . $location]) !!}
-                                                </span>
-                                            @endif
-                                        @endforeach
-                                    </div>
-                                @endif
-                                <select class="form-control kv-user-multiselect" name="location[]" multiple="multiple" data-placeholder="Choose locations to add">
-                                    @foreach($locations as $id => $location)
-                                        @if(!in_array($id, array_values($selLocations)))
-                                            <option value="{{ $id }}" @if(in_array($id, old('location', []))) selected @endif>{{ $location }}</option>
-                                        @endif
-                                    @endforeach
-                                </select>
-                                @if ($errors->has('location'))<span class="help-block"><strong>{{ $errors->first('location') }}</strong></span>@endif
-                            </div>
+                            @include('users.location-field', ['assignedLocations' => array_values($selLocations)])
                             <div class="kv-user-field{{ $errors->has('npassword') ? ' has-error' : '' }}">
                                 <label for="npassword">NEW PASSWORD</label>
                                 <input id="npassword" type="password" class="form-control" name="npassword" autocomplete="new-password">
-                                {!! Form::hidden('password', null, ['class' => 'form-control']) !!}
                                 @if ($errors->has('npassword'))<span class="help-block"><strong>{{ $errors->first('npassword') }}</strong></span>@endif
                             </div>
                             <div class="kv-user-field{{ $errors->has('npassword_confirmation') ? ' has-error' : '' }}">
@@ -125,10 +101,6 @@
 
 <script type="text/javascript" src="{{ asset('js/bootstrap-multiselect.js') }}"></script>
 <script type="text/javascript">
-$('.fa-close').on('click', function() {
-    return confirm('Do you want to reset this location?');
-});
-
 $(document).ready(function() {
     $('.kv-user-multiselect').multiselect({
         includeSelectAllOption: true,

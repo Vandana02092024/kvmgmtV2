@@ -1,8 +1,8 @@
-<div class="col-md-4 form-group {{ $field === 'item' ? 'kv-claim-item-field' : '' }}" role="group" aria-labelledby="{{ $field }}_label">
-    <label id="{{ $field }}_label">{{ $label }}</label>
-    <div class="{{ $field === 'item' ? 'kv-claim-item-options' : ($field === 'compensation' ? 'kv-claim-choice-grid' : '') }}">
+<div class="kv-claim-grid-field form-group" role="group" aria-labelledby="{{ $field }}_label">
+    <label id="{{ $field }}_label">{{ $label }} @if($required ?? true)<span aria-hidden="true">*</span>@endif</label>
+    <div class="kv-claim-options {{ in_array($field, ['item', 'compensation'], true) ? 'kv-claim-options-paired' : '' }}">
     @foreach($options as $key => $option)
-        <label class="radio-inline" for="{{ $field }}_{{ $key }}"><input type="radio" id="{{ $field }}_{{ $key }}" name="{{ $field }}" value="{{ $key }}" {{ (string)old($field, '') === (string)$key ? 'checked' : '' }} required>{{ $option }}</label>
+        <label class="radio-inline" for="{{ $field }}_{{ $key }}"><input type="radio" id="{{ $field }}_{{ $key }}" name="{{ $field }}" value="{{ $key }}" @checked((string) $claimValue($field) === (string) $key) @disabled($locked ?? false) @required(($required ?? true) && !($locked ?? false))>{{ $option }}</label>
     @endforeach
     </div>
 </div>

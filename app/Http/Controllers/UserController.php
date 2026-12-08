@@ -5,22 +5,53 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use App\User;
 use App\Location;
-use App\Http\Requests;
-use Validator;
+use Closure;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Schema;
+use Illuminate\Validation\Rule;
 use App\User_location;
 use App\User_email_location;
-use App\Db;
 
 class UserController extends Controller
 {
-    protected $roles;
-    protected $locations;
+    protected $roles = ['Owner' => 'Owner', 'Admin' => 'Admin', 'Supervisor' => 'Supervisor', 'Employee' => 'Employee'];
 
     public function __construct()
     {
         $this->middleware('auth');
-        $this->locations = Location::pluck('location', 'id');
-        $this->roles     = array('Owner' => 'Owner', 'Supervisor' => 'Supervisor', 'Employee' => 'Employee');
+        $this->middleware(function (Request $request, Closure $next) {
+            abort_unless(in_array($request->user()->role, ['Owner', 'Admin'], true), 403);
+
+            return $next($request);
+        });
+    }
+
+    private function locationOptions(): array
+    {
+        $query = Location::query()->orderBy('locations.location');
+        $columns = ['locations.id', 'locations.location', 'locations.status'];
+        if (Schema::hasColumn('locations', 'company_id')) {
+            $query->leftJoin('companies', 'companies.id', '=', 'locations.company_id');
+            $columns[] = 'companies.name as company_name';
+        }
+
+        $locations = $query->get($columns);
+
+        return [
+            $locations->pluck('location', 'id'),
+            $locations->mapWithKeys(function (Location $location) {
+                $label = $location->location;
+                if ($location->company_name) {
+                    $label .= ' — '.$location->company_name;
+                }
+                if ((string) $location->status !== '1') {
+                    $label .= ' (Archived)';
+                }
+
+                return [$location->id => $label];
+            }),
+            $locations->filter(fn (Location $location) => (string) $location->status === '1')->pluck('id')->all(),
+        ];
     }
 
     /**
@@ -46,9 +77,10 @@ class UserController extends Controller
      */
     public function create()
     {
-        $roles     = $this->roles;
-        $locations = $this->locations;
-        return view('users.create',compact('roles','locations'));
+        $roles = $this->roles;
+        [$locations, $accessLocations, $activeLocationIds] = $this->locationOptions();
+
+        return view('users.create', compact('roles', 'locations', 'accessLocations', 'activeLocationIds'));
     }
 
     /**
@@ -59,58 +91,20 @@ class UserController extends Controller
      */
     public function store(Request $request)
     {
-		
-        $validator = $this->validator($request->all());
-
-        if ($validator->fails()) {
-            $this->throwValidationException(
-                $request, $validator
-            );
-        }
-
-        $user = User::create([
-            'name' => $request['name'],
-            'email' => $request['email'],
-            'phone' => $request['phone'],
-            'role' => $request['role'],
-			'module_access' => ((isset($request['moduleList']))?implode(',',$request['moduleList']):''), 
-            'claim' => $request['claim'],
-            'remember_token' => $request['_token'],
-            'password' => bcrypt($request['password']),
+        $data = $request->validate($this->assignmentRules() + [
+            'email' => ['required', 'email', 'max:255', 'unique:users'],
+            'password' => ['required', 'string', 'min:6', 'confirmed'],
         ]);
 
-		$locVal = $request->get('location');
-		$emailLocVal = $request->get('email_location');
+        DB::transaction(function () use ($request, $data) {
+            $user = User::create($this->userDetails($request, $data) + [
+                'email' => $data['email'],
+                'password' => bcrypt($data['password']),
+            ]);
+            $this->syncLocations($user, $data);
+        });
 
-        if($locVal != '')
-        {
-            if(is_array($locVal))
-            {
-                foreach ($locVal as $locValue) {
-                    User_location::create([
-                        'user' => $user->id,
-                        'location' => $locValue,
-                    ]);
-                }
-            }else{
-                User_location::create([
-                    'user' => $user->id,
-                    'location' => $locVal,
-                ]);
-            }
-        }
-		
-		if($emailLocVal != '')
-        {
-				foreach ($emailLocVal as $lv) {
-                    User_email_location::create([
-                        'user' => $user->id,
-                        'location' => $lv,
-                    ]);
-                }
-        }
-		
-		return redirect()->route('user.create')->with('message','User has been added successfully!');
+        return redirect()->route('user.create')->with('message', 'User has been added successfully!');
     }
 
     /**
@@ -130,24 +124,12 @@ class UserController extends Controller
      * @param  int  $id
      * @return \Illuminate\Http\Response
      */
-    // public function edit(User $user)
-    // {
-	// 	$roles     = $this->roles;
-    //     $locations = $this->locations;
-	// 	$module_data = explode(',',$user['module_access']);
-    //     $selLocations = User_location::where('user', '=', $user->id)->pluck('location', 'id')->toArray();
-	// 	$selEmailLocations = User_email_location::where('user', '=', $user->id)->pluck('location', 'id')->toArray();		
-    //     return view('users.edit',compact(['user','roles','locations','selLocations','selEmailLocations','module_data']));
-    // }
-
-    
-    
     public function edit($id)
     {
         $user = User::findOrFail($id);
 
         $roles = $this->roles;
-        $locations = $this->locations;
+        [$locations, $accessLocations, $activeLocationIds] = $this->locationOptions();
 
         $module_data = array_filter(
             explode(',', (string) $user->module_access),
@@ -166,6 +148,8 @@ class UserController extends Controller
             'user',
             'roles',
             'locations',
+            'accessLocations',
+            'activeLocationIds',
             'selLocations',
             'selEmailLocations',
             'module_data'
@@ -181,76 +165,29 @@ class UserController extends Controller
      * @param  int  $id
      * @return \Illuminate\Http\Response
      */
-    // public function update(Request $request, User $user)
     public function update(Request $request, $id)
     {
-        $user = User::findOrFail($id);
-        if($request['npassword'] != ''){
-            $pass = bcrypt($request['npassword']);
-        }else{
-            $pass = $request['password'];
-        }
-		
-		$validator = $this->edit_validator($request->all());
+        DB::transaction(function () use ($request, $id) {
+            $user = User::lockForUpdate()->findOrFail($id);
+            $assignedIds = User_location::where('user', $user->id)->pluck('location')->all();
+            $data = $request->validate($this->assignmentRules($assignedIds) + [
+                'npassword' => ['nullable', 'string', 'min:6', 'confirmed'],
+            ], [
+                'npassword.min' => 'The password must be at least 6 characters.',
+                'npassword.confirmed' => 'The password confirmation does not match.',
+            ]);
 
-        if ($validator->fails()) {
-            $this->throwValidationException(
-                $request, $validator
-            );
-        }
-
-		
-		if(isset($request['moduleList']))
-			$moduleList = implode(',',$request['moduleList']);
-		else
-			$moduleList = '';
-		
-        $user->update([
-            'name' => $request['name'],
-            'phone' => $request['phone'],
-            'role' => $request['role'],
-			'module_access' => $moduleList,
-            'claim' => $request['claim'],
-            'remember_token' => $request['_token'],
-            'password' => $pass
-        ]);
-
-		$locVal = $request->get('location');
-		$emailLocVal = $request->get('email_location');
-		
-        if($locVal != '')
-        {
-            if(is_array($locVal))
-            {
-                foreach ($locVal as $locValue) {
-                    User_location::create([
-                        'user' => $user->id,
-                        'location' => $locValue,
-                    ]);
-                }
-            }else{
-                User_location::create([
-                    'user' => $user->id,
-                    'location' => $locVal,
-                ]);
+            $details = $this->userDetails($request, $data);
+            if ($request->filled('npassword')) {
+                $details['password'] = bcrypt($data['npassword']);
             }
-        }
-		
-		if($emailLocVal != '')
-        {
-				\DB::table('user_email_locations')->where('user', '=', $user->id)->delete();
-				foreach ($emailLocVal as $lv) {
-					User_email_location::create([
-						'user' => $user->id,
-						'location' => $lv,
-					]);
-				}
-        }
-		
-		return redirect()->route('user.index')->with('message','User has been updated successfully!');
+            $user->update($details);
+            $this->syncLocations($user, $data);
+        });
+
+        return redirect()->route('user.index')->with('message', 'User has been updated successfully!');
     }
 
-	
 	public function userarchive($id , Request $request)
     {
 		
@@ -285,39 +222,45 @@ class UserController extends Controller
         // }
     }
 
-    protected function validator(array $data)
+    private function assignmentRules(array $assignedIds = []): array
     {
-        return Validator::make($data, [
-            'name'  => 'required|max:255',
-            'email' => 'required|email|max:255|unique:users',
-            'role'  => 'required|max:255',
-            'location'  => 'required',
-            'password' => 'required|min:6|confirmed',
-        ]);
+        return [
+            'name' => ['required', 'string', 'max:255'],
+            'role' => ['required', Rule::in(array_keys($this->roles))],
+            'location' => ['required', 'array', 'min:1'],
+            'location.*' => ['integer', 'distinct', Rule::exists('locations', 'id')->where(
+                fn ($query) => $query->where(fn ($available) => $available->where('status', '1')->orWhereIn('id', $assignedIds))
+            )],
+            'email_location' => ['sometimes', 'array'],
+            'email_location.*' => ['integer', 'distinct', 'exists:locations,id'],
+            'moduleList' => ['sometimes', 'array'],
+            'moduleList.*' => ['integer'],
+        ];
     }
 
-    protected function edit_validator(array $data)
+    private function userDetails(Request $request, array $data): array
     {
-        $messsages = array(
-            'npassword.min'=>'The password must be at least 6 characters.',
-            'npassword.confirmed'=>'The password confirmation does not match.',
-        );
-
-        return Validator::make($data, [
-            'name'  => 'required|max:255',
-            'role'  => 'required|max:255',
-            // 'location'  => 'required',
-            'npassword' => 'min:6|confirmed',
-        ], $messsages);
+        return [
+            'name' => $data['name'],
+            'phone' => $request->input('phone'),
+            'role' => $data['role'],
+            'module_access' => implode(',', $data['moduleList'] ?? []),
+            'claim' => $request->input('claim'),
+        ];
     }
 
-
-    protected function removeSelectedLocation(Request $request, User $user)
+    private function syncLocations(User $user, array $data): void
     {
-        $userLocation = User_location::where('id', '=', $request->id)->get()->first();
-        $userLocation->delete();
-        return redirect()->action(
-            'UserController@edit', $request->user
-        );
+        User_location::where('user', $user->id)->whereNotIn('location', $data['location'])->delete();
+        foreach ($data['location'] as $locationId) {
+            User_location::firstOrCreate(['user' => $user->id, 'location' => $locationId]);
+        }
+
+        if (!empty($data['email_location'])) {
+            User_email_location::where('user', $user->id)->delete();
+            foreach ($data['email_location'] as $locationId) {
+                User_email_location::create(['user' => $user->id, 'location' => $locationId]);
+            }
+        }
     }
 }

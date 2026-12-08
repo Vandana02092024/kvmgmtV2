@@ -61,6 +61,7 @@ body>header.kv-topbar {
 
 .kv-brand-mark {
     display: inline-flex;
+    flex-shrink: 0;
     align-items: center;
     justify-content: center;
     width: 35px;
@@ -73,6 +74,47 @@ body>header.kv-topbar {
     font-weight: 800;
 }
 
+.kv-brand-mark-company {
+    background: #fff;
+    padding: 3px;
+}
+
+.kv-brand-mark-company img,
+.kv-company-logo-preview {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.kv-company-logo-preview {
+    width: 72px;
+    height: 48px;
+    margin-bottom: 6px;
+    object-position: left center;
+}
+
+.kv-company-form {
+    max-width: 760px;
+    margin-inline: auto;
+}
+
+.kv-company-location-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+    gap: 8px;
+}
+
+.kv-company-location {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    padding: 8px 12px;
+    margin: 0;
+    border: 1px solid var(--kv-line);
+    border-radius: 6px;
+    cursor: pointer;
+}
+
 .kv-brand-copy {
     display: flex;
     flex-direction: column;
@@ -82,6 +124,7 @@ body>header.kv-topbar {
 .kv-brand-copy strong {
     font-size: var(--kv-text-body, 15px);
     letter-spacing: .2px;
+    overflow-wrap: anywhere;
 }
 
 .kv-brand-copy strong small {
@@ -220,6 +263,31 @@ body>header.kv-topbar {
     padding: 9px 14px;
     color: var(--kv-ink);
     white-space: normal;
+}
+
+.kv-logout-form {
+    margin: 0;
+}
+
+.kv-logout-button {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    width: 100%;
+    min-height: 44px;
+    padding: 10px 14px;
+    border: 0;
+    background: transparent;
+    color: var(--kv-ink);
+    font-size: var(--kv-text-field, 16px);
+    font-weight: 600;
+    line-height: 1.35;
+    text-align: start;
+}
+
+.kv-logout-button:hover,
+.kv-logout-button:focus {
+    background-color: #edf4fb;
 }
 
 .kv-tabbar {
@@ -458,7 +526,7 @@ textarea.form-control {
     color: #263d59;
     background-color: #fff;
     box-shadow: none;
-    font-size: var(--kv-text-caption, 11px);
+    font-size: var(--kv-text-field, var(--kv-text-caption, 11px));
 }
 
 textarea.form-control {
@@ -893,7 +961,7 @@ label {
     width: 135px;
     min-height: 30px;
     padding: 4px 7px;
-    font-size: var(--kv-text-caption, 10px);
+    font-size: var(--kv-text-field, var(--kv-text-caption, 10px));
 }
 
 .kv-dashboard-location-form .v-btn {
@@ -1688,7 +1756,7 @@ label {
     border: 1px solid #d1dce9;
     border-radius: 6px;
     box-shadow: none;
-    font-size: var(--kv-text-caption, 12px);
+    font-size: var(--kv-text-field, var(--kv-text-caption, 12px));
 }
 
 .kv-vendor-form-page .kv-vendor-form textarea.form-control {
@@ -2520,7 +2588,7 @@ label {
     color: #1d3552;
     background: #fff;
     box-shadow: none;
-    font-size: var(--kv-text-caption, 12px);
+    font-size: var(--kv-text-field, var(--kv-text-caption, 12px));
 }
 
 .kv-claim-form-page .kv-claim-form textarea.form-control {
@@ -2931,7 +2999,7 @@ label {
     padding: 4px 7px;
     border-radius: 4px;
     color: #17385c;
-    font-size: var(--kv-text-caption, 10px);
+    font-size: var(--kv-text-field, var(--kv-text-caption, 10px));
 }
 
 .kv-claim-form-page .kv-claim-form textarea.form-control {
@@ -3057,7 +3125,7 @@ label {
     height: 24px;
     padding: 3px 5px;
     color: #17385c;
-    font-size: var(--kv-text-caption, 9px);
+    font-size: var(--kv-text-field, var(--kv-text-caption, 9px));
 }
 
 .kv-claim-form-page .kv-claim-form #search_table .v-btn {
@@ -3755,7 +3823,7 @@ body .main-content .kv-page-hero.kv-claims-hero h3.heading>a.v-btn.kv-claim-prim
     border-color: #d3e0ef;
     border-radius: 9px;
     color: #183658;
-    font-size: var(--kv-text-body, 13px);
+    font-size: var(--kv-text-field, var(--kv-text-body, 13px));
 }
 
 .kv-login-input>i {
@@ -3839,7 +3907,9 @@ body .main-content .kv-page-hero.kv-claims-hero h3.heading>a.v-btn.kv-claim-prim
     color: #fff;
     background: linear-gradient(100deg, #17477f, #123c70);
     box-shadow: 0 6px 16px rgba(21, 64, 115, .17);
-    font-size: var(--kv-text-body, 14px);
+    padding: 10px 16px;
+    font-size: var(--kv-text-field, 16px);
+    line-height: 1.35;
     font-weight: 700;
 }
 
@@ -3850,7 +3920,7 @@ body .main-content .kv-page-hero.kv-claims-hero h3.heading>a.v-btn.kv-claim-prim
 }
 
 .kv-login-submit i {
-    font-size: var(--kv-text-body, 14px);
+    font-size: 1em;
 }
 
 .kv-login-errors {
@@ -4206,7 +4276,7 @@ body .main-content .kv-page-hero.kv-claims-hero h3.heading>a.v-btn.kv-claim-prim
 .kv-weekly-ledger .quick-info .form-control {
     min-height: 24px;
     color: #18314f;
-    font-size: var(--kv-text-caption, 10px);
+    font-size: var(--kv-text-field, var(--kv-text-caption, 10px));
 }
 
 .kv-weekly-ledger .summary-bx {
@@ -4351,7 +4421,7 @@ body .main-content .kv-page-hero.kv-claims-hero h3.heading>a.v-btn.kv-claim-prim
     border-color: #c8d5e5;
     border-radius: 6px;
     background: #fff;
-    font-size: var(--kv-text-caption, 10px);
+    font-size: var(--kv-text-field, var(--kv-text-caption, 10px));
 }
 
 .kv-weekly-ledger .widget.form-layout:not(.summary-bx) table.custom-table tbody tr.thead-Dark th {
@@ -4649,7 +4719,7 @@ body .main-content .kv-page-hero.kv-claims-hero h3.heading>a.v-btn.kv-claim-prim
     }
 
     .kv-login-submit {
-        min-height: 43px;
+        min-height: 44px;
     }
 }
 
@@ -5151,7 +5221,7 @@ body .main-content .kv-page-hero.kv-claims-hero h3.heading>a.v-btn.kv-claim-prim
     border-radius: 5px !important;
     color: #24425f !important;
     background: #fff !important;
-    font-size: var(--kv-text-caption, 10px) !important;
+    font-size: var(--kv-text-field, var(--kv-text-caption, 10px)) !important;
     text-align: left !important;
 }
 
@@ -5668,7 +5738,7 @@ body .main-content .kv-page-hero.kv-claims-hero h3.heading>a.v-btn.kv-claim-prim
     height: 23px !important;
     min-height: 23px !important;
     padding: 2px 4px !important;
-    font-size: var(--kv-text-caption, 12px) !important;
+    font-size: var(--kv-text-field, var(--kv-text-caption, 12px)) !important;
 }
 
 @media screen {
@@ -5748,7 +5818,7 @@ body .main-content .kv-page-hero.kv-claims-hero h3.heading>a.v-btn.kv-claim-prim
     height: 22px !important;
     min-height: 22px !important;
     padding: 2px 3px !important;
-    font-size: var(--kv-text-caption, 12px) !important;
+    font-size: var(--kv-text-field, var(--kv-text-caption, 12px)) !important;
 }
 
 .kv-weekly-ledger .kv-daily-entry-input input.sale {
@@ -6016,7 +6086,7 @@ body {
     color: #263d59;
     background-color: #fff;
     box-shadow: none;
-    font-size: var(--kv-text-body, 13px);
+    font-size: var(--kv-text-field, var(--kv-text-body, 13px));
 }
 
 .kv-module-screen textarea {
@@ -6101,7 +6171,7 @@ body {
 .kv-module-screen .dataTables_wrapper .dataTables_filter input,
 .kv-module-screen .dataTables_wrapper .dataTables_length select {
     min-height: 31px;
-    font-size: var(--kv-text-caption, 10px);
+    font-size: var(--kv-text-field, var(--kv-text-caption, 10px));
 }
 
 .kv-module-screen .dataTables_info {
@@ -7453,7 +7523,7 @@ body {
 .kv-labor-create-employee-modal .modal-body input.form-control {
     height: 33px;
     padding: 5px 8px;
-    font-size: var(--kv-text-caption, 11px);
+    font-size: var(--kv-text-field, var(--kv-text-caption, 11px));
 }
 
 .kv-labor-create-employee-modal .modal-footer {
@@ -7822,7 +7892,7 @@ body {
     border-radius: 7px;
     color: #263e59;
     box-shadow: none;
-    font-size: var(--kv-text-caption, 12px);
+    font-size: var(--kv-text-field, var(--kv-text-caption, 12px));
 }
 
 .kv-category-modal .modal-body textarea.form-control {
@@ -7935,7 +8005,7 @@ body {
     border-radius: 6px;
     color: #263e59;
     box-shadow: none;
-    font-size: var(--kv-text-caption, 12px);
+    font-size: var(--kv-text-field, var(--kv-text-caption, 12px));
 }
 
 .kv-user-form-page .kv-user-field .form-control:focus {
@@ -8288,7 +8358,7 @@ body {
     border-radius: 7px;
     color: #263e59;
     box-shadow: none;
-    font-size: var(--kv-text-caption, 12px);
+    font-size: var(--kv-text-field, var(--kv-text-caption, 12px));
 }
 
 .kv-location-fields .form-control:focus {

@@ -1,4 +1,10 @@
 <!DOCTYPE html>
+@php
+    $brandingLocation = $dashboardStore->id ?? session('location_id');
+    $brandCompany = Auth::check()
+        ? \App\Company::forUserLocation(Auth::user(), $brandingLocation ? (int) $brandingLocation : null)
+        : null;
+@endphp
 <html>
 <head>
 	@include('layouts.header.header')

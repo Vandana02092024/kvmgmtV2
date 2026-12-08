@@ -4,7 +4,7 @@ namespace App\Http\Middleware;
 
 use Closure;
 use Illuminate\Support\Facades\Auth;
-use Session;
+use Illuminate\Support\Facades\DB;
 
 class Authenticate
 {
@@ -27,25 +27,30 @@ class Authenticate
             }
         }
 
-        // var_dump(Session::get('location_id'));
-        // die();
+        $session = $request->session();
+        $user = Auth::guard($guard)->user();
+        $globalSettings = in_array($user->role, ['Owner', 'Admin'], true)
+            && $request->routeIs('company.*', 'user.*');
+        if (!$globalSettings && $request->segment(1) !== 'setlocation' && $session->has('location_id')) {
+            $locationId = $session->get('location_id');
+            $stillAssigned = $locationId && DB::table('user_locations')
+                ->join('locations', 'locations.id', '=', 'user_locations.location')
+                ->where('user_locations.user', $user->id)
+                ->where('locations.id', $locationId)
+                ->where('locations.status', '1')
+                ->exists();
 
+            if (!$stillAssigned) {
+                $session->put('location_id', 0);
+                $session->forget(['all_locations', 'locationName', 'locationCode', 'entityName', 'total_new_csr', 'all_new_csr_data']);
 
-        // if(($request->session()->has('location_id')) && ($request->session()->get('location_id') == 0))
-        // {
-        //     $request->session()->forget('location_id');
-        //     return redirect()->guest('logout');
-        // }
+                if ($request->expectsJson() || $request->ajax()) {
+                    return response()->json(['message' => 'Your assigned locations changed. Reload the page to select a location.'], 409);
+                }
 
-      if($request->segment(1)!='setlocation'){
-
-        if((Session::has('location_id')) && (Session::get('location_id') == 0)){
-          //  Session::forget('location_id');
-            return redirect()->guest('setlocation');
+                return redirect()->route('setlocation.index');
+            }
         }
-      }
-
-
 
         return $next($request);
     }

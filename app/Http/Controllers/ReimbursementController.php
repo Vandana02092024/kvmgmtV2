@@ -110,17 +110,10 @@ public function index(Request $request)
      */
     public function create()
     {
-        //
-		 $userRole = Auth::user()->role;
-		// $reportIds  = Customer_problem::select('id','customer_name','customer_last_name', DB::raw('CONCAT(customer_last_name,","," ",customer_name,"-",id) AS reportid'))->orderby('reportid')->pluck('reportid', 'id');
-		 $reportIds  = Customer_problem::leftJoin('locations', 'locations.id', '=', 'customer_problems.location')
-            ->select('customer_problems.id','customer_problems.customer_name','customer_problems.customer_last_name','customer_problems.created_at','customer_problems.location','locations.location_code', DB::raw('CONCAT(if(customer_problems.customer_last_name!="",if(customer_problems.customer_name!="",CONCAT(customer_problems.customer_last_name," , "),CONCAT(customer_problems.customer_last_name," - ")),""),if(customer_problems.customer_name!="",CONCAT(customer_problems.customer_name," - "),""),CONCAT(DATE(customer_problems.created_at)),CONCAT("-PR-"),CONCAT(locations.location_code),CONCAT("-"),CONCAT(LPAD(customer_problems.id,4,"0"))) AS reportid'))->orderby('reportid')->pluck('reportid', 'customer_problems.id');
+        $userRole = Auth::user()->role;
+        $locVal = DB::table('locations')->where('id', Session::get('location_id'))->value('location');
 
-		$reportIds->prepend('- Select Report ID -', '');
-		$location = DB::table('locations')->where('id', '=', Session::get('location_id'))->get();
-		$locVal = $location[0]->location;
-
-		return view('reimbursements.create', compact('reportIds','locVal','userRole'));
+        return view('reimbursements.create', compact('locVal', 'userRole'));
 	}
 
     /**
@@ -133,6 +126,10 @@ public function index(Request $request)
     {
 
 		$location = Session::get('location_id');
+        $type = $request->validate(['zip_type' => 'nullable|in:0,1'])['zip_type'] ?? 0;
+        $reportId = (int) $type === 1 ? $request->validate([
+            'report_id' => ['required', 'integer', \Illuminate\Validation\Rule::exists('customer_problems', 'id')->where('location', $location)],
+        ])['report_id'] : 0;
 		$user_id = Auth::user()->id;
 		$originalClaimValue = Auth::user()->claim;
 		$status = '';
@@ -157,9 +154,9 @@ public function index(Request $request)
 		/***end****/
 
 		$insertArray = array(
-			'zip_type' => $request['zip_type'],
+			'zip_type' => $type,
 			'status' => $status,
-			'report_id' => $request['report_id'],
+			'report_id' => $reportId,
             'today_date' => $request['today_date'],
 			'location_id' => $location,
 			'user_id' => $user_id,
@@ -683,13 +680,18 @@ public function index(Request $request)
 
 	public function reportData(Request $request)
     {
-		$customerID = $request->cID;
+        $locationId = Session::get('location_id');
+        abort_unless($locationId, 404);
+        $customerID = $request->validate(['cID' => 'required|integer|min:1'])['cID'];
 
 		$row = \DB::table('customer_problems')
             ->select('customer_problems.*')
             ->where('customer_problems.id', '=', $customerID)
-			->get();
-		echo $data = $row[0]->customer_name."|".$row[0]->customer_last_name."|".$row[0]->address."|".$row[0]->city."|".$row[0]->state."|".$row[0]->zip."|".$row[0]->cell_phone;
+            ->where('customer_problems.location', $locationId)
+            ->first();
+        abort_unless($row, 404);
+        $fields = [$row->customer_name, $row->customer_last_name, $row->address, $row->city, $row->state, $row->zip, $row->cell_phone];
+        return $request->expectsJson() ? response()->json($fields) : response(implode('|', $fields));
     }
 	public function rembursementPdf($id)
     {

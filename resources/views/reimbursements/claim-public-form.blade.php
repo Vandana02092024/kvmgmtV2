@@ -1,81 +1,157 @@
 @extends('reimbursements.claim-public-layout')
-@section('title', 'New Claim Form')
+@section('title', 'ZIPS REIMBURSEMENT FORM')
 @section('content')
-<section id="dashboard-page" class="wrap kv-claim-form-page"><div class="container-fluid">
-    <div class="row"><div class="col-sm-12"><div class="page-heading kv-page-hero kv-claims-hero"><h3 class="heading"><span class="kv-hero-title"><i class="fa fa-file-text-o" aria-hidden="true"></i><span>New Claim Form — {{ $context['store']->location }}</span></span><button type="button" class="v-btn v-btn-primary" id="claimBackButton" hidden><i class="fa fa-arrow-left" aria-hidden="true"></i> BACK</button></h3></div></div></div>
-    @if($errors->any())<div class="errors" role="alert"><strong>Please review the following:</strong><ul>@foreach($errors->all() as $error)<li>{{ $error }}</li>@endforeach</ul></div>@endif
-    <div class="widget form-layout kv-claim-form"><div class="widget-content no-padding">
-    <form method="POST" action="{{ route('claim-public.submit', ['token' => $token]) }}" id="publicClaimForm">
-    {{ csrf_field() }}
-    <div class="main-detail">
-        <div class="kv-claim-section-heading"><span>Claim and customer details</span><small>Start with the claim reference, then enter the customer’s contact information.</small></div>
-        <div class="row kv-claim-grid-row">
-            @include('reimbursements.claim-public-field', ['field'=>'today_date', 'label'=>'Today’s Date', 'value'=>now()->format('m/d/Y'), 'readonly'=>true])
-            @include('reimbursements.claim-public-field', ['field'=>'claim_check', 'label'=>'Claim Check #'])
-            @include('reimbursements.claim-public-choice', ['field'=>'original_claim_check', 'label'=>'Do you have your original Claim check?', 'options'=>['1'=>'Yes', '0'=>'No']])
-            <div class="col-md-4 form-group" id="claimDetail" hidden><label for="claim_detail">Original Claim Check #</label><input class="form-control" id="claim_detail" name="claim_detail" maxlength="255" value="{{ old('claim_detail') }}"></div>
+@php
+    $prefill = $context['prefill'] ?? null;
+    $handoff = $prefill !== null;
+    $claimValue = static function ($field, $default = '') use ($prefill, $handoff) {
+        $value = $prefill[$field] ?? $default;
+        return !$handoff || in_array($field, \App\Services\Claims\ClaimHandoff::CUSTOMER_FIELDS, true)
+            ? old($field, $value)
+            : $value;
+    };
+@endphp
+<section class="kv-claim-form-page">
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-sm-12">
+                <div class="page-heading kv-page-hero kv-claims-hero">
+                    <h1 class="kv-claim-page-title">ZIPS REIMBURSEMENT FORM</h1>
+                    <p class="kv-public-claim-store">{{ $context['store']->location }}</p>
+                </div>
+            </div>
         </div>
-        <div class="row kv-claim-grid-row">
-            @include('reimbursements.claim-public-field', ['field'=>'claim_check_date', 'label'=>'Claim Check Date', 'type'=>'date'])
-            @include('reimbursements.claim-public-field', ['field'=>'special_claim_check', 'label'=>'Special Claim Check # (if any)'])
-            @include('reimbursements.claim-public-choice', ['field'=>'compensation', 'label'=>'Compensation', 'options'=>['1'=>'Store Credit', '0'=>'Check', '2'=>'Split', '3'=>'Cash']])
-        </div>
-        <div class="row kv-claim-grid-row">
-            @include('reimbursements.claim-public-field', ['field'=>'first_name', 'label'=>'First Name', 'required'=>true])
-            @include('reimbursements.claim-public-field', ['field'=>'last_name', 'label'=>'Last Name', 'required'=>true])
-            @include('reimbursements.claim-public-choice', ['field'=>'item', 'label'=>'Item was?', 'options'=>['1'=>'Dry Cleaned', '0'=>'Laundered', '2'=>'Alterations', '3'=>'Household']])
-        </div>
-        <div class="row kv-claim-grid-row">
-            <div class="col-md-4 form-group"><label for="address">Address</label><textarea class="form-control" id="address" name="address" maxlength="2000" autocomplete="street-address" required>{{ old('address') }}</textarea></div>
-            @include('reimbursements.claim-public-field', ['field'=>'city', 'label'=>'City', 'required'=>true])
-            <div class="col-md-4 form-group"><label for="customerEmail">Email Address</label><input type="email" id="customerEmail" class="form-control" name="email_address" value="{{ $context['link']->email }}" readonly aria-readonly="true" autocomplete="email"></div>
-        </div>
-        <div class="row kv-claim-grid-row">
-            <div class="col-md-4 form-group"><label for="state">State</label><select name="state" id="state" class="form-control" required><option value="">Select State</option>
-                @foreach(explode('|', 'Alabama|Alaska|Arizona|Arkansas|California|Colorado|Connecticut|Delaware|District of Columbia|Florida|Georgia|Hawaii|Idaho|Illinois|Indiana|Iowa|Kansas|Kentucky|Louisiana|Maine|Maryland|Massachusetts|Michigan|Minnesota|Mississippi|Missouri|Montana|Nebraska|Nevada|New Hampshire|New Jersey|New Mexico|New York|North Carolina|North Dakota|Ohio|Oklahoma|Oregon|Pennsylvania|Rhode Island|South Carolina|South Dakota|Tennessee|Texas|Utah|Vermont|Virginia|Washington|West Virginia|Wisconsin|Wyoming') as $state)<option value="{{ $state }}" {{ old('state') === $state ? 'selected' : '' }}>{{ $state }}</option>@endforeach
-            </select></div>
-            @include('reimbursements.claim-public-field', ['field'=>'zip_code', 'label'=>'Zip Code', 'required'=>true])
-            @include('reimbursements.claim-public-field', ['field'=>'telephone_number', 'label'=>'Telephone Number', 'type'=>'tel', 'maxlength'=>15, 'required'=>true])
-        </div>
-        <div class="describe-garments">
-            <div class="row"><div class="col-md-9"><h4>DESCRIBE ITEM(S):</h4></div><div class="col-md-3"><button type="button" class="btn btn-sm pull-right add-btn add_decription" id="addClaimItem">+ Add More</button></div></div>
-            <?php $items = old('items', [[]]); if (!is_array($items) || !$items) $items = [[]]; $items = array_slice(array_values($items), 0, (int) config('claim_form_links.max_items', 25)); ?>
-            <table class="table table-striped kv-claim-items-table" id="search_table"><thead><tr><th>ITEM DESCRIPTION</th><th>MATERIAL</th><th>COLOR</th><th>DATE PURCHASED</th><th>PURCHASE LOCATION</th><th>AMOUNT PAID</th><th>ACTION</th></tr></thead><tbody id="claimItems">@foreach($items as $index => $values)@include('reimbursements.claim-public-item', ['index'=>$index, 'values'=>is_array($values) ? $values : []])@endforeach</tbody></table>
-        </div>
-        <p id="itemLimitMessage" aria-live="polite"></p>
-        <div class="row kv-claim-total-row"><div class="col-md-4"><label for="claimTotal">Total</label><div class="claim-item-amount"><span class="dolor">$</span><output id="claimTotal" class="form-control claim-total-value" aria-live="polite">0.00</output></div></div></div>
-        <div class="kv-claim-section-heading"><span>Claim total and proof of purchase</span><small>Enter the total item value and the customer’s settlement offer.</small></div>
-        <div class="kv-claim-terms"><p><b>PROOF OF PURCHASE (one of the following):</b> 1) Original or duplicate receipt from store, 2) Itemized credit card receipt, or 3) Monthly statement from store where purchased.</p></div>
-        <div class="kv-claim-terms"><p>After allowing for depreciation from age and wear, I would be willing to accept $ <input type="number" aria-label="Requested settlement amount ($)" id="proof_purchase" name="proof_purchase" class="kv-claim-proof-amount" inputmode="decimal" min="0.01" max="9999999.99" step="0.01" value="{{ old('proof_purchase') }}" required> as full settlement of this claim. I acknowledge that this listed amount is an offer made by me to be considered by ZIPS. Please note that once the claim is resolved, the item(s), for which you received compensation will remain in our possession.</p></div>
-        <div class="kv-claim-terms"><p>Customer is responsible to ensure this form is filled out completely and legibly. Store Credit will be added to Customer account or check is mailed to the home address listed above within ten (10) business days of final resolution. Copies of this document are not provided.</p></div>
-        <div class="form-group"><label class="radio-inline"><input type="checkbox" name="acknowledged" value="1" required {{ old('acknowledged') ? 'checked' : '' }}>The statements I made above are true and correct.</label></div>
-        <div class="row kv-claim-grid-row">
-            @include('reimbursements.claim-public-choice', ['field'=>'receipts_attached', 'label'=>'Do you have proof of purchase?', 'options'=>['1'=>'Yes', '0'=>'No']])
-            @include('reimbursements.claim-public-choice', ['field'=>'claim_type', 'label'=>'Claim Type', 'options'=>['1'=>'Missing Item', '2'=>'Missing Order', '3'=>'Damaged Item']])
-            <div class="col-md-4 form-group"><label for="damaged_desc">Comments / damage description</label><textarea class="form-control" id="damaged_desc" name="damaged_desc" maxlength="255">{{ old('damaged_desc') }}</textarea></div>
-        </div>
-        <p class="claim-store-note">Please provide any receipts to the store separately. Submission sends your claim to {{ $context['store']->location }} for review.</p>
-        <div class="text-center"><button type="submit" class="v-btn v-btn-primary add-btn" id="claimSubmitButton">Submit Claim</button></div>
+        @if($errors->any())<div class="errors" role="alert"><strong>Please review the following:</strong><ul>@foreach($errors->all() as $error)<li>{{ $error }}</li>@endforeach</ul></div>@endif
+        <form method="POST" action="{{ route('claim-public.submit', ['token' => $token]) }}" id="publicClaimForm" class="kv-claim-card-form">
+            @csrf
+            <div class="row claim-equal-height">
+                <div class="col-md-6 claim-column">
+                    <div class="claim-card">
+                        <div class="claim-card-heading"><h4>Claim and customer details</h4></div>
+                        <div class="claim-card-body">
+                            <div class="kv-claim-details-grid">
+                                @if($handoff)
+                                    @include('reimbursements.claim-public-field', ['field'=>'form_type', 'label'=>'Form Type', 'value'=>(int) ($prefill['zip_type'] ?? 0) === 1 ? 'Existing Problem Report' : 'New Claim Form', 'locked'=>true])
+                                @endif
+                                @include('reimbursements.claim-public-field', ['field'=>'today_date', 'label'=>'Today’s Date', 'value'=>$prefill['today_date'] ?? now()->format('m/d/Y'), 'readonly'=>true, 'locked'=>$handoff, 'required'=>$handoff])
+                                @include('reimbursements.claim-public-field', ['field'=>'claim_check', 'label'=>'Claim Check #', 'locked'=>$handoff, 'required'=>$handoff])
+                                @include('reimbursements.claim-public-field', ['field'=>'claim_check_date', 'label'=>'Claim Check Date', 'type'=>'date', 'locked'=>$handoff, 'required'=>$handoff])
+                                @include('reimbursements.claim-public-field', ['field'=>'special_claim_check', 'label'=>'Special Claim Check # (if any)', 'locked'=>$handoff])
+                                @include('reimbursements.claim-public-field', ['field'=>'first_name', 'label'=>'First Name', 'required'=>true, 'locked'=>$handoff])
+                                @include('reimbursements.claim-public-field', ['field'=>'last_name', 'label'=>'Last Name', 'required'=>true, 'locked'=>$handoff])
+                                <div class="kv-claim-grid-field form-group"><label for="customerEmail">Email Address <span aria-hidden="true">*</span></label><input type="email" id="customerEmail" class="form-control" name="email_address" value="{{ $handoff ? $claimValue('email_address') : $context['link']->email }}" @if(!$handoff)readonly aria-readonly="true" @endif maxlength="50" autocomplete="email" required></div>
+                                @include('reimbursements.claim-public-field', ['field'=>'telephone_number', 'label'=>'Telephone Number', 'type'=>'tel', 'maxlength'=>15, 'required'=>true])
+                                @include('reimbursements.claim-public-field', ['field'=>'city', 'label'=>'City', 'required'=>true])
+                                <div class="kv-claim-grid-field form-group"><label for="state">State <span aria-hidden="true">*</span></label><select name="state" id="state" class="form-control" required><option value="">Select State</option>
+                                    @foreach(explode('|', 'Alabama|Alaska|Arizona|Arkansas|California|Colorado|Connecticut|Delaware|District of Columbia|Florida|Georgia|Hawaii|Idaho|Illinois|Indiana|Iowa|Kansas|Kentucky|Louisiana|Maine|Maryland|Massachusetts|Michigan|Minnesota|Mississippi|Missouri|Montana|Nebraska|Nevada|New Hampshire|New Jersey|New Mexico|New York|North Carolina|North Dakota|Ohio|Oklahoma|Oregon|Pennsylvania|Rhode Island|South Carolina|South Dakota|Tennessee|Texas|Utah|Vermont|Virginia|Washington|West Virginia|Wisconsin|Wyoming') as $state)<option value="{{ $state }}" @selected($claimValue('state') === $state)>{{ $state }}</option>@endforeach
+                                </select></div>
+                                @include('reimbursements.claim-public-field', ['field'=>'zip_code', 'label'=>'Zip Code', 'required'=>true])
+                                @include('reimbursements.claim-public-choice', ['field'=>'original_claim_check', 'label'=>'Do you have your original Claim check?', 'options'=>['1'=>'Yes', '0'=>'No'], 'required'=>!$handoff])
+                                @include('reimbursements.claim-public-choice', ['field'=>'item', 'label'=>'Item was?', 'options'=>['1'=>'Dry Cleaned', '0'=>'Laundered', '2'=>'Alterations', '3'=>'Household'], 'locked'=>$handoff])
+                                @include('reimbursements.claim-public-choice', ['field'=>'compensation', 'label'=>'Compensation', 'options'=>['1'=>'Store Credit', '0'=>'Check', '2'=>'Split', '3'=>'Cash'], 'locked'=>$handoff, 'required'=>!$handoff])
+                                @if(!$handoff || !empty($prefill['claim_detail']))
+                                    <div class="kv-claim-grid-field kv-claim-grid-wide form-group" id="claimDetail" @if(!$handoff) hidden @endif><label for="claim_detail">Original Claim Check #</label><input class="form-control" id="claim_detail" name="claim_detail" maxlength="255" value="{{ $claimValue('claim_detail') }}" @disabled($handoff)></div>
+                                @endif
+                                <div class="kv-claim-grid-field kv-claim-grid-wide form-group"><label for="address">Address <span aria-hidden="true">*</span></label><textarea class="form-control" id="address" name="address" maxlength="2000" autocomplete="street-address" required>{{ $claimValue('address') }}</textarea></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 claim-right-column">
+                    <div class="claim-card claim-items-card">
+                        <div class="claim-card-heading claim-items-heading">
+                            <h4>DESCRIBE ITEM(S):</h4>
+                            <div class="claim-items-tools">
+                                <div class="claim-items-total">
+                                    <label for="claimTotal">Total</label>
+                                    <span>$</span><output id="claimTotal" class="form-control" aria-live="polite">0.00</output>
+                                </div>
+                                @unless($handoff)
+                                    <button type="button" class="btn btn-sm btn-danger add-btn add_decription" id="addClaimItem">+ Add More</button>
+                                @endunless
+                            </div>
+                        </div>
+                        <div class="claim-card-body">
+                            @php
+                                $items = old('items', [[]]);
+                                $items = is_array($items) && $items ? $items : [[]];
+                                if ($handoff) {
+                                    $oldItems = old('items', []);
+                                    $items = [];
+                                    foreach ($prefill['items'] as $index => $item) {
+                                        $items[$index] = array_replace($item, \Illuminate\Support\Arr::only((array) ($oldItems[$index] ?? []), \App\Services\Claims\ClaimHandoff::CUSTOMER_ITEM_FIELDS));
+                                    }
+                                } else {
+                                    $items = array_slice(array_values($items), 0, (int) config('claim_form_links.max_items', 25));
+                                }
+                            @endphp
+                            <div class="claim-items-scroll"><table class="table table-striped kv-claim-items-table" id="search_table"><thead><tr><th>ITEM DESCRIPTION *</th><th>MATERIAL{{ $handoff ? ' *' : '' }}</th><th>COLOR{{ $handoff ? ' *' : '' }}</th><th>DATE PURCHASED{{ $handoff ? ' *' : '' }}</th><th>PURCHASE LOCATION{{ $handoff ? ' *' : '' }}</th><th>AMOUNT PAID *</th>@unless($handoff)<th>ACTION</th>@endunless</tr></thead><tbody id="claimItems">@foreach($items as $index => $values)@include('reimbursements.claim-public-item', ['index'=>$index, 'values'=>is_array($values) ? $values : []])@endforeach</tbody></table></div>
+                            <p id="itemLimitMessage" aria-live="polite"></p>
+                        </div>
+                    </div>
+                    <div class="claim-card">
+                        <div class="claim-card-heading"><h4>Claim total and proof of purchase</h4></div>
+                        <div class="claim-card-body">
+                            <div class="claim-terms-box"><p><b>PROOF OF PURCHASE (one of the following):</b> 1) Original or duplicate receipt from store, 2) Itemized credit card receipt, or 3) Monthly statement from store where purchased.</p></div>
+                            <div class="claim-terms-box"><p>After allowing for depreciation from age and wear, I would be willing to accept $ <input type="number" aria-label="Proposed settlement amount ($)" id="proof_purchase" name="proof_purchase" class="kv-claim-proof-amount" inputmode="decimal" min="0.01" max="9999999.99" step="0.01" value="{{ $claimValue('proof_purchase') }}" required> <span aria-hidden="true">*</span> as full settlement of this claim. I acknowledge that this listed amount is an offer made by me to be considered by ZIPS. Please note that once the claim is resolved, the item(s), for which you received compensation will remain in our possession.</p></div>
+                            <div class="claim-terms-box"><p>Customer is responsible to ensure this form is filled out completely and legibly. Store Credit will be added to Customer account or check is mailed to the home address listed above within ten (10) business days of final resolution. Copies of this document are not provided.</p></div>
+                            @if($handoff)
+                                <div class="form-group"><label class="claim-acknowledgment"><input type="checkbox" name="agreement" value="1" required @checked($claimValue('agreement'))>I agree to the claim terms above. <span aria-hidden="true">*</span></label></div>
+                            @endif
+                            <div class="form-group"><label class="claim-acknowledgment"><input type="checkbox" name="acknowledged" value="1" required @checked($claimValue('acknowledged'))>The statements I made above are true and correct. <span aria-hidden="true">*</span></label></div>
+                            @if($handoff)
+                                <div class="claim-approval">
+                                    <label for="approved_amount">Approved Amount <span aria-hidden="true">*</span></label>
+                                    <span>$</span>
+                                    <input id="approved_amount" name="approved_amount" class="form-control" placeholder="After submission" disabled>
+                                </div>
+                            @endif
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row claim-equal-height">
+                <div class="col-md-12 claim-column">
+                    <div class="claim-card">
+                        <div class="claim-card-heading"><h4>FOR OFFICE USE ONLY:</h4></div>
+                        <div class="claim-card-body">
+                            <div class="kv-claim-office-grid">
+                                @include('reimbursements.claim-public-field', ['field'=>'store', 'label'=>'Store #', 'value'=>$context['store']->location, 'locked'=>true])
+                                @include('reimbursements.claim-public-choice', ['field'=>'receipts_attached', 'label'=>'Receipts Attached', 'options'=>['1'=>'Yes', '0'=>'No']])
+                                @include('reimbursements.claim-public-choice', ['field'=>'claim_type', 'label'=>'Claim Type', 'options'=>['1'=>'Missing Item', '2'=>'Missing Order', '3'=>'Damaged Item'], 'required'=>!$handoff, 'locked'=>$handoff])
+                                @if($handoff)
+                                    @include('reimbursements.claim-public-choice', ['field'=>'item_return', 'label'=>'Item Returned to Customer', 'options'=>['1'=>'Yes', '0'=>'No'], 'required'=>false, 'locked'=>true])
+                                @endif
+                            </div>
+                            <div class="kv-claim-office-bottom">
+                                <div class="kv-claim-grid-field form-group"><label for="damaged_desc">Comments / damage description</label><textarea class="form-control" id="damaged_desc" name="damaged_desc" maxlength="255" @disabled($handoff)>{{ $claimValue('damaged_desc') }}</textarea></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <p class="claim-store-note">Please provide any receipts to the store separately. Submission sends your claim to {{ $context['store']->location }} for review.</p>
+            <div class="text-center"><button type="submit" class="v-btn v-btn-primary add-btn" id="claimSubmitButton">Submit Claim</button></div>
+        </form>
     </div>
-    </form></div></div>
-</div></section>
-<template id="claimItemTemplate">@include('reimbursements.claim-public-item', ['index'=>'__INDEX__', 'values'=>[]])</template>
+</section>
+@unless($handoff)<template id="claimItemTemplate">@include('reimbursements.claim-public-item', ['index'=>'__INDEX__', 'values'=>[]])</template>@endunless
 <script nonce="{{ $nonce }}">
 (function(){
     const items=document.getElementById('claimItems'),add=document.getElementById('addClaimItem'),max={{ (int) config('claim_form_links.max_items',25) }};
     let nextIndex={{ count($items) }};
     function refresh(){
         const rows=items.querySelectorAll('[data-claim-item]');let cents=0;
-        rows.forEach(function(row,index){row.querySelector('[data-remove-item]').disabled=rows.length===1;const value=Number(row.querySelector('[data-item-amount]').value);if(Number.isFinite(value)&&value>=0)cents+=Math.round(value*100);});
-        document.getElementById('claimTotal').value=(cents/100).toFixed(2);add.disabled=rows.length>=max;
-        document.getElementById('itemLimitMessage').textContent=rows.length>=max?'Maximum '+max+' items per claim.':'';
+        rows.forEach(function(row){const remove=row.querySelector('[data-remove-item]');if(remove)remove.disabled=rows.length===1;const value=Number(row.querySelector('[data-item-amount]').value);if(Number.isFinite(value)&&value>=0)cents+=Math.round(value*100);});
+        document.getElementById('claimTotal').value=(cents/100).toFixed(2);
+        if(add){add.disabled=rows.length>=max;document.getElementById('itemLimitMessage').textContent=rows.length>=max?'Maximum '+max+' items per claim.':'';}
     }
-    add.addEventListener('click',function(){if(items.querySelectorAll('[data-claim-item]').length>=max)return;items.insertAdjacentHTML('beforeend',document.getElementById('claimItemTemplate').innerHTML.replace(/__INDEX__/g,String(nextIndex++)));refresh();});
+    if(add)add.addEventListener('click',function(){if(items.querySelectorAll('[data-claim-item]').length>=max)return;items.insertAdjacentHTML('beforeend',document.getElementById('claimItemTemplate').innerHTML.replace(/__INDEX__/g,String(nextIndex++)));refresh();});
     items.addEventListener('click',function(event){const button=event.target.closest('[data-remove-item]');if(button&&items.querySelectorAll('[data-claim-item]').length>1){button.closest('[data-claim-item]').remove();refresh();}});
     items.addEventListener('input',refresh);refresh();
     const hasOriginal=document.querySelectorAll('input[name=original_claim_check]'),number=document.getElementById('claim_detail');
-    function originalChanged(){const selected=document.querySelector('input[name=original_claim_check]:checked');number.required=!!selected&&selected.value==='1';document.getElementById('claimDetail').hidden=!number.required;}hasOriginal.forEach(function(radio){radio.addEventListener('change',originalChanged);});originalChanged();
-    const back=document.getElementById('claimBackButton');back.hidden=window.history.length<=1;back.addEventListener('click',function(){window.history.back();});
+    function originalChanged(){const selected=document.querySelector('input[name=original_claim_check]:checked');number.required=!!selected&&selected.value==='1';document.getElementById('claimDetail').hidden=!number.required;}
+    if(number&&!number.disabled){hasOriginal.forEach(function(radio){radio.addEventListener('change',originalChanged);});originalChanged();}
     document.getElementById('publicClaimForm').addEventListener('submit',function(){document.getElementById('claimSubmitButton').disabled=true;document.getElementById('claimSubmitButton').textContent='Submitting…';});
 })();
 </script>

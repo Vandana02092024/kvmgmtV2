@@ -71,15 +71,7 @@
 					</select>
 									@if ($errors->has('email_location'))<span class="help-block"><strong>{{ $errors->first('email_location') }}</strong></span>@endif
 								</div>
-								<div class="kv-user-field kv-user-location-field{{ $errors->has('location') ? ' has-error' : '' }}">
-									<label>SELECT LOCATION</label>
-					<select class="form-control kv-user-multiselect" name="location[]" multiple="multiple" data-placeholder="Select locations">
-						@foreach($locations as $id => $location)
-							<option value="{{ $id }}" @if(is_array(old('location')) && in_array($id, old('location'))) selected @endif>{{ $location }}</option>
-						@endforeach
-					</select>
-									@if ($errors->has('location'))<span class="help-block"><strong>{{ $errors->first('location') }}</strong></span>@endif
-								</div>
+								@include('users.location-field', ['assignedLocations' => []])
 								<div class="kv-user-field{{ $errors->has('password') ? ' has-error' : '' }}">
 									<label for="password">PASSWORD</label>
 									<input id="password" type="password" class="form-control" name="password" autocomplete="new-password">

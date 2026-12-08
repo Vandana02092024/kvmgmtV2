@@ -111,11 +111,16 @@ Route::resource('product', 'ProductController');
 Route::resource('category', 'CategoryController');
 Route::resource('order', 'OrderController');
 Route::resource('location', 'LocationController');
+Route::middleware(\Illuminate\Routing\Middleware\SubstituteBindings::class)->group(function () {
+    Route::get('company/{company}/logo', 'CompanyController@logo')->name('company.logo');
+    Route::resource('company', 'CompanyController')->only(['index', 'create', 'store', 'edit', 'update']);
+});
 Route::resource('report', 'Customer_problemController');
 Route::resource('service', 'Customer_serviceController');
 Route::resource('menu', 'MenuController');
 Route::resource('reimbursement', 'ReimbursementController');
 Route::post('claim-form-links/send', 'ClaimFormLinkController@send')->middleware('throttle:5,1')->name('claim-links.send');
+Route::post('claim-form-links/send-prefilled', 'ClaimFormLinkController@sendPrefilled')->middleware('throttle:5,1')->name('claim-links.send-prefilled');
 Route::resource('sale', 'SaleController');
 Route::resource('discount', 'DiscountController');
 Route::resource('adjustment', 'AdjustmentController');
@@ -169,7 +174,6 @@ Route::get('resetlocationdiscount/{id}', ['as' => 'resetlocationdiscount', 'uses
 Route::get('resetlocationadjustment/{id}', ['as' => 'resetlocationadjustment', 'uses' => 'AdjustmentController@removeSelectedLocation']);
 Route::get('resetlocationreceipt/{id}', ['as' => 'resetlocationreceipt', 'uses' => 'ReceiptController@removeSelectedLocation']);
 
-Route::get('resetlocation/{id}', ['as' => 'resetlocation', 'uses' => 'UserController@removeSelectedLocation']);
 
 Route::post('showSeller', ['as' => 'showSeller', 'uses' => 'OrderController@showSeller']);
 Route::post('searchOrder', ['as' => 'searchOrder', 'uses' => 'OrderController@searchOrder']);

@@ -5,11 +5,7 @@
   <link rel="stylesheet" href="/resources/demos/style.css">
   <!--<script src="https://code.jquery.com/jquery-1.12.4.js"></script>
   <script src="https://code.jquery.com/ui/1.12.1/jquery-ui.js"></script>-->
-  <script>
-  $( function() {
-    $( ".datepicker" ).datepicker();
-  } );
-  </script>
+@include('reimbursements.claim-datepicker')
 <script type="text/javascript">
 $(function() {
    $("input[name='zip_type']").click(function() {
@@ -566,7 +562,7 @@ within ten (10) business days of final resolution. Copies of this document are n
 								 <form method="post">
 				 <div class="row kv-approved-amount-row">
 				  <div class="col-md-3 kv-approved-amount-field {{ $errors->has('approved_amount') ? ' has-error' : '' }}">
-	                                    <label>Approved Amount</label>
+                                        <label for="approved_amount">Approved Amount *</label>
 	                                    <div>
 										
 										{!! Form::text('approved_amount', null, ['class' => 'form-control','id'=>'approved_amount']) !!}

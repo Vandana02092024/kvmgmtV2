@@ -1818,5 +1818,5 @@ a.btn.btn-danger.btn-sm.pull-right.search_add {
 }
 
 .custom-table .form-control {
-    font-size: var(--kv-text-body, 14px)!important;
+    font-size: var(--kv-text-field, var(--kv-text-body, 14px))!important;
 }

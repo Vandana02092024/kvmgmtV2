@@ -216,11 +216,14 @@ class SalesectionController extends Controller
         if (!empty($validated['week_range'])) {
             [$rangeStart, $rangeEnd] = explode(' - ', $validated['week_range']);
             $rangeStartDate = \DateTime::createFromFormat('!m-d-Y', $rangeStart);
-            $rangeEndDate = \DateTime::createFromFormat('!m-d-Y', $rangeEnd);
-            if (!$rangeStartDate || !$rangeEndDate || $rangeEndDate < $rangeStartDate || $rangeStartDate->diff($rangeEndDate)->days !== 6) {
-                throw \Illuminate\Validation\ValidationException::withMessages(['week_range' => 'Select a valid seven-day reporting week.']);
+            if (!$rangeStartDate || $rangeStartDate->format('m-d-Y') !== $rangeStart) {
+                throw \Illuminate\Validation\ValidationException::withMessages(['week_range' => 'Select a valid reporting week.']);
             }
-            $selectedWeek = ['start_date' => $rangeStartDate->format('Y-m-d'), 'end_date' => $rangeEndDate->format('Y-m-d')];
+            $startDate = $rangeStartDate->format('Y-m-d');
+            $selectedWeek = getStartAndEndDatebyweek(getWeekByDate($startDate), $startDate);
+            if ($selectedWeek['start_date'] !== $startDate || date('m-d-Y', strtotime($selectedWeek['end_date'])) !== $rangeEnd) {
+                throw \Illuminate\Validation\ValidationException::withMessages(['week_range' => 'Select a Saturday–Friday reporting week.']);
+            }
             $selected_date = null;
         }
         $search = $validated['search'] ?? null;

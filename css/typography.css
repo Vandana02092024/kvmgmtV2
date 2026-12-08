@@ -6,10 +6,10 @@
         --kv-text-growth: clamp(0px, calc(0.4vw - 3px), 6px);
         --kv-text-caption: calc((10px + var(--kv-text-growth)) * var(--app-font-scale));
         --kv-text-body: calc((9px + var(--kv-text-growth)) * var(--app-font-scale));
+        --kv-text-field: clamp(15px, calc(14px + 0.15vw), 17px);
     }
 
     body,
-    .form-control,
     .btn,
     .dropdown-menu,
     .input-group-addon {
@@ -20,8 +20,24 @@
     .small,
     .btn-sm,
     .btn-xs,
-    .input-sm,
     .badge {
         font-size: var(--kv-text-caption);
+    }
+
+    .form-control,
+    .input-sm,
+    :where(input:not([type]), input:is([type="text"], [type="email"], [type="password"], [type="search"], [type="tel"], [type="url"], [type="number"], [type="date"], [type="time"], [type="datetime-local"], [type="month"], [type="week"]), textarea) {
+        font-size: var(--kv-text-field);
+    }
+
+    input::placeholder,
+    textarea::placeholder {
+        font-size: inherit;
+    }
+}
+
+@media screen and (max-width: 767px) {
+    :root {
+        --kv-text-field: 16px;
     }
 }

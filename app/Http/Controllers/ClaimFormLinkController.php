@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Services\Claims\ClaimHandoff;
 use App\Services\Claims\ClaimFormLinkService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -12,6 +13,33 @@ use Symfony\Component\HttpKernel\Exception\HttpExceptionInterface;
 
 class ClaimFormLinkController extends Controller
 {
+    public function sendPrefilled(Request $request, ClaimFormLinkService $service)
+    {
+        $location = $request->validate(['form_location_id' => 'required|integer|min:1'])['form_location_id'];
+        if ((int) $location !== (int) Session::get('location_id')) {
+            return response()->json(['message' => 'The active store changed. Switch back to the store where you opened this form before sending.'], 409);
+        }
+        $input = $request->all();
+        foreach (['email_address', 'confirmed_email'] as $field) {
+            if (is_string($input[$field] ?? null)) {
+                $input[$field] = mb_strtolower(trim($input[$field]));
+            }
+        }
+        $prefill = ClaimHandoff::prepare($input);
+        try {
+            $service->send(Auth::id(), (int) $location, $prefill['email_address'], $prefill);
+            $request->session()->flash('message', 'Claim form link sent to '.$prefill['email_address'].'.');
+            return response()->json(['redirect' => route('reimbursement.index')]);
+        } catch (ValidationException $exception) {
+            throw $exception;
+        } catch (HttpExceptionInterface $exception) {
+            return response()->json(['message' => $exception->getMessage()], $exception->getStatusCode());
+        } catch (\Throwable $exception) {
+            Log::error('Prefilled claim invitation could not be sent', ['user_id' => Auth::id(), 'exception_type' => get_class($exception)]);
+            return response()->json(['message' => 'The claim link could not be sent. Check the secure claim link URL, mail setup and database migration.'], 503);
+        }
+    }
+
     public function send(Request $request, ClaimFormLinkService $service)
     {
         $request->merge(['email' => is_string($request->input('email')) ? mb_strtolower(trim($request->input('email'))) : $request->input('email')]);
@@ -67,7 +95,8 @@ class ClaimFormLinkController extends Controller
     public function complete()
     {
         return $this->privateResponse(view('reimbursements.claim-public-message', ['title' => 'Your claim has been submitted',
-            'message' => 'Thank you. The store has received your claim for review. You may close this page.']));
+            'message' => 'Thank you. The store has received your claim for review. You may close this page.',
+            'submitted' => true]));
     }
 
     private function unavailable(HttpExceptionInterface $exception)
@@ -80,7 +109,7 @@ class ClaimFormLinkController extends Controller
     {
         $input = $request->only(['claim_check', 'claim_check_date', 'special_claim_check', 'original_claim_check', 'claim_detail',
             'compensation', 'item', 'first_name', 'last_name', 'address', 'city', 'state', 'zip_code', 'telephone_number',
-            'proof_purchase', 'claim_type', 'damaged_desc', 'receipts_attached', 'acknowledged']);
+            'proof_purchase', 'claim_type', 'damaged_desc', 'receipts_attached', 'acknowledged', 'agreement', 'email_address']);
         foreach ($input as $key => $value) if (!is_scalar($value)) unset($input[$key]);
         if (is_array($request->input('items'))) {
             $input['items'] = [];

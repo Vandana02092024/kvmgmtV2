@@ -5,6 +5,7 @@ namespace App\Services\Claims;
 use App\Mail\ClaimFormInvitation;
 use App\Reimbursement;
 use App\Reimbursement_describe_item;
+use Illuminate\Support\Facades\Crypt;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Validator;
@@ -24,7 +25,7 @@ class ClaimFormLinkService
         return ['user' => $user, 'store' => $store];
     }
 
-    public function send($userId, $locationId, $email)
+    public function send($userId, $locationId, $email, ?array $prefill = null)
     {
         $email = mb_strtolower(trim((string) $email));
         Validator::make(['email' => $email], ['email' => 'required|string|email:rfc|max:50'])->validate();
@@ -34,15 +35,29 @@ class ClaimFormLinkService
             isset($parts['user']) || isset($parts['pass']) || isset($parts['query']) || isset($parts['fragment'])) {
             throw new \RuntimeException('Configure a valid CLAIM_FORM_BASE_URL before sending claim links.');
         }
+        if ($prefill !== null && $parts['scheme'] !== 'https' &&
+            !in_array($parts['host'], ['localhost', '127.0.0.1', '[::1]'], true)) {
+            throw new \RuntimeException('Prefilled claim links require an HTTPS CLAIM_FORM_BASE_URL.');
+        }
         $token = bin2hex(random_bytes(32));
         $expires = now()->addDays(max(1, min(30, (int) config('claim_form_links.expires_days', 7))));
-        $invitation = DB::transaction(function () use ($userId, $locationId, $email, $token, $expires) {
+        $invitation = DB::transaction(function () use ($userId, $locationId, $email, $token, $expires, $prefill) {
             $context = $this->staffContext($userId, $locationId, true);
-            $id = DB::table('claim_form_links')->insertGetId([
+            $record = [
                 'location_id' => $context['store']->id, 'invited_by' => $context['user']->id, 'email' => $email,
                 'token_hash' => hash('sha256', $token), 'expires_at' => $expires->format('Y-m-d H:i:s'),
                 'created_at' => now(), 'updated_at' => now(),
-            ]);
+            ];
+            if ($prefill !== null) {
+                if (($prefill['zip_type'] ?? 0) === 1 && !DB::table('customer_problems')
+                    ->where('id', $prefill['report_id'])->where('location', $context['store']->id)->exists()) {
+                    throw \Illuminate\Validation\ValidationException::withMessages([
+                        'report_id' => 'Select a Problem Report from the active store.',
+                    ]);
+                }
+                $record['encrypted_prefill'] = Crypt::encryptString(json_encode($prefill, JSON_THROW_ON_ERROR));
+            }
+            $id = DB::table('claim_form_links')->insertGetId($record);
             return ['id' => $id, 'store' => $context['store']];
         });
         try {
@@ -70,7 +85,8 @@ class ClaimFormLinkService
         abort_if(now()->greaterThanOrEqualTo(\Illuminate\Support\Carbon::parse($link->expires_at)), 410,
             'This claim link has expired. Please ask the store for a new link.');
         $context = $this->staffContext($link->invited_by, $link->location_id, $lock);
-        return ['link' => $link, 'store' => $context['store'], 'sender' => $context['user']];
+        $prefill = empty($link->encrypted_prefill) ? null : json_decode(Crypt::decryptString($link->encrypted_prefill), true, 512, JSON_THROW_ON_ERROR);
+        return ['link' => $link, 'store' => $context['store'], 'sender' => $context['user'], 'prefill' => $prefill];
     }
 
     public function validate(array $input, $email)
@@ -106,7 +122,10 @@ class ClaimFormLinkService
     {
         return DB::transaction(function () use ($token, $input) {
             $context = $this->active($token, true);
-            $data = $this->validate($input, $context['link']->email);
+            $prefill = $context['prefill'];
+            $data = $prefill === null
+                ? $this->validate($input, $context['link']->email)
+                : ClaimHandoff::customerSubmission($input, $prefill);
             $totalCents = 0;
             foreach ($data['items'] as $item) $totalCents += $this->cents($item['amount_paid']);
             // Every legacy non-null field gets a deliberate default. Public
@@ -114,14 +133,15 @@ class ClaimFormLinkService
             $record = array_fill_keys((new Reimbursement)->getFillable(), '');
             foreach (['claim_check', 'special_claim_check', 'first_name', 'last_name', 'address', 'city', 'state',
                 'zip_code', 'telephone_number', 'original_claim_check', 'claim_detail', 'compensation', 'item',
-                'claim_type', 'damaged_desc', 'receipts_attached'] as $field) $record[$field] = $data[$field] ?? '';
+                'claim_type', 'damaged_desc', 'receipts_attached', 'item_return'] as $field) $record[$field] = $data[$field] ?? '';
             $record['claim_check_date'] = $this->legacyDate($data['claim_check_date'] ?? null);
-            $record['email_address'] = $context['link']->email;
-            $record['today_date'] = now()->format('m/d/Y');
+            $record['email_address'] = $data['email_address'];
+            $record['today_date'] = $prefill['today_date'] ?? now()->format('m/d/Y');
             $record['location_id'] = $context['store']->id;
             $record['store'] = $context['store']->location;
             $record['user_id'] = $context['sender']->id;
-            $record['zip_type'] = 0; $record['report_id'] = 0;
+            $record['zip_type'] = $prefill['zip_type'] ?? 0;
+            $record['report_id'] = $prefill['report_id'] ?? 0;
             $record['total_desc'] = $this->decimal($totalCents);
             $record['proof_purchase'] = $this->decimal($this->cents($data['proof_purchase']));
             $record['status'] = $context['sender']->role !== 'Owner' &&
@@ -135,9 +155,13 @@ class ClaimFormLinkService
                     'purchase_location' => $item['purchase_location'] ?? '', 'amount_paid' => $this->decimal($this->cents($item['amount_paid'])),
                 ]);
             }
-            DB::table('claim_form_links')->where('id', $context['link']->id)->update([
+            $completedLink = [
                 'submitted_at' => now(), 'reimbursement_id' => $claim->id, 'updated_at' => now(),
-            ]);
+            ];
+            if ($prefill !== null) {
+                $completedLink['encrypted_prefill'] = null;
+            }
+            DB::table('claim_form_links')->where('id', $context['link']->id)->update($completedLink);
             return $claim;
         });
     }

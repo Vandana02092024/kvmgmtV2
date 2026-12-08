@@ -39,25 +39,130 @@
     }
 
     #report_date_range {
-        width: 160px;
-        min-width: 150px;
-    }
-
-    #search {
-        width: 180px;
-        min-width: 120px;
-    }
-
-    #searchButton {
+        width: 205px;
+        max-width: 100%;
+        background: #fff;
+        color: #18314f;
         cursor: pointer;
-        font-size: calc((20px + var(--kv-text-growth, 0px)) * var(--app-font-scale, 1));
-        padding: 5px;
-        border: 0;
-        background: transparent;
-        color: inherit;
     }
-    #searchButton { min-height: 36px; padding: 7px 14px; border: 1px solid #193d66; border-radius: 6px; color: #fff; background: #193d66; font-size: var(--kv-text-body, 13px); font-weight: 700; white-space: nowrap; }
-    #searchButton:hover { background: #24537f; }
+
+    #ui-datepicker-div.kv-sales-week-calendar {
+        box-sizing: border-box;
+        width: min(320px, calc(100vw - 24px));
+        padding: 10px;
+        border: 1px solid #d4dfeb;
+        border-radius: 12px;
+        background: #fff;
+        box-shadow: 0 8px 24px rgba(14, 32, 55, .18);
+        color: #18314f;
+        font-family: inherit;
+    }
+
+    .kv-sales-week-calendar .ui-datepicker-header {
+        padding: 5px 38px;
+        border: 0;
+        border-radius: 8px;
+        background: #193d66;
+        color: #fff;
+    }
+
+    .kv-sales-week-calendar .ui-datepicker-title {
+        margin: 0;
+        line-height: 30px;
+    }
+
+    .kv-sales-week-calendar .ui-datepicker-title span {
+        font-size: 15px;
+        font-weight: 700;
+    }
+
+    .kv-sales-week-calendar :is(.ui-datepicker-prev, .ui-datepicker-next) {
+        top: 5px;
+        display: grid;
+        width: 30px;
+        height: 30px;
+        place-items: center;
+        border: 0;
+        border-radius: 6px;
+        background: transparent;
+        color: #fff;
+        cursor: pointer;
+    }
+
+    .kv-sales-week-calendar .ui-datepicker-prev { left: 5px; }
+    .kv-sales-week-calendar .ui-datepicker-next { right: 5px; }
+    .kv-sales-week-calendar :is(.ui-datepicker-prev, .ui-datepicker-next):hover { background: #31567e; }
+    .kv-sales-week-calendar .ui-datepicker-header .ui-icon { display: none; }
+
+    .kv-sales-week-calendar :is(.ui-datepicker-prev, .ui-datepicker-next)::before {
+        width: 8px;
+        height: 8px;
+        border-right: 2px solid currentColor;
+        border-bottom: 2px solid currentColor;
+        content: '';
+    }
+
+    .kv-sales-week-calendar .ui-datepicker-prev::before { transform: rotate(135deg); }
+    .kv-sales-week-calendar .ui-datepicker-next::before { transform: rotate(-45deg); }
+
+    .kv-sales-week-calendar .ui-datepicker-calendar {
+        table-layout: fixed;
+        margin: 6px 0 0;
+    }
+
+    .kv-sales-week-calendar .ui-datepicker-calendar th { padding: 6px 0; }
+    .kv-sales-week-calendar .ui-datepicker-calendar th span { color: #536980; font-size: 12px; }
+    .kv-sales-week-calendar .ui-datepicker-calendar td { padding: 2px; }
+
+    .kv-sales-week-calendar .ui-datepicker-calendar td a {
+        padding: 0;
+        border: 1px solid transparent;
+        border-radius: 6px;
+        background: #f3f6fa;
+        color: #18314f;
+        font-size: 14px;
+        line-height: 32px;
+        text-align: center;
+    }
+
+    .kv-sales-week-calendar .ui-datepicker-calendar .ui-datepicker-today a { border-color: #6c92b8; }
+    .kv-sales-week-calendar .ui-datepicker-calendar .kv-selected-week a { background: #193d66; color: #fff; }
+    .kv-sales-week-calendar .ui-datepicker-calendar tbody tr:hover td a { background: #e2edf9; color: #18314f; }
+    .kv-sales-week-calendar .ui-datepicker-calendar td a:hover,
+    .kv-sales-week-calendar .ui-datepicker-calendar td a:focus-visible,
+    .kv-sales-week-calendar .ui-datepicker-calendar .ui-datepicker-days-cell-over a { border-color: #193d66; }
+
+    .kv-sales-filters #searchButton {
+        min-height: 40px;
+        padding: 7px 14px;
+        border: 1px solid var(--kv-gold, #f4bc3b);
+        border-radius: 6px;
+        color: #17263b;
+        background: var(--kv-gold, #f4bc3b);
+        cursor: pointer;
+        font-size: var(--kv-text-body, 13px);
+        font-weight: 700;
+        white-space: nowrap;
+    }
+
+    .kv-sales-filters #searchButton:hover,
+    .kv-sales-filters #searchButton:focus { background: #ffd15e; }
+
+    .kv-sales-filters .kv-sales-clear-filter {
+        display: inline-flex;
+        align-items: center;
+        min-height: 40px;
+        padding: 7px 14px;
+        border: 1px solid #b9c9dc;
+        border-radius: 6px;
+        background: #fff;
+        color: #193d66;
+        font-size: var(--kv-text-body, 13px);
+        font-weight: 700;
+    }
+
+    .kv-sales-filters .kv-sales-clear-filter:hover,
+    .kv-sales-filters .kv-sales-clear-filter:focus { background: #eef4fb; }
 
     /* Keep DataTables Show Entries on one line */
     #example_length {
@@ -126,8 +231,8 @@
             </div>
         @endif
 
-        @if($errors->hasAny(['date', 'search', 'from', 'to']))
-            <div class="alert alert-danger" role="alert">{{ $errors->first('date') ?: $errors->first('search') ?: $errors->first('from') ?: $errors->first('to') }}</div>
+        @if($errors->hasAny(['week_range', 'date', 'search', 'from', 'to']))
+            <div class="alert alert-danger" role="alert">{{ $errors->first('week_range') ?: $errors->first('date') ?: $errors->first('search') ?: $errors->first('from') ?: $errors->first('to') }}</div>
         @endif
 
         <div class="row">
@@ -145,19 +250,11 @@
 								value="{{ !empty($selectedWeek) ? date('m-d-Y', strtotime($selectedWeek['start_date'])).' - '.date('m-d-Y', strtotime($selectedWeek['end_date'])) : '' }}"
 								placeholder="Select week"
 								autocomplete="off"
-							/>
-
-							<input
-								type="search"
-								name="search"
-								id="search"
-								class="form-control"
-								placeholder="WEEK #"
-                                aria-label="Store week number"
-                                value="{{ empty($selected_date) ? request('search', '') : '' }}"
+                                readonly
 							/>
 
 							<button type="submit" id="searchButton">FILTER</button>
+                            <a class="kv-sales-clear-filter" href="{{ route('salesection.index') }}" aria-label="Clear week filter">Clear</a>
 						</form>
 
 					</div>
@@ -307,16 +404,37 @@
 $(function () {
     // The database now selects one page. Do not paginate that page again.
     $('#example').DataTable({aaSorting: [], paging: false, info: false, searching: false});
-    $('#report_date_range').daterangepicker({
-        autoUpdateInput: false,
-        locale: { format: 'MM-DD-YYYY', separator: ' - ', cancelLabel: 'Clear' }
+    var dateFormat = 'mm-dd-yy';
+    var selectedWeekStart;
+    var selectedWeekEnd;
+    $('#report_date_range').datepicker({
+        dateFormat: dateFormat,
+        firstDay: 6,
+        showAnim: '',
+        beforeShow: function (input, calendar) {
+            var range = input.value.split(' - ');
+            selectedWeekStart = range[0] ? $.datepicker.parseDate(dateFormat, range[0]) : null;
+            selectedWeekEnd = range[1] ? $.datepicker.parseDate(dateFormat, range[1]) : null;
+            calendar.dpDiv.addClass('kv-sales-week-calendar');
+            return { defaultDate: selectedWeekStart };
+        },
+        beforeShowDay: function (date) {
+            var isSelected = selectedWeekStart && selectedWeekEnd && date >= selectedWeekStart && date <= selectedWeekEnd;
+            return [true, isSelected ? 'kv-selected-week' : ''];
+        },
+        onClose: function (dateText, calendar) {
+            calendar.dpDiv.removeClass('kv-sales-week-calendar');
+        },
+        onSelect: function (dateText) {
+            var start = $.datepicker.parseDate(dateFormat, dateText);
+            start.setDate(start.getDate() - (start.getDay() + 1) % 7);
+            var end = new Date(start);
+            end.setDate(end.getDate() + 6);
+            this.value = $.datepicker.formatDate(dateFormat, start) + ' - ' + $.datepicker.formatDate(dateFormat, end);
+        }
+    }).on('click', function () {
+        $(this).datepicker('show');
     });
-    $('#report_date_range').on('apply.daterangepicker', function (event, picker) {
-        $(this).val(picker.startDate.format('MM-DD-YYYY') + ' - ' + picker.endDate.format('MM-DD-YYYY'));
-        $('#search').val('');
-        this.form.requestSubmit();
-    });
-    $('#report_date_range').on('cancel.daterangepicker', function () { $(this).val(''); });
 });
 </script>
 

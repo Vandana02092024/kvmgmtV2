@@ -22,15 +22,16 @@
     $companyDashboardUrl = url('/dashboard') . ($currentSection === 'dashboard' && request()->has('week') && isset($dashboardWeekStart) ? '?week='.$dashboardWeekStart : '');
     // Settings pages use an explicit company flag when opened from the
     // company dashboard; store settings keep their selected location context.
-    $isCompanySettingsPage = in_array(Auth::user()->role, ['Owner', 'Admin'])
-        && request()->query('company') == '1'
-        && in_array($currentSection, ['location', 'user', 'product', 'seller', 'vendor', 'category']);
+    $isCompanySettingsPage = $canOpenCompanyDashboard
+        && ($currentSection === 'company' || (request()->query('company') == '1'
+        && in_array($currentSection, ['location', 'user', 'product', 'seller', 'vendor', 'category'])));
     $showCompanySettingsTabs = in_array(Auth::user()->role, ['Owner', 'Admin'])
         && ($isCompanySettingsPage || ($currentSection == 'dashboard' && ($dashboardIsCompany ?? false)));
     $companyOverview = ($currentSection == 'dashboard' && ($dashboardIsCompany ?? false))
         || $isCompanySettingsPage;
     $companySettingsNavigation = [
         ['label' => 'Company Dashboard', 'icon' => 'fa-building-o', 'url' => url('/dashboard'), 'sections' => ['dashboard']],
+        ['label' => 'Company', 'icon' => 'fa-building', 'url' => route('company.index'), 'sections' => ['company']],
         ['label' => 'Locations', 'icon' => 'fa-map-marker', 'url' => url('/location?company=1'), 'sections' => ['location']],
         ['label' => 'Users', 'icon' => 'fa-users', 'url' => url('/user?company=1'), 'sections' => ['user']],
         // Temporarily hidden; uncomment to restore Products and Vendors in company settings.
@@ -114,12 +115,21 @@
     ];
 @endphp
 
+@php $brandLogo = $brandCompany?->logoUrl(); @endphp
 <header class="kv-topbar">
     <div class="kv-topbar-inner">
         <a class="kv-brand" href="{{ url('/dashboard') }}">
-            <span class="kv-brand-mark">KV</span>
+            @if($brandLogo)
+                <span class="kv-brand-mark kv-brand-mark-company"><img src="{{ $brandLogo }}" alt=""></span>
+            @else
+                <span class="kv-brand-mark" aria-hidden="true">{{ $brandCompany ? mb_strtoupper(mb_substr($brandCompany->name, 0, 2)) : 'KV' }}</span>
+            @endif
             <span class="kv-brand-copy">
-                <strong>KV MANAGEMENT <small>LLC</small></strong>
+                @if($brandCompany)
+                    <strong>{{ $brandCompany->name }}</strong>
+                @else
+                    <strong>KV MANAGEMENT <small>LLC</small></strong>
+                @endif
                 <span>Dry Cleaning Franchise Operations</span>
             </span>
         </a>
@@ -164,10 +174,10 @@
                 </button>
                 <ul class="dropdown-menu dropdown-menu-right" aria-labelledby="kvUserMenu">
                     <li>
-                        <form action="{{ route('logout') }}" method="POST" style="margin:0;">
+                        <form action="{{ route('logout') }}" method="POST" class="kv-logout-form">
                             @csrf
-                            <button type="submit" style="background:none;border:0;color:#17263b;display:block;padding:3px 20px;text-align:left;width:100%;">
-                                <i class="fa fa-sign-out"></i> Logout
+                            <button type="submit" class="kv-logout-button">
+                                <i class="fa fa-sign-out" aria-hidden="true"></i> Logout
                             </button>
                         </form>
                     </li>
@@ -185,7 +195,7 @@
             <a class="kv-tab kv-tab-dashboard {{ $currentSection == 'dashboard' ? 'is-active' : '' }}" href="{{ url('/dashboard') }}">
                 <i class="fa fa-building-o"></i><span>Company Dashboard</span>
             </a>
-            @php $companySettingsSections = ['location', 'user', 'product', 'seller', 'vendor', 'category']; @endphp
+            @php $companySettingsSections = ['company', 'location', 'user', 'product', 'seller', 'vendor', 'category']; @endphp
             <div class="dropdown kv-settings-nav {{ in_array($currentSection, $companySettingsSections) ? 'is-active' : '' }} kv-settings-nav-company">
                 <button class="kv-tab dropdown-toggle {{ in_array($currentSection, $companySettingsSections) ? 'is-active' : '' }}" type="button" id="kvSettingsMenu" aria-haspopup="true" aria-expanded="false">
                     <i class="fa fa-cog"></i><span>Settings</span><i class="fa fa-chevron-down kv-settings-caret"></i>
@@ -209,13 +219,14 @@
                 </a>
             @endforeach
         @if(in_array(Auth::user()->role, ['Owner', 'Admin']))
-            @php $settingsSections = ['location', 'user', 'menu', 'category', 'product', 'seller', 'vendor', 'sale', 'discount', 'adjustment', 'receipt', 'payrollcategory', 'payrolldepartment', 'payrollemployee', 'asign_loaction']; @endphp
+            @php $settingsSections = ['company', 'location', 'user', 'menu', 'category', 'product', 'seller', 'vendor', 'sale', 'discount', 'adjustment', 'receipt', 'payrollcategory', 'payrolldepartment', 'payrollemployee', 'asign_loaction']; @endphp
             <div class="dropdown kv-settings-nav {{ in_array($currentSection, $settingsSections) ? 'is-active' : '' }} {{ $companyOverview ? 'kv-settings-nav-company' : '' }}">
                 <button class="kv-tab dropdown-toggle {{ in_array($currentSection, $settingsSections) ? 'is-active' : '' }}" type="button" id="kvSettingsMenu" aria-haspopup="true" aria-expanded="false">
                     <i class="fa fa-cog"></i><span>Settings</span><i class="fa fa-chevron-down kv-settings-caret"></i>
                 </button>
                 <ul class="dropdown-menu dropdown-menu-right kv-settings-menu" aria-labelledby="kvSettingsMenu">
                     <li class="kv-settings-heading">Administration</li>
+                    <li><a href="{{ route('company.index') }}"><i class="fa fa-building"></i> Company</a></li>
                     <li class="{{ $currentSection == 'location' ? 'active' : '' }}"><a href="{{ url('/location?location_scope=' . session()->get('location_id')) }}"><i class="fa fa-map-marker"></i> Locations</a></li>
                     <li class="{{ $currentSection == 'user' ? 'active' : '' }}"><a href="{{ url('/user?location_scope=' . session()->get('location_id')) }}"><i class="fa fa-users"></i> Users</a></li>
                     <li class="{{ $currentSection == 'asign_loaction' ? 'active' : '' }}"><a href="{{ url('/asign_loaction') }}"><i class="fa fa-th-list"></i> Menu assignments</a></li>
