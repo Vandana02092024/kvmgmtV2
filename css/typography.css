@@ -1,0 +1,27 @@
+/* Shared by the dashboard, account pages and public claim form. */
+@media screen {
+    :root {
+        /* Set to 1.10 for 10% larger text across all screen widths. */
+        --app-font-scale: 0.9;
+        --kv-text-growth: clamp(0px, calc(0.4vw - 3px), 6px);
+        --kv-text-caption: calc((10px + var(--kv-text-growth)) * var(--app-font-scale));
+        --kv-text-body: calc((9px + var(--kv-text-growth)) * var(--app-font-scale));
+    }
+
+    body,
+    .form-control,
+    .btn,
+    .dropdown-menu,
+    .input-group-addon {
+        font-size: var(--kv-text-body);
+    }
+
+    small,
+    .small,
+    .btn-sm,
+    .btn-xs,
+    .input-sm,
+    .badge {
+        font-size: var(--kv-text-caption);
+    }
+}

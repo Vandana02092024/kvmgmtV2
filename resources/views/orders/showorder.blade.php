@@ -188,7 +188,7 @@ textarea.form-control.animated {
 								<div class="widget-content">
 									<div class="row form-group">
 										<div class="row">
-											<label class="col-sm-2" style="font-size:14px;"><b>COMMENT</b></label>
+											<label class="col-sm-2" style="font-size:var(--kv-text-body, 14px);"><b>COMMENT</b></label>
 											<div class="col-sm-6"><textarea name="comments" id="comments" class="form-control animated"></textarea></div>
 										</div>
 									</div>

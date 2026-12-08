@@ -48,69 +48,6 @@
       max-width: 30px !important;
       box-sizing: border-box;
    }
-      .kv-daily-entry-fields1.is-single-field {
-    display: grid !important;
-    grid-template-columns: minmax(0, 1fr) !important;
-    width: 100% !important;
-}
-
-/* Single field label */
-.kv-daily-entry-fields1.is-single-field .kv-daily-entry-field2 {
-    width: 100% !important;
-    min-width: 0 !important;
-}
-
-/* Amount wrapper */
-.kv-daily-entry-fields1.is-single-field .kv-daily-entry-input1 {
-    display: block !important;
-    width: 100% !important;
-    min-width: 0 !important;
-}
-
-/* Amount ke andar $ + input + comment button */
-.kv-daily-entry-fields1.is-single-field
-.kv-daily-entry-input1 > div {
-    display: flex !important;
-    width: 100% !important;
-    min-width: 0 !important;
-}
-
-/* Single field Amount input full width */
-.kv-daily-entry-fields1.is-single-field
-.kv-daily-entry-input1 > div input {
-    flex: 1 1 0 !important;
-    width: 0 !important;
-    min-width: 0 !important;
-    max-width: none !important;
-}
-
-
-.kv-daily-entry-fields1:not(.is-single-field) {
-    display: grid !important;
-    grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.3fr) !important;
-    gap: 5px;
-    width: 100%;
-}
-
-/* Units input width small */
-.kv-daily-entry-fields1:not(.is-single-field)
-.kv-daily-entry-field2:first-child
-.kv-daily-entry-input1 > input {
-    flex: 0 0 40px !important;
-    width: 40px !important;
-    min-width: 40px !important;
-    max-width: 40px !important;
-}
-
-/* Normal Amount input remaining width */
-.kv-daily-entry-fields1:not(.is-single-field)
-.kv-daily-entry-field2:last-child
-.kv-daily-entry-input1 > div input {
-    flex: 1 1 0 !important;
-    width: 0 !important;
-    min-width: 0 !important;
-    max-width: none !important;
-}
    .kv-ledger-matrix .units-col {
       width: 40px;
    }
@@ -118,51 +55,74 @@
    .kv-ledger-matrix .amount-col {
       width: 50px;
    }
+   /* Daily ledger inputs share the Sales Amount box size. */
+   .kv-daily-entry-card {
+      --entry-width: 72px;
+      --amount-controls: 3em;
+   }
+
    .kv-daily-entry-fields1 {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 5px;
-   }
-
-   .kv-daily-entry-fields1.is-single-field{
-      display: grid;
-      grid-template-columns: 1fr;
-   }
-
-   .kv-daily-entry-field2 {
-      display: flex;
-      flex-direction: column;
-      width: 100%;
+      grid-template-columns: minmax(0, var(--entry-width)) minmax(0, calc(var(--entry-width) + var(--amount-controls)));
+      gap: 10px;
       min-width: 0;
    }
 
-   .kv-daily-entry-field2 .kv-daily-entry-input1 {
-      /* display: block; */
-      width: 100%;
-      min-width: 100%;
+   .kv-daily-entry-fields1.is-single-field {
+      grid-template-columns: minmax(0, 1fr);
    }
 
-   .kv-daily-entry-field2 .kv-daily-entry-input1 > input {
-      width: 100% !important;
-      box-sizing: border-box;
+   :is(.kv-focus-discounts, .kv-focus-adjustments, .kv-focus-receipts) .kv-daily-entry-fields1.is-single-field {
+      justify-self: end;
+      width: min(100%, calc(var(--entry-width) + var(--amount-controls)));
    }
 
-   .kv-daily-entry-field2 .kv-daily-entry-input1 > div {
+   :is(.kv-focus-discounts, .kv-focus-adjustments, .kv-focus-receipts) .kv-daily-entry-input1 > div {
+      justify-content: flex-end;
+   }
+
+   .kv-daily-column-head .kv-daily-entry-fields1 {
+      grid-column: 2;
+      font-weight: 600;
+   }
+
+   .kv-daily-entry-field2,
+   .kv-daily-entry-input1 {
+      display: block;
+      min-width: 0;
+   }
+
+   .kv-daily-entry-input1,
+   .kv-daily-entry-input1 > div {
       display: flex;
       align-items: center;
       gap: 5px;
+   }
+
+   .kv-daily-entry-input1 > div {
       width: 100%;
       min-width: 0;
    }
 
-   .kv-daily-entry-field2 .kv-daily-entry-input1 > div input {
-      flex: 1 1 0 !important;
-      width: 0 !important;
-      min-width: 0 !important;
-      max-width: none !important;
+   .kv-daily-entry-card .kv-daily-entry-input1 input.form-control {
       box-sizing: border-box;
+      flex: 0 1 var(--entry-width);
+      width: var(--entry-width) !important;
+      min-width: 0 !important;
+      max-width: 100% !important;
+      /* height: 38px;
+      padding: 4px 6px; */
+      border: 1px solid #cfdcef;
+      border-radius: 7px;
    }
-   
+
+   .kv-daily-entry-input1 .sales-comment-trigger {
+      flex-shrink: 0;
+   }
+
+   :is(.kv-focus-discounts, .kv-focus-adjustments, .kv-focus-receipts) .kv-daily-entry-input1 input.form-control {
+      padding: 2px 4px;
+   }
 </style>
 <?php
    function getDatesFromRange($start_date, $end_date, $format = 'Y-m-d') {
@@ -245,7 +205,7 @@
       <div class="row">
          <div class="col-sm-12">
             <div class="page-heading inline" style="margin-bottom:0;margin-top: 0">
-               <h3 class="heading text-left" style="font-size: 20px;"> {{ $entity }} <!-- {{ session()->get('entityName') }} -->  Weekly Sales Report (  <span style="margin-left: 0;"> {{ session()->get('locationCode') }} - {{ session()->get('locationName') }}</span>)
+               <h3 class="heading text-left" style="font-size: calc((20px + var(--kv-text-growth, 0px)) * var(--app-font-scale, 1));"> {{ $entity }} <!-- {{ session()->get('entityName') }} -->  Weekly Sales Report (  <span style="margin-left: 0;"> {{ session()->get('locationCode') }} - {{ session()->get('locationName') }}</span>)
                </h3>
 
             </div>
@@ -495,7 +455,7 @@
                </div>
             </div>
             <div class="card-header-box" style="margin-left: 0; margin-right:0; gap: 15px">
-               <h5 style="font-size: 16px; margin-bottom:0; margin-right: 20px">OVER/(SHORT)</h5>
+               <h5 style="font-size: var(--kv-text-body, 16px); margin-bottom:0; margin-right: 20px">OVER/(SHORT)</h5>
                <div style="display: flex; align-items: center; gap: 5px">
                   $ <input class="form-control" />
                </div>
@@ -708,7 +668,7 @@
                               ?>
                            <tbody>
                               <tr class="thead-Dark ledger-section-sales">
-                                 <th colspan="13" align="center" style="padding: 0;text-align: center;font-size: 13px;">SALES<input type="submit" name="" value="Add New" class="v-btn v-btn-primary btn-xs pull-right" style="font-size:10px;font-weight:200px;" onClick="addNewCol('saleColumn','sale')"></th>
+                                 <th colspan="13" align="center" style="padding: 0;text-align: center;font-size: var(--kv-text-body, 13px);">SALES<input type="submit" name="" value="Add New" class="v-btn v-btn-primary btn-xs pull-right" style="font-size:var(--kv-text-caption, 10px);font-weight:200px;" onClick="addNewCol('saleColumn','sale')"></th>
                               </tr>
                               <?php
                                  foreach($saleArray as $sd){
@@ -721,11 +681,11 @@
                                     $amount = (empty($dataList[$match]['amount'])?'':$dataList[$match]['amount']);
                                     $comment = (empty($dataList[$match]['comment'])?'':trim(preg_replace('/\s\s+/', ' ', str_replace("\n", " ", $dataList[$match]['comment']))));?>
                                  <td>
-                                    <input type="text" class="input-width-30 enterTab sale saturdaydate sumunit sumunitmon form-control <?php echo str_replace(' ','_',$sd['name']).'2' ; ?>" style="font-size:10px;" nameId= "sale_{{ $sd['id'] }}" unit="units" dateat = "" dayno ="day1" name="{{ $sd['name'] }}"  value="<?php  echo $unit ?>" onkeypress="return validateFloatKeyPress(this,event);" onChange="unitSum('<?php echo str_replace(' ','_',$sd['name']).'2' ; ?>')">
+                                    <input type="text" class="input-width-30 enterTab sale saturdaydate sumunit sumunitmon form-control <?php echo str_replace(' ','_',$sd['name']).'2' ; ?>" style="font-size:var(--kv-text-caption, 10px);" nameId= "sale_{{ $sd['id'] }}" unit="units" dateat = "" dayno ="day1" name="{{ $sd['name'] }}"  value="<?php  echo $unit ?>" onkeypress="return validateFloatKeyPress(this,event);" onChange="unitSum('<?php echo str_replace(' ','_',$sd['name']).'2' ; ?>')">
                                 </td>
                                  <td  style="border-right: 2px solid #585454;" >
                                     <div  style="display: flex; align-items:center; gap: 5px; text-align:left;">
-                                       $<input type="text" style="display:inline;font-size: 10px;font-weight: 800;" class="input-width-30 enterTab sale saturdaydate sumamt sumamtmon form-control currency <?php echo str_replace(' ','_',$sd['name']) ; ?>" nameId= "sale_{{ $sd['id'] }}" unit="amt" dayno ="day1" dateat = "" name="{{ $sd['name'] }}" value="<?php  echo $amount; ?>" onkeypress="return validateFloatKeyPress(this,event);" onChange="amountSum('<?php echo str_replace(' ','_',$sd['name']) ; ?>')">
+                                       $<input type="text" style="display:inline;font-size: var(--kv-text-caption, 10px);font-weight: 800;" class="input-width-30 enterTab sale saturdaydate sumamt sumamtmon form-control currency <?php echo str_replace(' ','_',$sd['name']) ; ?>" nameId= "sale_{{ $sd['id'] }}" unit="amt" dayno ="day1" dateat = "" name="{{ $sd['name'] }}" value="<?php  echo $amount; ?>" onkeypress="return validateFloatKeyPress(this,event);" onChange="amountSum('<?php echo str_replace(' ','_',$sd['name']) ; ?>')">
                                        <button type="button" class="sales-comment-trigger" data-sales-comment="{{ $dataList[$match]['comment'] ?? '' }}" aria-label="Add or view comment" title="Add or view comment"><i class="fa fa-comment-o" aria-hidden="true"></i></button>
                                     </div>
                                  </td>
@@ -745,11 +705,11 @@
                                     <button type="button" class="sales-comment-trigger" data-sales-comment="{{ $dataList[$match]['comment'] ?? '' }}" aria-label="Add or view comment" title="Add or view comment"><i class="fa fa-comment-o" aria-hidden="true"></i></button>
                                  </td> -->
                                  <td>
-                                    <input type="text" class="input-width-30 enterTab sale mondaydate sumunit sumunitwed form-control <?php echo str_replace(' ','_',$sd['name']).'2' ; ?>" style="font-size:10px;" nameId= "sale_{{ $sd['id'] }}" unit="units" dayno ="day3" dateat = "" name="{{ $sd['name'] }}"  value="<?php  echo $unitmon ?>" onkeypress="return validateFloatKeyPress(this,event);" onChange="unitSum('<?php echo str_replace(' ','_',$sd['name']).'2' ; ?>')">
+                                    <input type="text" class="input-width-30 enterTab sale mondaydate sumunit sumunitwed form-control <?php echo str_replace(' ','_',$sd['name']).'2' ; ?>" style="font-size:var(--kv-text-caption, 10px);" nameId= "sale_{{ $sd['id'] }}" unit="units" dayno ="day3" dateat = "" name="{{ $sd['name'] }}"  value="<?php  echo $unitmon ?>" onkeypress="return validateFloatKeyPress(this,event);" onChange="unitSum('<?php echo str_replace(' ','_',$sd['name']).'2' ; ?>')">
                                 </td>
                                  <td  style="border-right: 2px solid #585454;" >
                                     <div  style="display: flex; align-items:center; gap: 5px; text-align:left;">
-                                       $<input type="text" style="display:inline;font-size: 10px;font-weight: 800;" class="input-width-30 enterTab sale mondaydate sumamt sumamtwed form-control currency <?php echo str_replace(' ','_',$sd['name']) ; ?>" nameId= "sale_{{ $sd['id'] }}" unit="amt" dayno ="day3" dateat = "" name="{{ $sd['name'] }}" value="<?php  echo $amountmon ?>" onkeypress="return validateFloatKeyPress(this,event);" onChange="amountSum('<?php echo str_replace(' ','_',$sd['name']) ; ?>')">
+                                       $<input type="text" style="display:inline;font-size: var(--kv-text-caption, 10px);font-weight: 800;" class="input-width-30 enterTab sale mondaydate sumamt sumamtwed form-control currency <?php echo str_replace(' ','_',$sd['name']) ; ?>" nameId= "sale_{{ $sd['id'] }}" unit="amt" dayno ="day3" dateat = "" name="{{ $sd['name'] }}" value="<?php  echo $amountmon ?>" onkeypress="return validateFloatKeyPress(this,event);" onChange="amountSum('<?php echo str_replace(' ','_',$sd['name']) ; ?>')">
                                        <button type="button" class="sales-comment-trigger" data-sales-comment="{{ $dataList[$match]['comment'] ?? '' }}" aria-label="Add or view comment" title="Add or view comment"><i class="fa fa-comment-o" aria-hidden="true"></i></button>
                                     </div>
                                  </td>
@@ -761,11 +721,11 @@
                                     <button type="button" class="sales-comment-trigger" data-sales-comment="{{ $dataList[$match]['comment'] ?? '' }}" aria-label="Add or view comment" title="Add or view comment"><i class="fa fa-comment-o" aria-hidden="true"></i></button>
                                  </td> -->
                                  <td>
-                                    <input type="text" class="input-width-30 enterTab sale tuesdaydate sumunit sumunitthr form-control <?php echo str_replace(' ','_',$sd['name']).'2' ; ?>" style="font-size:10px;" nameId= "sale_{{ $sd['id'] }}" unit="units" dayno ="day4" dateat = "" name="{{ $sd['name'] }}"  value="<?php  echo $unittue ?>" onkeypress="return validateFloatKeyPress(this,event);" onChange="unitSum('<?php echo str_replace(' ','_',$sd['name']).'2' ; ?>')">
+                                    <input type="text" class="input-width-30 enterTab sale tuesdaydate sumunit sumunitthr form-control <?php echo str_replace(' ','_',$sd['name']).'2' ; ?>" style="font-size:var(--kv-text-caption, 10px);" nameId= "sale_{{ $sd['id'] }}" unit="units" dayno ="day4" dateat = "" name="{{ $sd['name'] }}"  value="<?php  echo $unittue ?>" onkeypress="return validateFloatKeyPress(this,event);" onChange="unitSum('<?php echo str_replace(' ','_',$sd['name']).'2' ; ?>')">
                                 </td>
                                  <td  style="border-right: 2px solid #585454;" >
                                     <div  style="display: flex; align-items:center; gap: 5px; text-align:left;">
-                                      $<input type="text" style="display:inline;font-size: 10px;font-weight: 800;" class="input-width-30 enterTab sale tuesdaydate sumamt sumamtthr form-control currency <?php echo str_replace(' ','_',$sd['name']) ; ?>" nameId= "sale_{{ $sd['id'] }}" unit="amt" dayno ="day4" dateat = "" name="{{ $sd['name'] }}" value="<?php  echo $amounttue ?>" onkeypress="return validateFloatKeyPress(this,event);" onChange="amountSum('<?php echo str_replace(' ','_',$sd['name']) ; ?>')">
+                                      $<input type="text" style="display:inline;font-size: var(--kv-text-caption, 10px);font-weight: 800;" class="input-width-30 enterTab sale tuesdaydate sumamt sumamtthr form-control currency <?php echo str_replace(' ','_',$sd['name']) ; ?>" nameId= "sale_{{ $sd['id'] }}" unit="amt" dayno ="day4" dateat = "" name="{{ $sd['name'] }}" value="<?php  echo $amounttue ?>" onkeypress="return validateFloatKeyPress(this,event);" onChange="amountSum('<?php echo str_replace(' ','_',$sd['name']) ; ?>')">
                                        <button type="button" class="sales-comment-trigger" data-sales-comment="{{ $dataList[$match]['comment'] ?? '' }}" aria-label="Add or view comment" title="Add or view comment"><i class="fa fa-comment-o" aria-hidden="true"></i></button>
                                     </div>
                                  </td>
@@ -778,11 +738,11 @@
                                     <button type="button" class="sales-comment-trigger" data-sales-comment="{{ $dataList[$match]['comment'] ?? '' }}" aria-label="Add or view comment" title="Add or view comment"><i class="fa fa-comment-o" aria-hidden="true"></i></button>
                                  </td> -->
                                  <td>
-                                    <input type="text" class="input-width-30 enterTab sale wednesdaydate sumunit sumunitfri form-control <?php echo str_replace(' ','_',$sd['name']).'2' ; ?>" style="font-size:10px;" nameId= "sale_{{ $sd['id'] }}" unit="units" dayno ="day5" dateat = "" name="{{ $sd['name'] }}"  value="<?php echo $unitwed; ?>" onkeypress="return validateFloatKeyPress(this,event);" onChange="unitSum('<?php echo str_replace(' ','_',$sd['name']).'2' ; ?>')">
+                                    <input type="text" class="input-width-30 enterTab sale wednesdaydate sumunit sumunitfri form-control <?php echo str_replace(' ','_',$sd['name']).'2' ; ?>" style="font-size:var(--kv-text-caption, 10px);" nameId= "sale_{{ $sd['id'] }}" unit="units" dayno ="day5" dateat = "" name="{{ $sd['name'] }}"  value="<?php echo $unitwed; ?>" onkeypress="return validateFloatKeyPress(this,event);" onChange="unitSum('<?php echo str_replace(' ','_',$sd['name']).'2' ; ?>')">
                                 </td>
                                  <td  style="border-right: 2px solid #585454;" >
                                     <div  style="display: flex; align-items:center; gap: 5px; text-align:left;">
-                                      $<input type="text" style="display:inline;font-size: 10px;font-weight: 800;" class="input-width-30 enterTab sale wednesdaydate sumamt sumamtfri form-control currency <?php echo str_replace(' ','_',$sd['name']) ; ?>" nameId= "sale_{{ $sd['id'] }}" unit="amt" dayno ="day5" dateat = "" name="{{ $sd['name'] }}" value="<?php echo $amountwed; ?>" onkeypress="return validateFloatKeyPress(this,event);" onChange="amountSum('<?php echo str_replace(' ','_',$sd['name']) ; ?>')">
+                                      $<input type="text" style="display:inline;font-size: var(--kv-text-caption, 10px);font-weight: 800;" class="input-width-30 enterTab sale wednesdaydate sumamt sumamtfri form-control currency <?php echo str_replace(' ','_',$sd['name']) ; ?>" nameId= "sale_{{ $sd['id'] }}" unit="amt" dayno ="day5" dateat = "" name="{{ $sd['name'] }}" value="<?php echo $amountwed; ?>" onkeypress="return validateFloatKeyPress(this,event);" onChange="amountSum('<?php echo str_replace(' ','_',$sd['name']) ; ?>')">
                                        <button type="button" class="sales-comment-trigger" data-sales-comment="{{ $dataList[$match]['comment'] ?? '' }}" aria-label="Add or view comment" title="Add or view comment"><i class="fa fa-comment-o" aria-hidden="true"></i></button>
                                     </div>
                                  </td>
@@ -794,11 +754,11 @@
                                     <button type="button" class="sales-comment-trigger" data-sales-comment="{{ $dataList[$match]['comment'] ?? '' }}" aria-label="Add or view comment" title="Add or view comment"><i class="fa fa-comment-o" aria-hidden="true"></i></button>
                                  </td> -->
                                  <td>
-                                    <input type="text" class="input-width-30 enterTab sale thrusdaydate sumunit sumunitsat form-control <?php echo str_replace(' ','_',$sd['name']).'2' ; ?>" style="font-size:10px;" nameId= "sale_{{ $sd['id'] }}" unit="units" dayno ="day6" dateat = "" name="{{ $sd['name'] }}"  value="<?php echo $unitthr ;?>" onkeypress="return validateFloatKeyPress(this,event);" onChange="unitSum('<?php echo str_replace(' ','_',$sd['name']).'2' ; ?>')">
+                                    <input type="text" class="input-width-30 enterTab sale thrusdaydate sumunit sumunitsat form-control <?php echo str_replace(' ','_',$sd['name']).'2' ; ?>" style="font-size:var(--kv-text-caption, 10px);" nameId= "sale_{{ $sd['id'] }}" unit="units" dayno ="day6" dateat = "" name="{{ $sd['name'] }}"  value="<?php echo $unitthr ;?>" onkeypress="return validateFloatKeyPress(this,event);" onChange="unitSum('<?php echo str_replace(' ','_',$sd['name']).'2' ; ?>')">
                                 </td>
                                  <td  style="border-right: 2px solid #585454;" >
                                     <div  style="display: flex; align-items:center; gap: 5px; text-align:left;">
-                                      $<input type="text" style="display:inline;font-size: 10px;font-weight: 800;" class="input-width-30 enterTab sale thrusdaydate sumamt sumamtsat form-control currency <?php echo str_replace(' ','_',$sd['name']) ; ?>" nameId= "sale_{{ $sd['id'] }}" unit="amt" dayno ="day6" dateat = "" name="{{ $sd['name'] }}" value="<?php echo $amountthr; ?>" onkeypress="return validateFloatKeyPress(this,event);" onChange="amountSum('<?php echo str_replace(' ','_',$sd['name']) ; ?>')">
+                                      $<input type="text" style="display:inline;font-size: var(--kv-text-caption, 10px);font-weight: 800;" class="input-width-30 enterTab sale thrusdaydate sumamt sumamtsat form-control currency <?php echo str_replace(' ','_',$sd['name']) ; ?>" nameId= "sale_{{ $sd['id'] }}" unit="amt" dayno ="day6" dateat = "" name="{{ $sd['name'] }}" value="<?php echo $amountthr; ?>" onkeypress="return validateFloatKeyPress(this,event);" onChange="amountSum('<?php echo str_replace(' ','_',$sd['name']) ; ?>')">
                                        <button type="button" class="sales-comment-trigger" data-sales-comment="{{ $dataList[$match]['comment'] ?? '' }}" aria-label="Add or view comment" title="Add or view comment"><i class="fa fa-comment-o" aria-hidden="true"></i></button>
                                     </div>
                                  </td>
@@ -810,24 +770,24 @@
                                     <button type="button" class="sales-comment-trigger" data-sales-comment="{{ $dataList[$match]['comment'] ?? '' }}" aria-label="Add or view comment" title="Add or view comment"><i class="fa fa-comment-o" aria-hidden="true"></i></button>
                                  </td> -->
                                  <td>
-                                    <input type="text" class="input-width-30 enterTab sale fridaydate sumunit sumunitsun form-control <?php echo str_replace(' ','_',$sd['name']).'2' ; ?>" style="font-size:10px;" nameId= "sale_{{ $sd['id'] }}" unit="units" dayno ="day7" dateat = "" name="{{ $sd['name'] }}"  value="<?php echo $unitsun; ?>" onkeypress="return validateFloatKeyPress(this,event);" onChange="unitSum('<?php echo str_replace(' ','_',$sd['name']).'2' ; ?>')" ></td>
+                                    <input type="text" class="input-width-30 enterTab sale fridaydate sumunit sumunitsun form-control <?php echo str_replace(' ','_',$sd['name']).'2' ; ?>" style="font-size:var(--kv-text-caption, 10px);" nameId= "sale_{{ $sd['id'] }}" unit="units" dayno ="day7" dateat = "" name="{{ $sd['name'] }}"  value="<?php echo $unitsun; ?>" onkeypress="return validateFloatKeyPress(this,event);" onChange="unitSum('<?php echo str_replace(' ','_',$sd['name']).'2' ; ?>')" ></td>
                                 </td>
                                  <td  style="border-right: 2px solid #585454;" >
                                     <div style="display: flex; align-items:center; gap: 5px; text-align:left;">
-                                      $<input type="text" style="display:inline;font-size: 10px;font-weight: 800;" class="input-width-30 enterTab sale fridaydate sumamt sumamtsun form-control currency <?php echo str_replace(' ','_',$sd['name']) ; ?>" nameId= "sale_{{ $sd['id'] }}" unit="amt" dayno ="day7" dateat = "" name="{{ $sd['name'] }}" value="<?php echo $amountsun; ?>" onkeypress="return validateFloatKeyPress(this,event);" onChange="amountSum('<?php echo str_replace(' ','_',$sd['name']) ; ?>')">
+                                      $<input type="text" style="display:inline;font-size: var(--kv-text-caption, 10px);font-weight: 800;" class="input-width-30 enterTab sale fridaydate sumamt sumamtsun form-control currency <?php echo str_replace(' ','_',$sd['name']) ; ?>" nameId= "sale_{{ $sd['id'] }}" unit="amt" dayno ="day7" dateat = "" name="{{ $sd['name'] }}" value="<?php echo $amountsun; ?>" onkeypress="return validateFloatKeyPress(this,event);" onChange="amountSum('<?php echo str_replace(' ','_',$sd['name']) ; ?>')">
                                        <button type="button" class="sales-comment-trigger" data-sales-comment="{{ $dataList[$match]['comment'] ?? '' }}" aria-label="Add or view comment" title="Add or view comment"><i class="fa fa-comment-o" aria-hidden="true"></i></button>
                                     </div>
                                  </td>
                               </tr>
                               <?php } ?>
                               <tr>
-                                 <th style="font-size:17px;">Total</th>
+                                 <th style="font-size:calc((17px + var(--kv-text-growth, 0px)) * var(--app-font-scale, 1));">Total</th>
                                  <td>
-                                    <input type="text" readonly name="" id="sumunitmonday" class="input-width-30 form-control" placeholder="" style="font-weight:bold;font-size:10px;">
+                                    <input type="text" readonly name="" id="sumunitmonday" class="input-width-30 form-control" placeholder="" style="font-weight:bold;font-size:var(--kv-text-caption, 10px);">
                                 </td>
                                  <td style="border-right: 2px solid #585454;">
                                     <div style="display: flex; align-items:center; gap: 5px; text-align:left;">
-                                       $<input type="text" readonly name="" id="sumamtmonday" class="input-width-30 form-control" placeholder="" style="display:inline-block;font-weight:bold;font-size:10px;">
+                                       $<input type="text" readonly name="" id="sumamtmonday" class="input-width-30 form-control" placeholder="" style="display:inline-block;font-weight:bold;font-size:var(--kv-text-caption, 10px);">
                                     </div>
                                  </td>
                                  <!--<td>
@@ -843,60 +803,60 @@
                                     $<input type="text" readonly name="" id="sumamtwednesday" class=" form-control" placeholder="" style="width:65px;display:inline-block;font-weight:bold;font-size:10px;">
                                  </td> -->
                                  <td>
-                                    <input type="text" readonly name="" id="sumunitwednesday" class="input-width-30 form-control" placeholder="" style="font-weight:bold;font-size:10px;">
+                                    <input type="text" readonly name="" id="sumunitwednesday" class="input-width-30 form-control" placeholder="" style="font-weight:bold;font-size:var(--kv-text-caption, 10px);">
                                 </td>
                                  <td style="border-right: 2px solid #585454;">
                                     <div style="display: flex; align-items:center; gap: 5px; text-align:left;">
-                                       $<input type="text" readonly name="" id="sumamtwednesday" class="input-width-30 form-control" placeholder="" style="display:inline-block;font-weight:bold;font-size:10px;">
+                                       $<input type="text" readonly name="" id="sumamtwednesday" class="input-width-30 form-control" placeholder="" style="display:inline-block;font-weight:bold;font-size:var(--kv-text-caption, 10px);">
                                     </div>
                                  </td>
                                  <td>
-                                    <input type="text" readonly name="" id="sumunitthrusday" class="input-width-30 form-control" placeholder="" style="font-weight:bold;font-size:10px;">
+                                    <input type="text" readonly name="" id="sumunitthrusday" class="input-width-30 form-control" placeholder="" style="font-weight:bold;font-size:var(--kv-text-caption, 10px);">
                                 </td>
                                  <!-- <td style="text-align:left; padding-right:12px!important; border-right: 2px solid #585454;">
                                     $<input type="text" readonly name="" id="sumamtthrusday" class=" form-control" placeholder="" style="width:65px;display:inline-block;font-weight:bold;font-size:10px;">
                                  </td> -->
                                  <td style="border-right: 2px solid #585454;">
                                     <div style="display: flex; align-items:center; gap: 5px; text-align:left;">
-                                       $<input type="text" readonly name="" id="sumamtthrusday" class="input-width-30  form-control" placeholder="" style="display:inline-block;font-weight:bold;font-size:10px;">
+                                       $<input type="text" readonly name="" id="sumamtthrusday" class="input-width-30  form-control" placeholder="" style="display:inline-block;font-weight:bold;font-size:var(--kv-text-caption, 10px);">
                                     </div>
                                  </td>
                                  <td>
-                                    <input type="text" readonly name="" id="sumunitfriday" class="input-width-30  form-control" placeholder="" style="font-weight:bold;font-size:10px;">
+                                    <input type="text" readonly name="" id="sumunitfriday" class="input-width-30  form-control" placeholder="" style="font-weight:bold;font-size:var(--kv-text-caption, 10px);">
                                 </td>
                                  <!-- <td style="text-align:left; padding-right:12px!important; border-right: 2px solid #585454;">
                                     $<input type="text" readonly name="" id="sumamtfriday" class=" form-control" placeholder="" style="width:65px;display:inline-block;font-weight:bold;font-size:10px;">
                                  </td> -->
                                  <td style="border-right: 2px solid #585454;">
                                     <div style="display: flex; align-items:center; gap: 5px; text-align:left;">
-                                       $<input type="text" readonly name="" id="sumamtfriday" class="input-width-30  form-control" placeholder="" style="display:inline-block;font-weight:bold;font-size:10px;">
+                                       $<input type="text" readonly name="" id="sumamtfriday" class="input-width-30  form-control" placeholder="" style="display:inline-block;font-weight:bold;font-size:var(--kv-text-caption, 10px);">
                                     </div>
                                  </td>
                                  <td>
-                                    <input type="text" readonly name="" id="sumunitsaturday" class="input-width-30  form-control" placeholder="" style="font-weight:bold;font-size:10px;">
+                                    <input type="text" readonly name="" id="sumunitsaturday" class="input-width-30  form-control" placeholder="" style="font-weight:bold;font-size:var(--kv-text-caption, 10px);">
                                 </td>
                                  <!-- <td style="text-align:left; padding-right:12px!important; border-right: 2px solid #585454;">
                                     $<input type="text" readonly name="" id="sumamtsaturday" class="input-width-30  form-control" placeholder="" style="width:65px;display:inline-block;font-weight:bold;font-size:10px;">
                                  </td> -->
                                  <td style="border-right: 2px solid #585454;">
                                     <div style="display: flex; align-items:center; gap: 5px; text-align:left;">
-                                       $<input type="text" readonly name="" id="sumamtsaturday" class="input-width-30  form-control" placeholder="" style="display:inline-block;font-weight:bold;font-size:10px;">
+                                       $<input type="text" readonly name="" id="sumamtsaturday" class="input-width-30  form-control" placeholder="" style="display:inline-block;font-weight:bold;font-size:var(--kv-text-caption, 10px);">
                                     </div>
                                  </td>
                                  <td>
-                                    <input type="text" readonly name="" id="sumunitsunday" class="input-width-30  form-control" placeholder="" style="font-weight:bold;font-size:10px;">
+                                    <input type="text" readonly name="" id="sumunitsunday" class="input-width-30  form-control" placeholder="" style="font-weight:bold;font-size:var(--kv-text-caption, 10px);">
                                 </td>
                                  <!-- <td style="text-align:left; padding-right:12px!important; border-right: 2px solid #585454;">
                                     $<input type="text" readonly name="" id="sumamtsunday" class="input-width-30  form-control" placeholder="" style="width:65px;display:inline-block;font-weight:bold;font-size:10px;">
                                  </td> -->
                                  <td style="border-right: 2px solid #585454;">
                                     <div style="display: flex; align-items:center; gap: 5px; text-align:left;">
-                                       $<input type="text" readonly name="" id="sumamtsunday" class="input-width-30  form-control" placeholder="" style="display:inline-block;font-weight:bold;font-size:10px;">
+                                       $<input type="text" readonly name="" id="sumamtsunday" class="input-width-30  form-control" placeholder="" style="display:inline-block;font-weight:bold;font-size:var(--kv-text-caption, 10px);">
                                     </div>
                                  </td>
                               </tr>
                               <tr class="thead-Dark ledger-section-discounts">
-                                 <th colspan="13" style="padding:0;text-align:center;font-size:13px;">DISCOUNTS & CREDITS<input type="submit" name="" value="Add New" class="v-btn v-btn-primary btn-xs pull-right" style="font-size:10px;font-weight:200px;" onClick="addNewCol('disColumn','dis')"></th>
+                                 <th colspan="13" style="padding:0;text-align:center;font-size:var(--kv-text-body, 13px);">DISCOUNTS & CREDITS<input type="submit" name="" value="Add New" class="v-btn v-btn-primary btn-xs pull-right" style="font-size:var(--kv-text-caption, 10px);font-weight:200px;" onClick="addNewCol('disColumn','dis')"></th>
                               </tr>
                               <?php
                                  foreach($disArray as $dd){
@@ -915,7 +875,7 @@
                                  </td> -->
                                  <td style="border-right: 2px solid #585454;">
                                     <div style="display: flex; align-items:center; gap: 5px; text-align:left;">
-                                       $<input type="text" style="display:inline;color:red;font-size:10px;" class="input-width-30 enterTab sale saturdaydate disamt disamtmon form-control currency <?php echo str_replace(' ','_',$dd['name'])."_7" ; ?>" unit="amt" nameId= "dis_{{ $dd['id'] }}"  dayno ="day1" dateat = "" name="{{ $dd['name'] }}" value="<?php echo $amount; ?>" onkeypress="return validateFloatKeyPress(this,event);" onChange="disAmountSum('<?php echo str_replace(' ','_',$dd['name'])."_7" ; ?>')">
+                                       $<input type="text" style="display:inline;color:red;font-size:var(--kv-text-caption, 10px);" class="input-width-30 enterTab sale saturdaydate disamt disamtmon form-control currency <?php echo str_replace(' ','_',$dd['name'])."_7" ; ?>" unit="amt" nameId= "dis_{{ $dd['id'] }}"  dayno ="day1" dateat = "" name="{{ $dd['name'] }}" value="<?php echo $amount; ?>" onkeypress="return validateFloatKeyPress(this,event);" onChange="disAmountSum('<?php echo str_replace(' ','_',$dd['name'])."_7" ; ?>')">
                                     <button type="button" class="sales-comment-trigger" data-sales-comment="{{ $dataListDiscount[$match]['comment'] ?? '' }}" aria-label="Add or view comment" title="Add or view comment"><i class="fa fa-comment-o" aria-hidden="true"></i></button>
                                     </div>
                                  </td>
@@ -937,7 +897,7 @@
                                  </td> -->                                 
                                  <td style="border-right: 2px solid #585454;">
                                     <div style="display: flex; align-items:center; gap: 5px; text-align:left;">
-                                       $<input type="text" style="display:inline;color:red;font-size:10px;" class="input-width-30 enterTab sale mondaydate disamt disamtwed form-control currency <?php echo str_replace(' ','_',$dd['name'])."_7" ; ?>" unit="amt" nameId= "dis_{{ $dd['id'] }}"  dayno ="day3" dateat = "" name="{{ $dd['name'] }}" value="<?php echo $amountmon; ?>" onkeypress="return validateFloatKeyPress(this,event);" onChange="disAmountSum('<?php echo str_replace(' ','_',$dd['name'])."_7" ; ?>')">
+                                       $<input type="text" style="display:inline;color:red;font-size:var(--kv-text-caption, 10px);" class="input-width-30 enterTab sale mondaydate disamt disamtwed form-control currency <?php echo str_replace(' ','_',$dd['name'])."_7" ; ?>" unit="amt" nameId= "dis_{{ $dd['id'] }}"  dayno ="day3" dateat = "" name="{{ $dd['name'] }}" value="<?php echo $amountmon; ?>" onkeypress="return validateFloatKeyPress(this,event);" onChange="disAmountSum('<?php echo str_replace(' ','_',$dd['name'])."_7" ; ?>')">
                                        <button type="button" class="sales-comment-trigger" data-sales-comment="{{ $dataListDiscount[$match]['comment'] ?? '' }}" aria-label="Add or view comment" title="Add or view comment"><i class="fa fa-comment-o" aria-hidden="true"></i></button>
                                     </div>
                                  </td>
@@ -951,7 +911,7 @@
                                  </td> -->                                                                  
                                  <td style="border-right: 2px solid #585454;">
                                     <div style="display: flex; align-items:center; gap: 5px; text-align:left;">
-                                       $<input type="text" style="display:inline;color:red;font-size:10px;" class="input-width-30 enterTab sale tuesdaydate disamt disamtthr form-control currency <?php echo str_replace(' ','_',$dd['name'])."_7" ; ?>" unit="amt" nameId= "dis_{{ $dd['id'] }}"  dayno ="day4" dateat = "" name="{{ $dd['name'] }}" value="<?php echo $amounttue; ?>" onkeypress="return validateFloatKeyPress(this,event);" onChange="disAmountSum('<?php echo str_replace(' ','_',$dd['name'])."_7" ; ?>')">
+                                       $<input type="text" style="display:inline;color:red;font-size:var(--kv-text-caption, 10px);" class="input-width-30 enterTab sale tuesdaydate disamt disamtthr form-control currency <?php echo str_replace(' ','_',$dd['name'])."_7" ; ?>" unit="amt" nameId= "dis_{{ $dd['id'] }}"  dayno ="day4" dateat = "" name="{{ $dd['name'] }}" value="<?php echo $amounttue; ?>" onkeypress="return validateFloatKeyPress(this,event);" onChange="disAmountSum('<?php echo str_replace(' ','_',$dd['name'])."_7" ; ?>')">
                                        <button type="button" class="sales-comment-trigger" data-sales-comment="{{ $dataListDiscount[$match]['comment'] ?? '' }}" aria-label="Add or view comment" title="Add or view comment"><i class="fa fa-comment-o" aria-hidden="true"></i></button>
                                     </div>
                                  </td>
@@ -965,7 +925,7 @@
                                  </td> -->                                                              
                                  <td style="border-right: 2px solid #585454;">
                                     <div style="display: flex; align-items:center; gap: 5px; text-align:left;">
-                                       $<input type="text" style="display:inline;color:red;font-size:10px;" class="input-width-30 enterTab sale wednesdaydate disamt disamtfri form-control currency <?php echo str_replace(' ','_',$dd['name'])."_7" ; ?>" unit="amt" nameId= "dis_{{ $dd['id'] }}"  dayno ="day5" dateat = "" name="{{ $dd['name'] }}" value="<?php echo $amountwed; ?>" onkeypress="return validateFloatKeyPress(this,event);" onChange="disAmountSum('<?php echo str_replace(' ','_',$dd['name'])."_7" ; ?>')">
+                                       $<input type="text" style="display:inline;color:red;font-size:var(--kv-text-caption, 10px);" class="input-width-30 enterTab sale wednesdaydate disamt disamtfri form-control currency <?php echo str_replace(' ','_',$dd['name'])."_7" ; ?>" unit="amt" nameId= "dis_{{ $dd['id'] }}"  dayno ="day5" dateat = "" name="{{ $dd['name'] }}" value="<?php echo $amountwed; ?>" onkeypress="return validateFloatKeyPress(this,event);" onChange="disAmountSum('<?php echo str_replace(' ','_',$dd['name'])."_7" ; ?>')">
                                     <button type="button" class="sales-comment-trigger" data-sales-comment="{{ $dataListDiscount[$match]['comment'] ?? '' }}" aria-label="Add or view comment" title="Add or view comment"><i class="fa fa-comment-o" aria-hidden="true"></i></button>
                                     </div>
                                  </td>
@@ -979,7 +939,7 @@
                                  </td> -->                                                            
                                  <td style="border-right: 2px solid #585454;">
                                     <div style="display: flex; align-items:center; gap: 5px; text-align:left;">
-                                       $<input type="text" style="display:inline;color:red;font-size:10px;" class="input-width-30 enterTab sale thrusdaydate disamt disamtsat form-control currency <?php echo str_replace(' ','_',$dd['name'])."_7" ; ?>" unit="amt" nameId= "dis_{{ $dd['id'] }}"  dayno ="day6" dateat = "" name="{{ $dd['name'] }}" value="<?php echo $amountthr; ?>" onkeypress="return validateFloatKeyPress(this,event);" onChange="disAmountSum('<?php echo str_replace(' ','_',$dd['name'])."_7" ; ?>')">
+                                       $<input type="text" style="display:inline;color:red;font-size:var(--kv-text-caption, 10px);" class="input-width-30 enterTab sale thrusdaydate disamt disamtsat form-control currency <?php echo str_replace(' ','_',$dd['name'])."_7" ; ?>" unit="amt" nameId= "dis_{{ $dd['id'] }}"  dayno ="day6" dateat = "" name="{{ $dd['name'] }}" value="<?php echo $amountthr; ?>" onkeypress="return validateFloatKeyPress(this,event);" onChange="disAmountSum('<?php echo str_replace(' ','_',$dd['name'])."_7" ; ?>')">
                                        <button type="button" class="sales-comment-trigger" data-sales-comment="{{ $dataListDiscount[$match]['comment'] ?? '' }}" aria-label="Add or view comment" title="Add or view comment"><i class="fa fa-comment-o" aria-hidden="true"></i></button>
                                     </div>
                                  </td>
@@ -993,14 +953,14 @@
                                  </td> -->                                                        
                                  <td style="border-right: 2px solid #585454;">
                                     <div style="display: flex; align-items:center; gap: 5px; text-align:left;">
-                                       $<input type="text" style="display:inline;color:red;font-size:10px;" class="input-width-30 enterTab sale fridaydate disamt disamtsun form-control currency <?php echo str_replace(' ','_',$dd['name'])."_7" ; ?>" unit="amt" nameId= "dis_{{ $dd['id'] }}"  dayno ="day7" dateat = "" name="{{ $dd['name'] }}" value="<?php echo $amountfri; ?>" onkeypress="return validateFloatKeyPress(this,event);" onChange="disAmountSum('<?php echo str_replace(' ','_',$dd['name'])."_7" ; ?>')">
+                                       $<input type="text" style="display:inline;color:red;font-size:var(--kv-text-caption, 10px);" class="input-width-30 enterTab sale fridaydate disamt disamtsun form-control currency <?php echo str_replace(' ','_',$dd['name'])."_7" ; ?>" unit="amt" nameId= "dis_{{ $dd['id'] }}"  dayno ="day7" dateat = "" name="{{ $dd['name'] }}" value="<?php echo $amountfri; ?>" onkeypress="return validateFloatKeyPress(this,event);" onChange="disAmountSum('<?php echo str_replace(' ','_',$dd['name'])."_7" ; ?>')">
                                        <button type="button" class="sales-comment-trigger" data-sales-comment="{{ $dataListDiscount[$match]['comment'] ?? '' }}" aria-label="Add or view comment" title="Add or view comment"><i class="fa fa-comment-o" aria-hidden="true"></i></button>
                                     </div>
                                  </td>
                               </tr>
                               <?php } ?>
                               <tr>
-                                 <th style="font-size:17px;">Total</th>
+                                 <th style="font-size:calc((17px + var(--kv-text-growth, 0px)) * var(--app-font-scale, 1));">Total</th>
                                  <td>
                                     <input type="hidden" name="" class="form-control" placeholder="$45">
                                 </td>
@@ -1009,7 +969,7 @@
                                  </td> -->
                                  <td style="border-right: 2px solid #585454;">
                                     <div style="display: flex; align-items:center; gap: 5px; text-align:left;">
-                                       $<input type="text" readonly name="" id="disamtmonday" class="input-width-30 form-control" placeholder="" style="display:inline-block;color:red;font-weight:bold;font-size:10px;">
+                                       $<input type="text" readonly name="" id="disamtmonday" class="input-width-30 form-control" placeholder="" style="display:inline-block;color:red;font-weight:bold;font-size:var(--kv-text-caption, 10px);">
                                     </div>
                                  </td>
                                  <!--<td>
@@ -1026,7 +986,7 @@
                                  </td> -->                                 
                                  <td style="border-right: 2px solid #585454;">
                                     <div style="display: flex; align-items:center; gap: 5px; text-align:left;">
-                                       $<input type="text" readonly name="" id="disamtwednesday" class="input-width-30  form-control" placeholder="" style="display:inline-block;color:red;font-weight:bold;font-size:10px;">
+                                       $<input type="text" readonly name="" id="disamtwednesday" class="input-width-30  form-control" placeholder="" style="display:inline-block;color:red;font-weight:bold;font-size:var(--kv-text-caption, 10px);">
                                     </div>
                                  </td>
                                  <td>
@@ -1037,7 +997,7 @@
                                  </td> -->                                                                  
                                  <td style="border-right: 2px solid #585454;">
                                     <div style="display: flex; align-items:center; gap: 5px; text-align:left;">
-                                       $<input type="text" readonly name="" id="disamtthrusday" class="input-width-30  form-control" placeholder="" style="display:inline-block;color:red;font-weight:bold;font-size:10px;">
+                                       $<input type="text" readonly name="" id="disamtthrusday" class="input-width-30  form-control" placeholder="" style="display:inline-block;color:red;font-weight:bold;font-size:var(--kv-text-caption, 10px);">
                                     </div>
                                  </td>
                                  <td>
@@ -1048,7 +1008,7 @@
                                  </td> -->                                 
                                  <td style="border-right: 2px solid #585454;">
                                     <div style="display: flex; align-items:center; gap: 5px; text-align:left;">
-                                       $<input type="text" readonly name="" id="disamtfriday" class="input-width-30  form-control" placeholder="" style="display:inline-block;color:red;font-weight:bold;font-size:10px;">
+                                       $<input type="text" readonly name="" id="disamtfriday" class="input-width-30  form-control" placeholder="" style="display:inline-block;color:red;font-weight:bold;font-size:var(--kv-text-caption, 10px);">
                                     </div>
                                  </td>
                                  <td>
@@ -1059,7 +1019,7 @@
                                  </td> -->                                 
                                  <td style="border-right: 2px solid #585454;">
                                     <div style="display: flex; align-items:center; gap: 5px; text-align:left;">
-                                       $<input type="text" readonly name="" id="disamtwednesday" class="input-width-30  form-control" placeholder="" style="display:inline-block;color:red;font-weight:bold;font-size:10px;">
+                                       $<input type="text" readonly name="" id="disamtwednesday" class="input-width-30  form-control" placeholder="" style="display:inline-block;color:red;font-weight:bold;font-size:var(--kv-text-caption, 10px);">
                                     </div>
                                  </td>
                                  <td>
@@ -1070,12 +1030,12 @@
                                  </td> -->                                 
                                  <td style="border-right: 2px solid #585454;">
                                     <div style="display: flex; align-items:center; gap: 5px; text-align:left;">
-                                       $<input type="text" readonly name="" id="disamtsunday" class="input-width-30  form-control" placeholder="" style="display:inline-block;color:red;font-weight:bold;font-size:10px;">
+                                       $<input type="text" readonly name="" id="disamtsunday" class="input-width-30  form-control" placeholder="" style="display:inline-block;color:red;font-weight:bold;font-size:var(--kv-text-caption, 10px);">
                                     </div>
                                  </td>
                               </tr>
                               <tr class="thead-Dark ledger-section-adjustments">
-                                 <th colspan="13" style="padding:0;text-align:center;font-size:13px;">ADJUSTMENTS<input type="submit" name="" value="Add New" class="v-btn v-btn-primary btn-xs pull-right" style="font-size:10px;font-weight:200px;" onClick="addNewCol('adjColumn','adj')"></th>
+                                 <th colspan="13" style="padding:0;text-align:center;font-size:var(--kv-text-body, 13px);">ADJUSTMENTS<input type="submit" name="" value="Add New" class="v-btn v-btn-primary btn-xs pull-right" style="font-size:var(--kv-text-caption, 10px);font-weight:200px;" onClick="addNewCol('adjColumn','adj')"></th>
                               </tr>
                               <?php
                                  foreach($adjustArray as $adj){
@@ -1100,7 +1060,7 @@
                                  </td> -->                                                                  
                                  <td style="border-right: 2px solid #585454;">
                                     <div style="display: flex; align-items:center; gap: 5px; text-align:left;">
-                                       $<input type="text" style="display:inline; color:<?php echo $color;?>;font-size:10px;" class="input-width-30 enterTab sale saturdaydate adjamt adjamtmon form-control currency <?php echo str_replace(' ','_',$adj['name'])."_8" ; ?>" unit="amt" nameId= "adj_{{ $adj['id'] }}" dayno ="day1" dateat = "" name="{{ $adj['name'] }}" value="<?php echo $amountsat1; ?>" onkeypress="return validateFloatKeyPress(this,event);" onChange="adjAmountSum('<?php echo str_replace(' ','_',$adj['name'])."_8" ; ?>')">
+                                       $<input type="text" style="display:inline; color:<?php echo $color;?>;font-size:var(--kv-text-caption, 10px);" class="input-width-30 enterTab sale saturdaydate adjamt adjamtmon form-control currency <?php echo str_replace(' ','_',$adj['name'])."_8" ; ?>" unit="amt" nameId= "adj_{{ $adj['id'] }}" dayno ="day1" dateat = "" name="{{ $adj['name'] }}" value="<?php echo $amountsat1; ?>" onkeypress="return validateFloatKeyPress(this,event);" onChange="adjAmountSum('<?php echo str_replace(' ','_',$adj['name'])."_8" ; ?>')">
                                        <button type="button" class="sales-comment-trigger" data-sales-comment="{{ $dataListAdjust[$match]['comment'] ?? '' }}" aria-label="Add or view comment" title="Add or view comment"><i class="fa fa-comment-o" aria-hidden="true"></i></button>
                                     </div>
                                  </td>
@@ -1122,7 +1082,7 @@
                                  </td> -->
                                  <td style="border-right: 2px solid #585454;">                                    
                                     <div style="display: flex; align-items:center; gap: 5px; text-align:left;">
-                                       $<input type="text" style="display:inline; color:<?php echo $color;?>;font-size:10px;" class="input-width-30 enterTab sale mondaydate adjamt adjamtwed form-control currency <?php echo str_replace(' ','_',$adj['name'])."_8" ; ?>" unit="amt" nameId= "adj_{{ $adj['id'] }}" dayno ="day3" dateat = "" name="{{ $adj['name'] }}" value="<?php echo $amountmon1; ?>" onkeypress="return validateFloatKeyPress(this,event);" onChange="adjAmountSum('<?php echo str_replace(' ','_',$adj['name'])."_8" ; ?>')">
+                                       $<input type="text" style="display:inline; color:<?php echo $color;?>;font-size:var(--kv-text-caption, 10px);" class="input-width-30 enterTab sale mondaydate adjamt adjamtwed form-control currency <?php echo str_replace(' ','_',$adj['name'])."_8" ; ?>" unit="amt" nameId= "adj_{{ $adj['id'] }}" dayno ="day3" dateat = "" name="{{ $adj['name'] }}" value="<?php echo $amountmon1; ?>" onkeypress="return validateFloatKeyPress(this,event);" onChange="adjAmountSum('<?php echo str_replace(' ','_',$adj['name'])."_8" ; ?>')">
                                        <button type="button" class="sales-comment-trigger" data-sales-comment="{{ $dataListAdjust[$match]['comment'] ?? '' }}" aria-label="Add or view comment" title="Add or view comment"><i class="fa fa-comment-o" aria-hidden="true"></i></button>
                                     </div>
                                  </td>
@@ -1136,7 +1096,7 @@
                                  </td> -->                                 
                                  <td style="border-right: 2px solid #585454;">                                    
                                     <div style="display: flex; align-items:center; gap: 5px; text-align:left;">
-                                       $<input type="text" style="display:inline; color:<?php echo $color;?>;font-size:10px;" class="input-width-30 enterTab sale tuesdaydate adjamt adjamtthr form-control currency <?php echo str_replace(' ','_',$adj['name'])."_8" ; ?>" unit="amt" nameId= "adj_{{ $adj['id'] }}" dayno ="day4" dateat = "" name="{{ $adj['name'] }}" value="<?php echo $amounttue1; ?>" onkeypress="return validateFloatKeyPress(this,event);" onChange="adjAmountSum('<?php echo str_replace(' ','_',$adj['name'])."_8" ; ?>')">
+                                       $<input type="text" style="display:inline; color:<?php echo $color;?>;font-size:var(--kv-text-caption, 10px);" class="input-width-30 enterTab sale tuesdaydate adjamt adjamtthr form-control currency <?php echo str_replace(' ','_',$adj['name'])."_8" ; ?>" unit="amt" nameId= "adj_{{ $adj['id'] }}" dayno ="day4" dateat = "" name="{{ $adj['name'] }}" value="<?php echo $amounttue1; ?>" onkeypress="return validateFloatKeyPress(this,event);" onChange="adjAmountSum('<?php echo str_replace(' ','_',$adj['name'])."_8" ; ?>')">
                                     <button type="button" class="sales-comment-trigger" data-sales-comment="{{ $dataListAdjust[$match]['comment'] ?? '' }}" aria-label="Add or view comment" title="Add or view comment"><i class="fa fa-comment-o" aria-hidden="true"></i></button>
                                     </div>
                                  </td>
@@ -1150,7 +1110,7 @@
                                  </td> -->                                 
                                  <td style="border-right: 2px solid #585454;">                                    
                                     <div style="display: flex; align-items:center; gap: 5px; text-align:left;">
-                                       $<input type="text" style="display:inline; color:<?php echo $color;?>;font-size:10px;" class="input-width-30 enterTab sale wednesdaydate adjamt adjamtfri form-control currency <?php echo str_replace(' ','_',$adj['name'])."_8" ; ?>" unit="amt" nameId= "adj_{{ $adj['id'] }}" dayno ="day5" dateat = "" name="{{ $adj['name'] }}" value="<?php echo $amountwed1; ?>" onkeypress="return validateFloatKeyPress(this,event);" onChange="adjAmountSum('<?php echo str_replace(' ','_',$adj['name'])."_8" ; ?>')">
+                                       $<input type="text" style="display:inline; color:<?php echo $color;?>;font-size:var(--kv-text-caption, 10px);" class="input-width-30 enterTab sale wednesdaydate adjamt adjamtfri form-control currency <?php echo str_replace(' ','_',$adj['name'])."_8" ; ?>" unit="amt" nameId= "adj_{{ $adj['id'] }}" dayno ="day5" dateat = "" name="{{ $adj['name'] }}" value="<?php echo $amountwed1; ?>" onkeypress="return validateFloatKeyPress(this,event);" onChange="adjAmountSum('<?php echo str_replace(' ','_',$adj['name'])."_8" ; ?>')">
                                     <button type="button" class="sales-comment-trigger" data-sales-comment="{{ $dataListAdjust[$match]['comment'] ?? '' }}" aria-label="Add or view comment" title="Add or view comment"><i class="fa fa-comment-o" aria-hidden="true"></i></button>
                                     </div>
                                  </td>
@@ -1164,7 +1124,7 @@
                                  </td> -->                             
                                  <td style="border-right: 2px solid #585454;">                                    
                                     <div style="display: flex; align-items:center; gap: 5px; text-align:left;">
-                                      $<input type="text" style="display:inline; color:<?php echo $color;?>;font-size:10px;" class="input-width-30 enterTab sale thrusdaydate adjamt adjamtsat form-control currency <?php echo str_replace(' ','_',$adj['name'])."_8" ; ?>" unit="amt" nameId= "adj_{{ $adj['id'] }}" dayno ="day6" dateat = "" name="{{ $adj['name'] }}" value="<?php echo $amountthr1; ?>" onkeypress="return validateFloatKeyPress(this,event);" onChange="adjAmountSum('<?php echo str_replace(' ','_',$adj['name'])."_8" ; ?>')">
+                                      $<input type="text" style="display:inline; color:<?php echo $color;?>;font-size:var(--kv-text-caption, 10px);" class="input-width-30 enterTab sale thrusdaydate adjamt adjamtsat form-control currency <?php echo str_replace(' ','_',$adj['name'])."_8" ; ?>" unit="amt" nameId= "adj_{{ $adj['id'] }}" dayno ="day6" dateat = "" name="{{ $adj['name'] }}" value="<?php echo $amountthr1; ?>" onkeypress="return validateFloatKeyPress(this,event);" onChange="adjAmountSum('<?php echo str_replace(' ','_',$adj['name'])."_8" ; ?>')">
                                        <button type="button" class="sales-comment-trigger" data-sales-comment="{{ $dataListAdjust[$match]['comment'] ?? '' }}" aria-label="Add or view comment" title="Add or view comment"><i class="fa fa-comment-o" aria-hidden="true"></i></button>
                                     </div>
                                  </td>
@@ -1178,14 +1138,14 @@
                                  </td> -->                             
                                  <td style="border-right: 2px solid #585454;">                                    
                                     <div style="display: flex; align-items:center; gap: 5px; text-align:left;">
-                                      $<input type="text" style="display:inline; color:<?php echo $color;?>;font-size:10px;" class="input-width-30 enterTab sale fridaydate adjamt adjamtsun form-control currency <?php echo str_replace(' ','_',$adj['name'])."_8" ; ?>" unit="amt" nameId= "adj_{{ $adj['id'] }}" dayno ="day7" dateat = "" name="{{ $adj['name'] }}" value="<?php echo $amountfri1; ?>" onkeypress="return validateFloatKeyPress(this,event);" onChange="adjAmountSum('<?php echo str_replace(' ','_',$adj['name'])."_8" ; ?>')">
+                                      $<input type="text" style="display:inline; color:<?php echo $color;?>;font-size:var(--kv-text-caption, 10px);" class="input-width-30 enterTab sale fridaydate adjamt adjamtsun form-control currency <?php echo str_replace(' ','_',$adj['name'])."_8" ; ?>" unit="amt" nameId= "adj_{{ $adj['id'] }}" dayno ="day7" dateat = "" name="{{ $adj['name'] }}" value="<?php echo $amountfri1; ?>" onkeypress="return validateFloatKeyPress(this,event);" onChange="adjAmountSum('<?php echo str_replace(' ','_',$adj['name'])."_8" ; ?>')">
                                        <button type="button" class="sales-comment-trigger" data-sales-comment="{{ $dataListAdjust[$match]['comment'] ?? '' }}" aria-label="Add or view comment" title="Add or view comment"><i class="fa fa-comment-o" aria-hidden="true"></i></button>
                                     </div>
                                  </td>
                               </tr>
                               <?php } ?>
                               <tr>
-                                 <th style="font-size:17px;">Total</th>
+                                 <th style="font-size:calc((17px + var(--kv-text-growth, 0px)) * var(--app-font-scale, 1));">Total</th>
                                  <td>
                                     <input type="hidden" name="" class="form-control" placeholder="$45">
                                 </td>
@@ -1194,7 +1154,7 @@
                                  </td> -->
                                  <td style="border-right: 2px solid #585454;">
                                     <div style="display: flex; align-items:center; gap: 5px; text-align:left;">
-                                       $<input type="text" readonly name="" id="adjamtmonday" class="input-width-30  form-control" placeholder="" style="display:inline-block;font-weight:bold;font-size:10px;">
+                                       $<input type="text" readonly name="" id="adjamtmonday" class="input-width-30  form-control" placeholder="" style="display:inline-block;font-weight:bold;font-size:var(--kv-text-caption, 10px);">
                                     </div>
                                  </td>
                                  <!--<td>
@@ -1211,7 +1171,7 @@
                                  </td> -->
                                  <td style="border-right: 2px solid #585454;">
                                     <div style="display: flex; align-items:center; gap: 5px; text-align:left;">
-                                       $<input type="text" readonly name="" id="adjamtwednesday" class="input-width-30  form-control" placeholder="" style="display:inline-block;font-weight:bold;font-size:10px;">
+                                       $<input type="text" readonly name="" id="adjamtwednesday" class="input-width-30  form-control" placeholder="" style="display:inline-block;font-weight:bold;font-size:var(--kv-text-caption, 10px);">
                                     </div>
                                  </td>
                                  <td>
@@ -1222,7 +1182,7 @@
                                  </td> -->                                 
                                  <td style="border-right: 2px solid #585454;">
                                     <div style="display: flex; align-items:center; gap: 5px; text-align:left;">
-                                       $<input type="text" readonly name="" id="adjamtthrusday" class="input-width-30  form-control" placeholder="" style="display:inline-block;font-weight:bold;font-size:10px;">
+                                       $<input type="text" readonly name="" id="adjamtthrusday" class="input-width-30  form-control" placeholder="" style="display:inline-block;font-weight:bold;font-size:var(--kv-text-caption, 10px);">
                                     </div>
                                  </td>
                                  <td>
@@ -1233,7 +1193,7 @@
                                  </td> -->                                
                                  <td style="border-right: 2px solid #585454;">
                                     <div style="display: flex; align-items:center; gap: 5px; text-align:left;">
-                                       $<input type="text" readonly name="" id="adjamtfriday" class="input-width-30  form-control" placeholder="" style="display:inline-block;font-weight:bold;font-size:10px;">
+                                       $<input type="text" readonly name="" id="adjamtfriday" class="input-width-30  form-control" placeholder="" style="display:inline-block;font-weight:bold;font-size:var(--kv-text-caption, 10px);">
                                     </div>
                                  </td>
                                  <td>
@@ -1244,7 +1204,7 @@
                                  </td> -->                             
                                  <td style="border-right: 2px solid #585454;">
                                     <div style="display: flex; align-items:center; gap: 5px; text-align:left;">
-                                       $<input type="text" readonly name="" id="adjamtsaturday" class="input-width-30  form-control" placeholder="" style="display:inline-block;font-weight:bold;font-size:10px;">
+                                       $<input type="text" readonly name="" id="adjamtsaturday" class="input-width-30  form-control" placeholder="" style="display:inline-block;font-weight:bold;font-size:var(--kv-text-caption, 10px);">
                                     </div>
                                  </td>
                                  <td>
@@ -1255,12 +1215,12 @@
                                  </td> -->                           
                                  <td style="border-right: 2px solid #585454;">
                                     <div style="display: flex; align-items:center; gap: 5px; text-align:left;">
-                                       $<input type="text" readonly name="" id="adjamtsunday" class="input-width-30  form-control" placeholder="" style="display:inline-block;font-weight:bold;font-size:10px;">
+                                       $<input type="text" readonly name="" id="adjamtsunday" class="input-width-30  form-control" placeholder="" style="display:inline-block;font-weight:bold;font-size:var(--kv-text-caption, 10px);">
                                     </div>
                                  </td>
                               </tr>
                               <tr class="thead-Dark ledger-section-receipts">
-                                 <th colspan="13" style="padding:0;text-align:center;font-size:13px;">RECEIPTS<input type="submit" name="" value="Add New" class="v-btn v-btn-primary btn-xs pull-right" style="font-size:10px;font-weight:200px;" onClick="addNewCol('recColumn','rec')"></th>
+                                 <th colspan="13" style="padding:0;text-align:center;font-size:var(--kv-text-body, 13px);">RECEIPTS<input type="submit" name="" value="Add New" class="v-btn v-btn-primary btn-xs pull-right" style="font-size:var(--kv-text-caption, 10px);font-weight:200px;" onClick="addNewCol('recColumn','rec')"></th>
                               </tr>
 							  <pre>
                               <?php
@@ -1280,7 +1240,7 @@
                                  </td> -->                                                        
                                  <td style="border-right: 2px solid #585454;">
                                     <div style="display: flex; align-items:center; gap: 5px; text-align:left;">
-                                       $<input type="text" style="display:inline;font-size: 10px;font-weight: 800;" class="input-width-30 enterTab sale saturdaydate recamt recamtmon form-control currency <?php echo str_replace(' ','_',$rD['name'])."_9" ; ?>" unit="amt" nameId= "rec_{{ $rD['id'] }}" dayno ="day1" dateat = "" name="{{ $rD['name'] }}" value="<?php echo $amount1; ?>" onkeypress="return validateFloatKeyPress(this,event);" onChange="recAmountSum('<?php echo str_replace(' ','_',$rD['name'])."_9" ; ?>')">
+                                       $<input type="text" style="display:inline;font-size: var(--kv-text-caption, 10px);font-weight: 800;" class="input-width-30 enterTab sale saturdaydate recamt recamtmon form-control currency <?php echo str_replace(' ','_',$rD['name'])."_9" ; ?>" unit="amt" nameId= "rec_{{ $rD['id'] }}" dayno ="day1" dateat = "" name="{{ $rD['name'] }}" value="<?php echo $amount1; ?>" onkeypress="return validateFloatKeyPress(this,event);" onChange="recAmountSum('<?php echo str_replace(' ','_',$rD['name'])."_9" ; ?>')">
                                     <button type="button" class="sales-comment-trigger" data-sales-comment="{{ $dataListRec[$match]['comment'] ?? '' }}" aria-label="Add or view comment" title="Add or view comment"><i class="fa fa-comment-o" aria-hidden="true"></i></button>
                                     </div>
                                  </td>
@@ -1302,7 +1262,7 @@
                                  </td> -->                                                        
                                  <td style="border-right: 2px solid #585454;">
                                     <div style="display: flex; align-items:center; gap: 5px; text-align:left;">
-                                       $<input type="text" style="display:inline;font-size: 10px;font-weight: 800;" class="input-width-30 enterTab sale mondaydate recamt recamtwed form-control currency <?php echo str_replace(' ','_',$rD['name'])."_9" ; ?>" unit="amt" nameId= "rec_{{ $rD['id'] }}" dayno ="day3" dateat = "" name="{{ $rD['name'] }}" value="<?php echo $amount3; ?>" onkeypress="return validateFloatKeyPress(this,event);" onChange="recAmountSum('<?php echo str_replace(' ','_',$rD['name'])."_9" ; ?>')">
+                                       $<input type="text" style="display:inline;font-size: var(--kv-text-caption, 10px);font-weight: 800;" class="input-width-30 enterTab sale mondaydate recamt recamtwed form-control currency <?php echo str_replace(' ','_',$rD['name'])."_9" ; ?>" unit="amt" nameId= "rec_{{ $rD['id'] }}" dayno ="day3" dateat = "" name="{{ $rD['name'] }}" value="<?php echo $amount3; ?>" onkeypress="return validateFloatKeyPress(this,event);" onChange="recAmountSum('<?php echo str_replace(' ','_',$rD['name'])."_9" ; ?>')">
                                     <button type="button" class="sales-comment-trigger" data-sales-comment="{{ $dataListRec[$match]['comment'] ?? '' }}" aria-label="Add or view comment" title="Add or view comment"><i class="fa fa-comment-o" aria-hidden="true"></i></button>
                                     </div>
                                  </td>
@@ -1316,7 +1276,7 @@
                                  </td> -->                                                      
                                  <td style="border-right: 2px solid #585454;">
                                     <div style="display: flex; align-items:center; gap: 5px; text-align:left;">
-                                       $<input type="text" style="display:inline;font-size: 10px;font-weight: 800;" class="input-width-30 enterTab sale tuesdaydate recamt recamtthr form-control currency <?php echo str_replace(' ','_',$rD['name'])."_9" ; ?>" unit="amt" nameId= "rec_{{ $rD['id'] }}" dayno ="day4" dateat = "" name="{{ $rD['name'] }}" value="<?php echo $amount4; ?>" onkeypress="return validateFloatKeyPress(this,event);" onChange="recAmountSum('<?php echo str_replace(' ','_',$rD['name'])."_9" ; ?>')">
+                                       $<input type="text" style="display:inline;font-size: var(--kv-text-caption, 10px);font-weight: 800;" class="input-width-30 enterTab sale tuesdaydate recamt recamtthr form-control currency <?php echo str_replace(' ','_',$rD['name'])."_9" ; ?>" unit="amt" nameId= "rec_{{ $rD['id'] }}" dayno ="day4" dateat = "" name="{{ $rD['name'] }}" value="<?php echo $amount4; ?>" onkeypress="return validateFloatKeyPress(this,event);" onChange="recAmountSum('<?php echo str_replace(' ','_',$rD['name'])."_9" ; ?>')">
                                     <button type="button" class="sales-comment-trigger" data-sales-comment="{{ $dataListRec[$match]['comment'] ?? '' }}" aria-label="Add or view comment" title="Add or view comment"><i class="fa fa-comment-o" aria-hidden="true"></i></button>
                                     </div>
                                  </td>
@@ -1330,7 +1290,7 @@
                                  </td> -->                                                                                    
                                  <td style="border-right: 2px solid #585454;">
                                     <div style="display: flex; align-items:center; gap: 5px; text-align:left;">
-                                       $<input type="text" style="display:inline;font-size: 10px;font-weight: 800;" class="input-width-30 enterTab sale wednesdaydate recamt recamtfri form-control currency <?php echo str_replace(' ','_',$rD['name'])."_9" ; ?>" unit="amt" nameId= "rec_{{ $rD['id'] }}" dayno ="day5" dateat = "" name="{{ $rD['name'] }}" value="<?php echo $amount5; ?>" onkeypress="return validateFloatKeyPress(this,event);" onChange="recAmountSum('<?php echo str_replace(' ','_',$rD['name'])."_9" ; ?>')">
+                                       $<input type="text" style="display:inline;font-size: var(--kv-text-caption, 10px);font-weight: 800;" class="input-width-30 enterTab sale wednesdaydate recamt recamtfri form-control currency <?php echo str_replace(' ','_',$rD['name'])."_9" ; ?>" unit="amt" nameId= "rec_{{ $rD['id'] }}" dayno ="day5" dateat = "" name="{{ $rD['name'] }}" value="<?php echo $amount5; ?>" onkeypress="return validateFloatKeyPress(this,event);" onChange="recAmountSum('<?php echo str_replace(' ','_',$rD['name'])."_9" ; ?>')">
                                     <button type="button" class="sales-comment-trigger" data-sales-comment="{{ $dataListRec[$match]['comment'] ?? '' }}" aria-label="Add or view comment" title="Add or view comment"><i class="fa fa-comment-o" aria-hidden="true"></i></button>
                                     </div>
                                  </td>
@@ -1344,7 +1304,7 @@
                                  </td> -->                                                                                  
                                  <td style="border-right: 2px solid #585454;">
                                     <div style="display: flex; align-items:center; gap: 5px; text-align:left;">
-                                       $<input type="text" style="display:inline;font-size: 10px;font-weight: 800;" class="input-width-30 enterTab sale thrusdaydate recamt recamtsat form-control currency <?php echo str_replace(' ','_',$rD['name'])."_9" ; ?>" unit="amt" nameId= "rec_{{ $rD['id'] }}" dayno ="day6" dateat = "" name="{{ $rD['name'] }}" value="<?php echo $amount6; ?>" onkeypress="return validateFloatKeyPress(this,event);" onChange="recAmountSum('<?php echo str_replace(' ','_',$rD['name'])."_9" ; ?>')">
+                                       $<input type="text" style="display:inline;font-size: var(--kv-text-caption, 10px);font-weight: 800;" class="input-width-30 enterTab sale thrusdaydate recamt recamtsat form-control currency <?php echo str_replace(' ','_',$rD['name'])."_9" ; ?>" unit="amt" nameId= "rec_{{ $rD['id'] }}" dayno ="day6" dateat = "" name="{{ $rD['name'] }}" value="<?php echo $amount6; ?>" onkeypress="return validateFloatKeyPress(this,event);" onChange="recAmountSum('<?php echo str_replace(' ','_',$rD['name'])."_9" ; ?>')">
                                     <button type="button" class="sales-comment-trigger" data-sales-comment="{{ $dataListRec[$match]['comment'] ?? '' }}" aria-label="Add or view comment" title="Add or view comment"><i class="fa fa-comment-o" aria-hidden="true"></i></button>
                                     </div>
                                  </td>
@@ -1358,7 +1318,7 @@
                                  </td> -->                                                                                                                   
                                  <td style="border-right: 2px solid #585454;">
                                     <div style="display: flex; align-items:center; gap: 5px; text-align:left;">
-                                      $<input type="text" style="display:inline;font-size: 10px;font-weight: 800;" class="input-width-30 enterTab sale fridaydate recamt recamtsun form-control currency <?php echo str_replace(' ','_',$rD['name'])."_9" ; ?>" unit="amt" nameId= "rec_{{ $rD['id'] }}" dayno ="day7" dateat = "" name="{{ $rD['name'] }}" value="<?php echo $amount7; ?>" onkeypress="return validateFloatKeyPress(this,event);" onChange="recAmountSum('<?php echo str_replace(' ','_',$rD['name'])."_9" ; ?>')">
+                                      $<input type="text" style="display:inline;font-size: var(--kv-text-caption, 10px);font-weight: 800;" class="input-width-30 enterTab sale fridaydate recamt recamtsun form-control currency <?php echo str_replace(' ','_',$rD['name'])."_9" ; ?>" unit="amt" nameId= "rec_{{ $rD['id'] }}" dayno ="day7" dateat = "" name="{{ $rD['name'] }}" value="<?php echo $amount7; ?>" onkeypress="return validateFloatKeyPress(this,event);" onChange="recAmountSum('<?php echo str_replace(' ','_',$rD['name'])."_9" ; ?>')">
                                     <button type="button" class="sales-comment-trigger" data-sales-comment="{{ $dataListRec[$match]['comment'] ?? '' }}" aria-label="Add or view comment" title="Add or view comment"><i class="fa fa-comment-o" aria-hidden="true"></i></button>
                                     </div>
                                  </td>
@@ -1367,7 +1327,7 @@
                                  }
                                  ?>
                               <tr>
-                                 <th style="font-size:17px;">Total</th>
+                                 <th style="font-size:calc((17px + var(--kv-text-growth, 0px)) * var(--app-font-scale, 1));">Total</th>
                                  <td>
                                     <input type="hidden" name="" class="form-control" placeholder="$45">
                                 </td>
@@ -1376,7 +1336,7 @@
                                  </td> -->
                                  <td style="border-right: 2px solid #585454;">
                                     <div style="display: flex; align-items:center; gap: 5px; text-align:left;">
-                                      $<input type="text" readonly name="" id="recamtmonday" class="input-width-30 form-control" placeholder="" style="width:65px;display:inline-block;font-weight:bold;font-size:10px;">
+                                      $<input type="text" readonly name="" id="recamtmonday" class="input-width-30 form-control" placeholder="" style="width:65px;display:inline-block;font-weight:bold;font-size:var(--kv-text-caption, 10px);">
                                     </div>
                                  </td>
                                  <!--<td>
@@ -1393,7 +1353,7 @@
                                  </td> -->
                                  <td style="border-right: 2px solid #585454;">
                                     <div style="display: flex; align-items:center; gap: 5px; text-align:left;">
-                                      $<input type="text" readonly name="" id="recamtwednesday" class="input-width-30 form-control" placeholder="" style="width:65px;display:inline-block;font-weight:bold;font-size:10px;">
+                                      $<input type="text" readonly name="" id="recamtwednesday" class="input-width-30 form-control" placeholder="" style="width:65px;display:inline-block;font-weight:bold;font-size:var(--kv-text-caption, 10px);">
                                     </div>
                                  </td>
                                  <td>
@@ -1404,7 +1364,7 @@
                                  </td> -->
                                  <td style="border-right: 2px solid #585454;">
                                     <div style="display: flex; align-items:center; gap: 5px; text-align:left;">
-                                      $<input type="text" readonly name="" id="recamtthrusday" class="input-width-30 form-control" placeholder="" style="width:65px;display:inline-block;font-weight:bold;font-size:10px;">
+                                      $<input type="text" readonly name="" id="recamtthrusday" class="input-width-30 form-control" placeholder="" style="width:65px;display:inline-block;font-weight:bold;font-size:var(--kv-text-caption, 10px);">
                                     </div>
                                  </td>
                                  <td>
@@ -1415,7 +1375,7 @@
                                  </td> -->
                                  <td style="border-right: 2px solid #585454;">
                                     <div style="display: flex; align-items:center; gap: 5px; text-align:left;">
-                                      $<input type="text" readonly name="" id="recamtfriday" class="input-width-30 form-control" placeholder="" style="width:65px;display:inline-block;font-weight:bold;font-size:10px;">
+                                      $<input type="text" readonly name="" id="recamtfriday" class="input-width-30 form-control" placeholder="" style="width:65px;display:inline-block;font-weight:bold;font-size:var(--kv-text-caption, 10px);">
                                     </div>
                                  </td>
                                  <td>
@@ -1426,7 +1386,7 @@
                                  </td> -->
                                  <td style="border-right: 2px solid #585454;">
                                     <div style="display: flex; align-items:center; gap: 5px; text-align:left;">
-                                      $<input type="text" readonly name="" id="recamtsaturday" class="input-width-30 form-control" placeholder="" style="width:65px;display:inline-block;font-weight:bold;font-size:10px;">
+                                      $<input type="text" readonly name="" id="recamtsaturday" class="input-width-30 form-control" placeholder="" style="width:65px;display:inline-block;font-weight:bold;font-size:var(--kv-text-caption, 10px);">
                                     </div>
                                  </td>
                                  <td>
@@ -1437,12 +1397,12 @@
                                  </td> -->
                                  <td style="border-right: 2px solid #585454;">
                                     <div style="display: flex; align-items:center; gap: 5px; text-align:left;">
-                                      $<input type="text" readonly name="" id="recamtsunday" class="input-width-30 form-control" placeholder="" style="width:65px;display:inline-block;font-weight:bold;font-size:10px;">
+                                      $<input type="text" readonly name="" id="recamtsunday" class="input-width-30 form-control" placeholder="" style="width:65px;display:inline-block;font-weight:bold;font-size:var(--kv-text-caption, 10px);">
                                     </div>
                                  </td>
                               </tr>
                               <tr class="thead-Light">
-                                 <th colspan="13" style="padding:0;text-align:center;font-size:13px;">OVER/(SHORT)</th>
+                                 <th colspan="13" style="padding:0;text-align:center;font-size:var(--kv-text-body, 13px);">OVER/(SHORT)</th>
                               </tr>
                               <tr>
                                  <th width="200px">OVER/(SHORT)</th>
@@ -1453,7 +1413,7 @@
                                  </td> -->
                                  <td style="border-right: 2px solid #585454;">
                                     <div style="display: flex; align-items:center; gap: 5px; text-align:left;">
-                                      $<input type="text" readonly class="input-width-30 form-control" name="saleD" id="oversaturday" value="" style="display:inline-block;font-weight:bold;font-size:10px;">
+                                      $<input type="text" readonly class="input-width-30 form-control" name="saleD" id="oversaturday" value="" style="display:inline-block;font-weight:bold;font-size:var(--kv-text-caption, 10px);">
                                     </div>
                                  </td>
                                  <!--<td>
@@ -1470,7 +1430,7 @@
                                  </td> -->
                                  <td style="border-right: 2px solid #585454;">
                                     <div style="display: flex; align-items:center; gap: 5px; text-align:left;">
-                                      $<input type="text" readonly class="input-width-30 form-control" name="saleD" id="overmonday" value="" style="display:inline-block;font-weight:bold;font-size:10px;">
+                                      $<input type="text" readonly class="input-width-30 form-control" name="saleD" id="overmonday" value="" style="display:inline-block;font-weight:bold;font-size:var(--kv-text-caption, 10px);">
                                     </div>
                                  </td>
                                  <td>
@@ -1481,7 +1441,7 @@
                                  </td> -->
                                  <td style="border-right: 2px solid #585454;">
                                     <div style="display: flex; align-items:center; gap: 5px; text-align:left;">
-                                      $<input type="text" readonly class="input-width-30 form-control" name="saleD" id="overtuesday" value="" style="display:inline-block;font-weight:bold;font-size:10px;">
+                                      $<input type="text" readonly class="input-width-30 form-control" name="saleD" id="overtuesday" value="" style="display:inline-block;font-weight:bold;font-size:var(--kv-text-caption, 10px);">
                                     </div>
                                  </td>
                                  <td>
@@ -1492,7 +1452,7 @@
                                  </td> -->
                                  <td style="border-right: 2px solid #585454;">
                                     <div style="display: flex; align-items:center; gap: 5px; text-align:left;">
-                                      $<input type="text" readonly class="input-width-30 form-control" name="saleD" id="overwednesday" value="" style="display:inline-block;font-weight:bold;font-size:10px;">
+                                      $<input type="text" readonly class="input-width-30 form-control" name="saleD" id="overwednesday" value="" style="display:inline-block;font-weight:bold;font-size:var(--kv-text-caption, 10px);">
                                     </div>
                                  </td>
                                  <td>
@@ -1503,7 +1463,7 @@
                                  </td> -->
                                  <td style="border-right: 2px solid #585454;">
                                     <div style="display: flex; align-items:center; gap: 5px; text-align:left;">
-                                      $<input type="text" readonly class="input-width-30 form-control" name="saleD" id="overthrusday" value="" style="display:inline-block;font-weight:bold;font-size:10px;">
+                                      $<input type="text" readonly class="input-width-30 form-control" name="saleD" id="overthrusday" value="" style="display:inline-block;font-weight:bold;font-size:var(--kv-text-caption, 10px);">
                                     </div>
                                  </td>
                                  <td>
@@ -1514,7 +1474,7 @@
                                  </td> -->
                                  <td style="border-right: 2px solid #585454;">
                                     <div style="display: flex; align-items:center; gap: 5px; text-align:left;">
-                                      $<input type="text" readonly class="input-width-30 form-control" name="saleD" id="overfriday" value="" style="display:inline-block;font-weight:bold;font-size:10px;">
+                                      $<input type="text" readonly class="input-width-30 form-control" name="saleD" id="overfriday" value="" style="display:inline-block;font-weight:bold;font-size:var(--kv-text-caption, 10px);">
                                     </div>
                                  </td>
                               </tr>
@@ -1584,7 +1544,7 @@
    </div>-->
 <style type="text/css">
    .quick-info>li{vertical-align: middle;}
-   .quick-info>li>span{font-size: 22px; margin-right: 20px; font-weight:800}
+   .quick-info>li>span{font-size: calc((22px + var(--kv-text-growth, 0px)) * var(--app-font-scale, 1)); margin-right: 20px; font-weight:800}
    .custom-table .form-control{height: 20px; font-weight: normal; border-color: #eee; text-align: center; margin-bottom:0;}
    .custom-table{margin-bottom:0;}
    .custom-table>thead{    background-color: #382f2f;
@@ -1592,7 +1552,7 @@
    .custom-table>thead>tr{border-bottom: 0;}
    .custom-table>tbody>tr>th,
    .custom-table>tbody>tr>td,
-   .custom-table>thead>tr>th{padding: 4px 8px; font-size: 12px; font-weight: bold; border-bottom:0; border-top: 0; }
+   .custom-table>thead>tr>th{padding: 4px 8px; font-size: var(--kv-text-caption, 12px); font-weight: bold; border-bottom:0; border-top: 0; }
    /* table.table.custom-table>tbody>tr>td ,table.table.custom-table>tbody>tr>th {
    white-space: normal;
    word-break: break-all;
@@ -2157,7 +2117,7 @@
          if($('.checkRows').length > 0 ){
 		  swal("Validation Error!", "Please submit record first.", "warning");
          }else{
-         $("."+dep+":last").after('<tr class="'+dep+' checkRows"><form ><input type="hidden" name="depName" id="depNameStore_'+inputValue+'" value="'+inputValue+'"><input type="hidden" name="weekNoData" id="depWeekStore_'+inputValue+'"><input type="hidden" name="storeNoData" id="depCalStore_'+inputValue+'"><th><div class="row form-group"><div class="col-md-12"><input type="text" name="fieldValue" id="fieldValue_'+inputValue+'" class="form-control" style="font-size: 14px;height: 28px;padding-left: 1px;" placeholder="Add Name"></div></div></th><td colspan="14"><ul class="inline scope"><li><label>Scope of Field</label></li><li><div class="radio"><label style="margin-right: 10px;margin-left: 10px;"><input type="radio" name="optradio" value="current">Current Week</label><label style="margin-right: 10px;margin-left: 10px;"><input type="radio" name="optradio" value="permanent">Permanent Week</label></div></li><li><button type="button" class="btn btn-primary submitBtn" depnameVaue="'+inputValue+'" id="submitDep_'+inputValue+'" style="padding: 5px 10px;font-size: 12px;margin-top: 4px;">SUBMIT</button></li></ul></td></form></tr>');
+         $("."+dep+":last").after('<tr class="'+dep+' checkRows"><form ><input type="hidden" name="depName" id="depNameStore_'+inputValue+'" value="'+inputValue+'"><input type="hidden" name="weekNoData" id="depWeekStore_'+inputValue+'"><input type="hidden" name="storeNoData" id="depCalStore_'+inputValue+'"><th><div class="row form-group"><div class="col-md-12"><input type="text" name="fieldValue" id="fieldValue_'+inputValue+'" class="form-control" style="font-size: var(--kv-text-body, 14px);height: 28px;padding-left: 1px;" placeholder="Add Name"></div></div></th><td colspan="14"><ul class="inline scope"><li><label>Scope of Field</label></li><li><div class="radio"><label style="margin-right: 10px;margin-left: 10px;"><input type="radio" name="optradio" value="current">Current Week</label><label style="margin-right: 10px;margin-left: 10px;"><input type="radio" name="optradio" value="permanent">Permanent Week</label></div></li><li><button type="button" class="btn btn-primary submitBtn" depnameVaue="'+inputValue+'" id="submitDep_'+inputValue+'" style="padding: 5px 10px;font-size: var(--kv-text-caption, 12px);margin-top: 4px;">SUBMIT</button></li></ul></td></form></tr>');
          $("#depWeekStore_"+inputValue).val($('#weekNoData').text());
          $("#depCalStore_"+inputValue).val($('#storeNoData').text());
          }
@@ -3183,6 +3143,7 @@
       groups.forEach(function (group) {
          var section = focusPanel.querySelector('[data-focus-group="' + group.key + '"] .kv-focus-card-grid');
          section.innerHTML = '';
+         var columns = [];
          group.rows.forEach(function (rowGroup) {
          var rows = table.tBodies[0].querySelectorAll('tr.' + rowGroup.selector);
          if (rowGroup.title && rows.length) {
@@ -3209,13 +3170,16 @@
             card.appendChild(title);
             var fields = document.createElement('div');
             fields.className = 'kv-daily-entry-fields1';
-            if (controls.length === 1) fields.classList.add('is-single-field');
             controls.forEach(function (control) {
                var field = document.createElement('label');
                field.className = 'kv-daily-entry-field2';
                var fieldTitle = document.createElement('small');
                var unit = control.input.getAttribute('unit');
-               fieldTitle.textContent = unit === 'count' ? 'Count' : (unit === 'units' ? 'Units' : 'Amount');
+               var column = unit === 'count' ? 'Count' : (unit === 'units' ? 'Units' : 'Amount');
+               if (columns.indexOf(column) === -1) columns.push(column);
+               field.dataset.column = column;
+               fieldTitle.className = 'sr-only';
+               fieldTitle.textContent = title.textContent + ' ' + column;
                var inputWrap = document.createElement('span');
                inputWrap.className = 'kv-daily-entry-input1';
                moveCellContent(control.cell, inputWrap);
@@ -3226,6 +3190,27 @@
             card.appendChild(fields);
             section.appendChild(card);
          });
+         });
+         if (!columns.length) return;
+         // Keep a missing units input from shifting the amount into its column.
+         if (columns.indexOf('Units') > 0) columns.reverse();
+         var heading = document.createElement('div');
+         heading.className = 'kv-daily-entry-card kv-daily-column-head';
+         heading.setAttribute('aria-hidden', 'true');
+         var headings = document.createElement('div');
+         headings.className = 'kv-daily-entry-fields1';
+         columns.forEach(function (column) {
+            var label = document.createElement('span');
+            label.textContent = column;
+            headings.appendChild(label);
+         });
+         heading.appendChild(headings);
+         section.insertBefore(heading, section.firstChild);
+         section.querySelectorAll('.kv-daily-entry-fields1').forEach(function (fields) {
+            fields.classList.toggle('is-single-field', columns.length === 1);
+         });
+         section.querySelectorAll('.kv-daily-entry-field2').forEach(function (field) {
+            field.style.gridColumn = columns.indexOf(field.dataset.column) + 1;
          });
       });
       updateReconciliation();

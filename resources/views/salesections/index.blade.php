@@ -50,13 +50,13 @@
 
     #searchButton {
         cursor: pointer;
-        font-size: 20px;
+        font-size: calc((20px + var(--kv-text-growth, 0px)) * var(--app-font-scale, 1));
         padding: 5px;
         border: 0;
         background: transparent;
         color: inherit;
     }
-    #searchButton { min-height: 36px; padding: 7px 14px; border: 1px solid #193d66; border-radius: 6px; color: #fff; background: #193d66; font-size: 13px; font-weight: 700; white-space: nowrap; }
+    #searchButton { min-height: 36px; padding: 7px 14px; border: 1px solid #193d66; border-radius: 6px; color: #fff; background: #193d66; font-size: var(--kv-text-body, 13px); font-weight: 700; white-space: nowrap; }
     #searchButton:hover { background: #24537f; }
 
     /* Keep DataTables Show Entries on one line */

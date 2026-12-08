@@ -32,7 +32,7 @@
     -moz-user-select:none;
     -ms-user-select:none;
     user-select:none;
-    font-size: 16px;
+    font-size: var(--kv-text-body, 16px);
 }
 
 .ui-select-wrap .dropdown-box {
@@ -76,7 +76,7 @@
     line-height: 30px;
     cursor: pointer;
     padding:0 8px;
-    font-size: 14px;
+    font-size: var(--kv-text-body, 14px);
 }
 .ui-select-wrap ul li.over {
     background-color: #EEEEEE;

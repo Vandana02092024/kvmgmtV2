@@ -267,12 +267,12 @@
 }
 .form-control {
     height: 22px;
-	font-size: 14px;
+	font-size: var(--kv-text-body, 14px);
     font-weight: 800;
 }
 .table>tbody>tr>td, .table>tbody>tr>th, .table>tfoot>tr>td, .table>tfoot>tr>th, .table>thead>tr>td, .table>thead>tr>th {
     padding: 6px;
-	font-size: 14px;
+	font-size: var(--kv-text-body, 14px);
 }
 .main-content {
     padding: 70px 30px 0px 35px;

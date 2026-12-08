@@ -18,11 +18,11 @@
       padding: .5em!important;
    }.basic-table>tbody>tr>td {
       padding: 1px 4px;
-      font-size: 14px;
+      font-size: var(--kv-text-body, 14px);
       font-family: calibri;
    }.basic-table>tbody>tr>th {
       padding: 1px 4px;
-      font-size: 14px;
+      font-size: var(--kv-text-body, 14px);
       font-family: calibri;
    }.background-pink {
       background: #ffcc99;
@@ -46,7 +46,7 @@
       background: #f6c622;
       color: #382f2f;
       padding: 5px 10px;
-      font-size: 15px;
+      font-size: var(--kv-text-body, 15px);
    }.highlight-field textarea {
       height: 70px;
    }.highlight-field span {
@@ -76,7 +76,7 @@
       overflow-x: scroll;
    }
    .rmbtn{
-      font-size: 12px;
+      font-size: var(--kv-text-caption, 12px);
       height: 17px;
       line-height: 13px;
       margin-left:-1px;
@@ -205,8 +205,8 @@
                            @foreach($payrollDepartment as $department)
 
                               <tr>
-                                 <td colspan="23" style="background-color:#dddddd82; font-weight:600; font-size:14px;" align="center">{{ $department->name }}
-                                    <button class="v-btn v-btn-primary pull-left btn-xs" title="Add Employee For {{ $department->name }}" style="font-size: 12px; height: 17px;line-height: 13px;margin-left:-1px;" data-toggle="modal" data-target="#addExistingEmp" depName="{{ $department->name }}" depId="{{ $department->id }}"><i class="fa fa-plus"></i></button>
+                                 <td colspan="23" style="background-color:#dddddd82; font-weight:600; font-size:var(--kv-text-body, 14px);" align="center">{{ $department->name }}
+                                    <button class="v-btn v-btn-primary pull-left btn-xs" title="Add Employee For {{ $department->name }}" style="font-size: var(--kv-text-caption, 12px); height: 17px;line-height: 13px;margin-left:-1px;" data-toggle="modal" data-target="#addExistingEmp" depName="{{ $department->name }}" depId="{{ $department->id }}"><i class="fa fa-plus"></i></button>
                                  </td>
                               </tr>
 

@@ -8,7 +8,6 @@
     --kv-page: #f3f6fa;
     --kv-green: #009d79;
     --kv-gold: #ffab00;
-    --app-font-scale: 1;
 }
 
 html,
@@ -20,7 +19,7 @@ body {
     color: var(--kv-ink);
     background: var(--kv-page);
     font-family: 'Open Sans', Arial, sans-serif;
-    font-size: 16px;
+    font-size: var(--kv-text-body, 16px);
     line-height: 1.5;
 }
 
@@ -81,18 +80,18 @@ body>header.kv-topbar {
 }
 
 .kv-brand-copy strong {
-    font-size: 15px;
+    font-size: var(--kv-text-body, 15px);
     letter-spacing: .2px;
 }
 
 .kv-brand-copy strong small {
     color: var(--kv-gold);
-    font-size: 10px;
+    font-size: var(--kv-text-caption, 10px);
 }
 
 .kv-brand-copy>span {
     color: #9eacc0;
-    font-size: 10px;
+    font-size: var(--kv-text-caption, 10px);
     margin-top: 2px;
 }
 
@@ -111,17 +110,17 @@ body>header.kv-topbar {
     border-radius: 7px;
     background: rgba(255, 255, 255, .055);
     color: #aab8ca;
-    font-size: 12px;
+    font-size: var(--kv-text-caption, 12px);
 }
 
 .kv-location i {
     color: var(--kv-gold);
-    font-size: 13px;
+    font-size: var(--kv-text-body, 13px);
 }
 
 .kv-location strong {
     color: #fff;
-    font-size: 13px;
+    font-size: var(--kv-text-body, 13px);
 }
 
 .kv-location-select {
@@ -131,7 +130,7 @@ body>header.kv-topbar {
     outline: 0;
     color: #fff;
     background: transparent;
-    font-size: 11px;
+    font-size: var(--kv-text-caption, 11px);
     font-weight: 700;
 }
 
@@ -151,7 +150,7 @@ body>header.kv-topbar {
     height: 30px;
     border-radius: 50%;
     position: relative;
-    font-size: 16px;
+    font-size: var(--kv-text-body, 16px);
 }
 
 .kv-notification-count {
@@ -164,7 +163,7 @@ body>header.kv-topbar {
     padding: 0 4px;
     color: #fff;
     background: #ec5a63;
-    font-size: 10px;
+    font-size: var(--kv-text-caption, 10px);
     line-height: 17px;
 }
 
@@ -185,12 +184,12 @@ body>header.kv-topbar {
 }
 
 .kv-user-button strong {
-    font-size: 11px;
+    font-size: var(--kv-text-caption, 11px);
 }
 
 .kv-user-button small {
     color: var(--kv-gold);
-    font-size: 8px;
+    font-size: var(--kv-text-caption, 8px);
 }
 
 .kv-avatar {
@@ -206,7 +205,7 @@ body>header.kv-topbar {
 
 .kv-caret {
     color: #aab8ca;
-    font-size: 10px;
+    font-size: var(--kv-text-caption, 10px);
 }
 
 .kv-topbar .dropdown-menu {
@@ -251,7 +250,7 @@ body>header.kv-topbar {
     padding: 8px 9px;
     border-radius: 12px;
     color: #41536b;
-    font-size: 12px;
+    font-size: var(--kv-text-caption, 12px);
     font-weight: 600;
     white-space: nowrap;
     transition: background .15s ease, color .15s ease;
@@ -259,7 +258,7 @@ body>header.kv-topbar {
 
 .kv-tab i {
     color: #3d77db;
-    font-size: 14px;
+    font-size: var(--kv-text-body, 14px);
 }
 
 .kv-tab:hover {
@@ -298,7 +297,7 @@ body>header.kv-topbar {
 
 .kv-settings-caret {
     margin-left: 1px;
-    font-size: 9px !important;
+    font-size: var(--kv-text-caption, 9px) !important;
 }
 
 .kv-settings-menu {
@@ -318,7 +317,7 @@ body>header.kv-topbar {
     padding: 9px 12px;
     border-radius: 6px;
     color: #3c5069;
-    font-size: 12px;
+    font-size: var(--kv-text-caption, 12px);
 }
 
 .kv-settings-menu>li>a>i {
@@ -336,7 +335,7 @@ body>header.kv-topbar {
 .kv-settings-menu>li.kv-settings-heading {
     padding: 10px 12px 5px;
     color: #8593a3;
-    font-size: 9px;
+    font-size: var(--kv-text-caption, 9px);
     font-weight: 700;
     letter-spacing: .8px;
     text-transform: uppercase;
@@ -372,7 +371,7 @@ h3.heading {
 }
 
 h3.heading {
-    font-size: 22px;
+    font-size: calc((22px + var(--kv-text-growth, 0px)) * var(--app-font-scale, 1));
     font-weight: 700;
 }
 
@@ -434,7 +433,7 @@ table.table>thead>tr>th {
     border-bottom: 1px solid var(--kv-line);
     background: #f3f6fa;
     color: #314761;
-    font-size: 11px;
+    font-size: var(--kv-text-caption, 11px);
     font-weight: 700;
     text-transform: uppercase;
 }
@@ -459,7 +458,7 @@ textarea.form-control {
     color: #263d59;
     background-color: #fff;
     box-shadow: none;
-    font-size: 11px;
+    font-size: var(--kv-text-caption, 11px);
 }
 
 textarea.form-control {
@@ -475,7 +474,7 @@ textarea.form-control {
 label {
     margin-bottom: 5px;
     color: #475c75;
-    font-size: 12px;
+    font-size: var(--kv-text-caption, 12px);
 }
 
 .v-btn,
@@ -539,7 +538,7 @@ label {
 
 .kv-eyebrow {
     color: #168a79;
-    font-size: 10px;
+    font-size: var(--kv-text-caption, 10px);
     font-weight: 800;
     letter-spacing: 1.4px;
 }
@@ -547,7 +546,7 @@ label {
 .kv-dashboard-heading h1 {
     margin: 3px 0 5px;
     color: var(--kv-navy);
-    font-size: 27px;
+    font-size: calc((27px + var(--kv-text-growth, 0px)) * var(--app-font-scale, 1));
     font-weight: 750;
 }
 
@@ -555,7 +554,7 @@ label {
 .kv-section-heading p {
     margin: 0;
     color: var(--kv-muted);
-    font-size: 13px;
+    font-size: var(--kv-text-body, 13px);
 }
 
 .kv-location-form {
@@ -588,7 +587,7 @@ label {
     border-radius: 20px;
     color: #087e68;
     background: #effaf6;
-    font-size: 12px;
+    font-size: var(--kv-text-caption, 12px);
     font-weight: 700;
 }
 
@@ -603,7 +602,7 @@ label {
 .kv-section-heading h2 {
     margin: 0 0 4px;
     color: var(--kv-navy);
-    font-size: 18px;
+    font-size: calc((18px + var(--kv-text-growth, 0px)) * var(--app-font-scale, 1));
     font-weight: 700;
 }
 
@@ -645,7 +644,7 @@ label {
     border-radius: 12px;
     color: #2874d0;
     background: #eaf3ff;
-    font-size: 18px;
+    font-size: calc((18px + var(--kv-text-growth, 0px)) * var(--app-font-scale, 1));
 }
 
 .kv-module-card:nth-child(4n+2) .kv-module-icon {
@@ -673,13 +672,13 @@ label {
 
 .kv-module-copy strong {
     color: #243b57;
-    font-size: 13px;
+    font-size: var(--kv-text-body, 13px);
     line-height: 1.35;
 }
 
 .kv-module-copy small {
     color: #8090a3;
-    font-size: 11px;
+    font-size: var(--kv-text-caption, 11px);
 }
 
 .kv-module-copy small i {
@@ -727,7 +726,7 @@ label {
     border-radius: 12px;
     color: #6be0bd;
     background: rgba(0, 157, 121, .22);
-    font-size: 21px;
+    font-size: calc((21px + var(--kv-text-growth, 0px)) * var(--app-font-scale, 1));
 }
 
 .kv-page-hero .kv-hero-title>span {
@@ -735,13 +734,13 @@ label {
     flex-direction: column;
     gap: 4px;
     color: #fff;
-    font-size: 20px;
+    font-size: calc((20px + var(--kv-text-growth, 0px)) * var(--app-font-scale, 1));
 }
 
 .kv-page-hero .kv-hero-title small {
     max-width: 620px;
     color: #b7d2d3;
-    font-size: 12px;
+    font-size: var(--kv-text-caption, 12px);
     font-weight: 400;
 }
 
@@ -751,7 +750,7 @@ label {
     border-radius: 8px;
     color: #17263b !important;
     background: var(--kv-gold) !important;
-    font-size: 12px;
+    font-size: var(--kv-text-caption, 12px);
     font-weight: 700;
     text-transform: none;
 }
@@ -813,14 +812,14 @@ label {
     border-radius: 11px;
     color: #fff;
     background: var(--kv-navy);
-    font-size: 13px;
+    font-size: var(--kv-text-body, 13px);
     font-weight: 800;
 }
 
 .kv-store-identity h1 {
     margin: 0;
     color: var(--kv-navy);
-    font-size: 17px;
+    font-size: calc((17px + var(--kv-text-growth, 0px)) * var(--app-font-scale, 1));
     font-weight: 750;
 }
 
@@ -831,14 +830,14 @@ label {
     border-radius: 4px;
     color: #775800;
     background: #fff4ce;
-    font-size: 9px;
+    font-size: var(--kv-text-caption, 9px);
     font-weight: 700;
 }
 
 .kv-store-identity p {
     margin: 4px 0 0;
     color: #718198;
-    font-size: 10px;
+    font-size: var(--kv-text-caption, 10px);
 }
 
 .kv-store-identity p span {
@@ -862,7 +861,7 @@ label {
     border-radius: 6px;
     color: #687a8f;
     background: #fafbfd;
-    font-size: 10px;
+    font-size: var(--kv-text-caption, 10px);
     white-space: nowrap;
 }
 
@@ -880,7 +879,7 @@ label {
 
 .kv-period-date {
     color: #fff;
-    font-size: 11px;
+    font-size: var(--kv-text-caption, 11px);
     white-space: nowrap;
 }
 
@@ -894,12 +893,12 @@ label {
     width: 135px;
     min-height: 30px;
     padding: 4px 7px;
-    font-size: 10px;
+    font-size: var(--kv-text-caption, 10px);
 }
 
 .kv-dashboard-location-form .v-btn {
     padding: 7px 9px;
-    font-size: 9px;
+    font-size: var(--kv-text-caption, 9px);
 }
 
 .kv-kpi-grid {
@@ -981,7 +980,7 @@ label {
     justify-content: space-between;
     gap: 8px;
     color: #506780;
-    font-size: 9px;
+    font-size: var(--kv-text-caption, 9px);
     font-weight: 800;
     letter-spacing: .3px;
     text-transform: uppercase;
@@ -996,7 +995,7 @@ label {
     border-radius: 8px;
     color: #fff;
     background: #00a47e;
-    font-size: 12px;
+    font-size: var(--kv-text-caption, 12px);
 }
 
 .kv-kpi-labor .kv-kpi-top i {
@@ -1017,14 +1016,14 @@ label {
     margin: 5px 0 1px;
     color: #142a45;
     font-family: 'Open Sans', Arial, sans-serif;
-    font-size: 21px;
+    font-size: calc((21px + var(--kv-text-growth, 0px)) * var(--app-font-scale, 1));
     line-height: 1.2;
     letter-spacing: .2px;
 }
 
 .kv-kpi-card>small {
     color: #75879d;
-    font-size: 9px;
+    font-size: var(--kv-text-caption, 9px);
 }
 
 .kv-kpi-sales>small {
@@ -1070,20 +1069,20 @@ label {
 .kv-panel-heading h2 {
     margin: 0;
     color: #1c3451;
-    font-size: 12px;
+    font-size: var(--kv-text-caption, 12px);
     font-weight: 750;
 }
 
 .kv-panel-heading p {
     margin: 3px 0 0;
     color: #8a99aa;
-    font-size: 9px;
+    font-size: var(--kv-text-caption, 9px);
 }
 
 .kv-panel-heading>a,
 .kv-panel-link {
     color: #d17525;
-    font-size: 9px;
+    font-size: var(--kv-text-caption, 9px);
     font-weight: 700;
     white-space: nowrap;
 }
@@ -1093,7 +1092,7 @@ label {
     border-radius: 4px;
     color: #fff;
     background: var(--kv-navy);
-    font-size: 8px;
+    font-size: var(--kv-text-caption, 8px);
 }
 
 .kv-bar-chart {
@@ -1120,7 +1119,7 @@ label {
 .kv-bar-value {
     min-height: 12px;
     color: #75879d;
-    font-size: 8px;
+    font-size: var(--kv-text-caption, 8px);
 }
 
 .kv-bar-track {
@@ -1141,7 +1140,7 @@ label {
 .kv-bar-column small {
     padding: 5px 0;
     color: #718198;
-    font-size: 8px;
+    font-size: var(--kv-text-caption, 8px);
 }
 
 .kv-chart-foot {
@@ -1151,7 +1150,7 @@ label {
     gap: 8px;
     padding-top: 9px;
     color: #718198;
-    font-size: 9px;
+    font-size: var(--kv-text-caption, 9px);
 }
 
 .kv-chart-foot strong {
@@ -1163,7 +1162,7 @@ label {
     border-radius: 9px;
     color: #078968;
     background: #e7f8f1;
-    font-size: 8px;
+    font-size: var(--kv-text-caption, 8px);
 }
 
 .kv-category-list {
@@ -1180,12 +1179,12 @@ label {
     gap: 8px;
     margin-bottom: 5px;
     color: #5e7187;
-    font-size: 9px;
+    font-size: var(--kv-text-caption, 9px);
 }
 
 .kv-category-row strong {
     color: #253d58;
-    font-size: 9px;
+    font-size: var(--kv-text-caption, 9px);
 }
 
 .kv-category-track {
@@ -1260,7 +1259,7 @@ label {
 .kv-payroll-column small {
     padding: 5px 0;
     color: #718198;
-    font-size: 8px;
+    font-size: var(--kv-text-caption, 8px);
 }
 
 .kv-panel-link {
@@ -1277,13 +1276,13 @@ label {
     gap: 8px;
     min-height: 130px;
     color: #8a99aa;
-    font-size: 10px;
+    font-size: var(--kv-text-caption, 10px);
     text-align: center;
 }
 
 .kv-empty-chart i {
     color: #a9b7c6;
-    font-size: 17px;
+    font-size: calc((17px + var(--kv-text-growth, 0px)) * var(--app-font-scale, 1));
 }
 
 .kv-operations-heading {
@@ -1297,19 +1296,19 @@ label {
 .kv-operations-heading h2 {
     margin: 0 0 3px;
     color: #1e3754;
-    font-size: 14px;
+    font-size: var(--kv-text-body, 14px);
     font-weight: 750;
 }
 
 .kv-operations-heading p {
     margin: 0;
     color: #8291a2;
-    font-size: 9px;
+    font-size: var(--kv-text-caption, 9px);
 }
 
 .kv-operations-heading .v-btn {
     padding: 7px 10px;
-    font-size: 9px;
+    font-size: var(--kv-text-caption, 9px);
 }
 
 .kv-dashboard .kv-module-grid {
@@ -1331,7 +1330,7 @@ label {
     width: 29px;
     height: 29px;
     border-radius: 8px;
-    font-size: 12px;
+    font-size: var(--kv-text-caption, 12px);
 }
 
 .kv-dashboard .kv-module-copy {
@@ -1340,13 +1339,13 @@ label {
 
 .kv-dashboard .kv-module-copy strong {
     min-height: 28px;
-    font-size: 10px;
+    font-size: var(--kv-text-caption, 10px);
 }
 
 .kv-dashboard .kv-module-copy small {
     padding-top: 6px;
     border-top: 1px solid #edf1f5;
-    font-size: 8px;
+    font-size: var(--kv-text-caption, 8px);
 }
 
 .kv-dashboard-lower-grid {
@@ -1382,7 +1381,7 @@ label {
 
 .kv-recent-id {
     color: #347ac7;
-    font-size: 8px;
+    font-size: var(--kv-text-caption, 8px);
     font-weight: 700;
 }
 
@@ -1398,7 +1397,7 @@ label {
 .kv-recent-meta strong {
     overflow: hidden;
     color: #2a405b;
-    font-size: 9px;
+    font-size: var(--kv-text-caption, 9px);
     text-overflow: ellipsis;
     white-space: nowrap;
 }
@@ -1407,7 +1406,7 @@ label {
 .kv-recent-meta small {
     overflow: hidden;
     color: #8593a3;
-    font-size: 8px;
+    font-size: var(--kv-text-caption, 8px);
     text-overflow: ellipsis;
     white-space: nowrap;
 }
@@ -1419,7 +1418,7 @@ label {
 
 .kv-recent-meta>strong {
     color: #05856b;
-    font-size: 10px;
+    font-size: var(--kv-text-caption, 10px);
 }
 
 .kv-status-pill {
@@ -1429,7 +1428,7 @@ label {
     border-radius: 9px;
     color: #a26614;
     background: #fff4de;
-    font-size: 7px;
+    font-size: var(--kv-text-caption, 7px);
     font-weight: 600;
     text-overflow: ellipsis;
     white-space: nowrap;
@@ -1443,7 +1442,7 @@ label {
     padding: 10px 0;
     border-top: 1px solid var(--kv-line);
     color: #8090a3;
-    font-size: 8px;
+    font-size: var(--kv-text-caption, 8px);
 }
 
 @media (max-width: 767px) {
@@ -1458,7 +1457,7 @@ label {
     }
 
     .kv-brand-copy strong {
-        font-size: 13px;
+        font-size: var(--kv-text-body, 13px);
     }
 
     .kv-brand-copy>span {
@@ -1468,7 +1467,7 @@ label {
     .kv-brand-mark {
         width: 25px;
         height: 25px;
-        font-size: 15px;
+        font-size: var(--kv-text-body, 15px);
     }
 
     .kv-topbar-right {
@@ -1504,7 +1503,7 @@ label {
 
     .kv-tab {
         padding: 9px 12px;
-        font-size: 12px;
+        font-size: var(--kv-text-caption, 12px);
     }
 
     .main-content {
@@ -1516,7 +1515,7 @@ label {
     }
 
     .page-heading h3.heading {
-        font-size: 19px;
+        font-size: calc((19px + var(--kv-text-growth, 0px)) * var(--app-font-scale, 1));
     }
 
     .kv-dashboard-heading {
@@ -1527,7 +1526,7 @@ label {
     }
 
     .kv-dashboard-heading h1 {
-        font-size: 23px;
+        font-size: calc((23px + var(--kv-text-growth, 0px)) * var(--app-font-scale, 1));
     }
 
     .kv-location-form {
@@ -1568,7 +1567,7 @@ label {
     }
 
     .kv-page-hero .kv-hero-title>span {
-        font-size: 18px;
+        font-size: calc((18px + var(--kv-text-growth, 0px)) * var(--app-font-scale, 1));
     }
 
     .kv-dashboard-context {
@@ -1648,12 +1647,12 @@ label {
 
 .kv-vendor-form-page .kv-vendor-section-title strong {
     color: #193655;
-    font-size: 14px;
+    font-size: var(--kv-text-body, 14px);
 }
 
 .kv-vendor-form-page .kv-vendor-section-title span {
     color: #71839a;
-    font-size: 11px;
+    font-size: var(--kv-text-caption, 11px);
 }
 
 .kv-vendor-form-page .kv-vendor-fields>div:not(.kv-vendor-section-title) {
@@ -1680,7 +1679,7 @@ label {
     display: block;
     margin-bottom: 5px;
     color: #526780;
-    font-size: 11px;
+    font-size: var(--kv-text-caption, 11px);
     font-weight: 700;
 }
 
@@ -1689,7 +1688,7 @@ label {
     border: 1px solid #d1dce9;
     border-radius: 6px;
     box-shadow: none;
-    font-size: 12px;
+    font-size: var(--kv-text-caption, 12px);
 }
 
 .kv-vendor-form-page .kv-vendor-form textarea.form-control {
@@ -1710,7 +1709,7 @@ label {
     border-radius: 7px;
     color: #17263b;
     background: #f2bd3b;
-    font-size: 12px;
+    font-size: var(--kv-text-caption, 12px);
     font-weight: 700;
 }
 
@@ -1812,7 +1811,7 @@ label {
 
     .kv-location-select {
         max-width: 104px;
-        font-size: 10px;
+        font-size: var(--kv-text-caption, 10px);
     }
 
     .kv-topbar-right {
@@ -1842,11 +1841,11 @@ label {
     }
 
     .kv-kpi-top {
-        font-size: 8px;
+        font-size: var(--kv-text-caption, 8px);
     }
 
     .kv-kpi-card>strong {
-        font-size: 18px;
+        font-size: calc((18px + var(--kv-text-growth, 0px)) * var(--app-font-scale, 1));
     }
 
     .kv-dashboard .kv-module-grid {
@@ -1935,7 +1934,7 @@ label {
 
 .kv-dashboard-context .kv-store-identity h1 {
     color: #fff;
-    font-size: 20px;
+    font-size: calc((20px + var(--kv-text-growth, 0px)) * var(--app-font-scale, 1));
     line-height: 1.25;
 }
 
@@ -1946,7 +1945,7 @@ label {
 
 .kv-dashboard-context .kv-store-identity p {
     color: #e5f0ff;
-    font-size: 10px;
+    font-size: var(--kv-text-caption, 10px);
 }
 
 .kv-dashboard-context .kv-period-date {
@@ -1978,7 +1977,7 @@ label {
     border-radius: 12px;
     color: #07815f;
     background: #e3f8ef;
-    font-size: 8px;
+    font-size: var(--kv-text-caption, 8px);
     font-weight: 700;
     vertical-align: middle;
 }
@@ -2017,17 +2016,17 @@ label {
 .kv-page-hero .kv-hero-title>i {
     width: 35px;
     height: 35px;
-    font-size: 18px;
+    font-size: calc((18px + var(--kv-text-growth, 0px)) * var(--app-font-scale, 1));
 }
 
 .kv-page-hero .kv-hero-title>span {
     gap: 2px;
-    font-size: 18px;
+    font-size: calc((18px + var(--kv-text-growth, 0px)) * var(--app-font-scale, 1));
     line-height: 1.25;
 }
 
 .kv-page-hero .kv-hero-title small {
-    font-size: 11px;
+    font-size: var(--kv-text-caption, 11px);
     line-height: 1.4;
 }
 
@@ -2157,7 +2156,7 @@ label {
     margin: 0;
     padding: 0;
     color: #fff;
-    font-size: 12px;
+    font-size: var(--kv-text-caption, 12px);
 }
 
 #vendorSelForm .kv-claims-filter .form-group>.col-sm-3 {
@@ -2214,7 +2213,7 @@ label {
 }
 
 .fs-fw {
-    font-size: 10px;
+    font-size: var(--kv-text-caption, 10px);
     font-weight: 700;
 }
 
@@ -2229,7 +2228,7 @@ label {
     border: 1px solid #dce5ef;
     border-collapse: separate;
     border-spacing: 0;
-    font-size: 12px;
+    font-size: var(--kv-text-caption, 12px);
 }
 
 .main-content .widget:not(.kv-claim-form) table.table>thead>tr>th,
@@ -2239,7 +2238,7 @@ label {
     border-bottom: 1px solid #dce5ef;
     color: #29415e;
     background: #f0f4f9;
-    font-size: 10px;
+    font-size: var(--kv-text-caption, 10px);
     font-weight: 700;
     line-height: 1.25;
     vertical-align: middle;
@@ -2251,7 +2250,7 @@ label {
     border-right: 1px solid #e8edf4;
     border-bottom: 1px solid #e8edf4;
     color: #324a66;
-    font-size: 11px;
+    font-size: var(--kv-text-caption, 11px);
     line-height: 1.35;
     vertical-align: middle;
 }
@@ -2261,7 +2260,7 @@ label {
     border-right: 1px solid #e8edf4;
     border-bottom: 1px solid #e8edf4;
     color: #324a66;
-    font-size: 9px;
+    font-size: var(--kv-text-caption, 9px);
     line-height: 1.35;
     vertical-align: middle;
 }
@@ -2289,7 +2288,7 @@ label {
 }
 
 .main-content .widget:not(.kv-claim-form) .dataTables_wrapper {
-    font-size: 11px;
+    font-size: var(--kv-text-caption, 11px);
 }
 
 .main-content .widget:not(.kv-claim-form) .dataTables_wrapper .dataTables_length,
@@ -2297,7 +2296,7 @@ label {
 .main-content .widget:not(.kv-claim-form) .dataTables_wrapper .dataTables_info,
 .main-content .widget:not(.kv-claim-form) .dataTables_wrapper .dataTables_paginate {
     padding: 8px 0;
-    font-size: 11px;
+    font-size: var(--kv-text-caption, 11px);
 }
 
 .kv-claim-form-page .page-heading {
@@ -2342,7 +2341,7 @@ label {
     border-radius: 7px;
     color: #fff;
     background: rgba(255, 255, 255, .1);
-    font-size: 12px;
+    font-size: var(--kv-text-caption, 12px);
     text-transform: none;
 }
 
@@ -2447,7 +2446,7 @@ label {
     align-items: center;
     gap: 8px;
     color: #102c4b;
-    font-size: 14px;
+    font-size: var(--kv-text-body, 14px);
     font-weight: 750;
 }
 
@@ -2462,7 +2461,7 @@ label {
 
 .kv-claim-form-page .kv-claim-section-heading small {
     color: #78899e;
-    font-size: 11px;
+    font-size: var(--kv-text-caption, 11px);
     font-weight: 400;
 }
 
@@ -2495,7 +2494,7 @@ label {
 .kv-claim-form-page .kv-claim-form .kv-claim-terms p {
     margin: 0;
     color: #556a82;
-    font-size: 12px !important;
+    font-size: var(--kv-text-caption, 12px) !important;
     line-height: 1.6;
 }
 
@@ -2507,7 +2506,7 @@ label {
     display: block;
     margin: 0 0 5px;
     color: #526780;
-    font-size: 11px;
+    font-size: var(--kv-text-caption, 11px);
     font-weight: 600;
 }
 
@@ -2521,7 +2520,7 @@ label {
     color: #1d3552;
     background: #fff;
     box-shadow: none;
-    font-size: 12px;
+    font-size: var(--kv-text-caption, 12px);
 }
 
 .kv-claim-form-page .kv-claim-form textarea.form-control {
@@ -2569,7 +2568,7 @@ label {
 .kv-claim-form-page .kv-claim-form .kv-claim-choice-grid .radio-inline {
     min-width: 0;
     padding-right: 0;
-    font-size: 10px;
+    font-size: var(--kv-text-caption, 10px);
     white-space: nowrap;
 }
 
@@ -2587,7 +2586,7 @@ label {
     min-height: 30px;
     padding: 5px 10px 5px 0;
     color: #405773;
-    font-size: 11px;
+    font-size: var(--kv-text-caption, 11px);
     white-space: nowrap;
 }
 
@@ -2626,7 +2625,7 @@ label {
 .kv-claim-form-page .kv-claim-form .describe-garments h4 {
     margin: 0 0 7px;
     color: #193655;
-    font-size: 14px;
+    font-size: var(--kv-text-body, 14px);
     font-weight: 700;
 }
 
@@ -2656,7 +2655,7 @@ label {
     border-bottom: 1px solid #dce5ef;
     color: #29415e;
     background: #eef3f8;
-    font-size: 10px;
+    font-size: var(--kv-text-caption, 10px);
     line-height: 1.3;
     white-space: nowrap;
 }
@@ -2739,7 +2738,7 @@ label {
     gap: 8px;
     margin: 0 0 13px;
     color: #193655;
-    font-size: 13px;
+    font-size: var(--kv-text-body, 13px);
 }
 
 .kv-claim-form-page .kv-claim-form .office-use-section h5>i {
@@ -2751,13 +2750,13 @@ label {
     border-radius: 5px;
     color: #f5c548;
     background: #17385c;
-    font-size: 11px;
+    font-size: var(--kv-text-caption, 11px);
 }
 
 .kv-claim-form-page .kv-claim-form .office-use-section .radio-inline {
     min-height: 25px;
     padding: 3px 6px 3px 0;
-    font-size: 10px;
+    font-size: var(--kv-text-caption, 10px);
     white-space: nowrap;
 }
 
@@ -2835,13 +2834,13 @@ label {
     min-height: 26px;
     padding: 4px 10px;
     border-radius: 5px;
-    font-size: 10px;
+    font-size: var(--kv-text-caption, 10px);
 }
 
 .kv-claim-form-page .kv-claim-page-title {
     grid-column: 2;
     color: #fff;
-    font-size: 16px;
+    font-size: var(--kv-text-body, 16px);
     font-weight: 800;
     text-align: center;
 }
@@ -2857,7 +2856,7 @@ label {
     min-height: 26px;
     padding: 4px 10px;
     border-radius: 5px;
-    font-size: 10px;
+    font-size: var(--kv-text-caption, 10px);
 }
 
 .kv-claim-form-page .kv-claim-form .main-detail {
@@ -2876,7 +2875,7 @@ label {
 
 .kv-claim-form-page .kv-claim-section-heading span {
     color: #fff;
-    font-size: 12px;
+    font-size: var(--kv-text-caption, 12px);
 }
 
 .kv-claim-form-page .kv-claim-section-heading span:before {
@@ -2923,7 +2922,7 @@ label {
 .kv-claim-form-page .kv-claim-form label:not(.radio-inline) {
     margin-bottom: 2px;
     color: #17385c;
-    font-size: 11px;
+    font-size: var(--kv-text-caption, 11px);
 }
 
 .kv-claim-form-page .kv-claim-form .form-control {
@@ -2932,7 +2931,7 @@ label {
     padding: 4px 7px;
     border-radius: 4px;
     color: #17385c;
-    font-size: 10px;
+    font-size: var(--kv-text-caption, 10px);
 }
 
 .kv-claim-form-page .kv-claim-form textarea.form-control {
@@ -2959,7 +2958,7 @@ label {
 .kv-claim-form-page .kv-claim-form .describe-garments h4 {
     margin: 0;
     color: #fff;
-    font-size: 11px;
+    font-size: var(--kv-text-caption, 11px);
 }
 
 .kv-claim-form-page .kv-claim-form .describe-garments .kv-claim-inline-total {
@@ -2972,7 +2971,7 @@ label {
 .kv-claim-form-page .kv-claim-form .kv-claim-inline-total>label {
     margin: 0;
     color: #fff;
-    font-size: 10px;
+    font-size: var(--kv-text-caption, 10px);
 }
 
 .kv-claim-form-page .kv-claim-form .kv-claim-inline-total-value {
@@ -2980,7 +2979,7 @@ label {
     align-items: center;
     gap: 2px;
     color: #fff;
-    font-size: 9px;
+    font-size: var(--kv-text-caption, 9px);
 }
 
 .kv-claim-form-page .kv-claim-form .kv-claim-inline-total #total_desc {
@@ -3000,14 +2999,14 @@ label {
     padding: 2px 4px;
     color: #a94442;
     background: #fff;
-    font-size: 8px;
+    font-size: var(--kv-text-caption, 8px);
 }
 
 .kv-claim-form-page .kv-claim-form .describe-garments .add_decription {
     min-height: 23px;
     padding: 3px 8px;
     border-radius: 4px;
-    font-size: 9px;
+    font-size: var(--kv-text-caption, 9px);
 }
 
 .kv-claim-form-page .kv-claim-form #search_table {
@@ -3018,7 +3017,7 @@ label {
 .kv-claim-form-page .kv-claim-form #search_table thead th {
     padding: 5px 4px;
     color: #17385c;
-    font-size: 8px;
+    font-size: var(--kv-text-caption, 8px);
 }
 
 .kv-claim-form-page .kv-claim-form #search_table thead th:nth-child(1) {
@@ -3058,7 +3057,7 @@ label {
     height: 24px;
     padding: 3px 5px;
     color: #17385c;
-    font-size: 9px;
+    font-size: var(--kv-text-caption, 9px);
 }
 
 .kv-claim-form-page .kv-claim-form #search_table .v-btn {
@@ -3083,7 +3082,7 @@ label {
 
 .kv-claim-form-page .kv-claim-form .kv-claim-terms p {
     color: #17385c;
-    font-size: 9px !important;
+    font-size: var(--kv-text-caption, 9px) !important;
     line-height: 1.4;
 }
 
@@ -3106,7 +3105,7 @@ label {
     border-radius: 4px 4px 0 0;
     color: #fff;
     background: linear-gradient(100deg, #0c2b50, #174a7d);
-    font-size: 11px;
+    font-size: var(--kv-text-caption, 11px);
 }
 
 .kv-claim-form-page .kv-claim-form .office-use-section h5>i {
@@ -3123,7 +3122,7 @@ label {
 .kv-claim-form-page .kv-claim-form .add-btn {
     min-height: 29px;
     padding: 4px 13px;
-    font-size: 10px;
+    font-size: var(--kv-text-caption, 10px);
 }
 
 @media print {
@@ -3141,7 +3140,7 @@ label {
 
 .kv-claim-form-page .kv-claim-form .kv-approved-amount-meta {
     color: #526780;
-    font-size: 11px;
+    font-size: var(--kv-text-caption, 11px);
 }
 
 .kv-claim-form-page .kv-claim-form #total_desc {
@@ -3222,7 +3221,7 @@ body .main-content .kv-page-hero.kv-claims-hero h3.heading>a.v-btn.kv-claim-prim
     border-radius: 6px;
     color: #07529b !important;
     background: transparent !important;
-    font-size: 13px;
+    font-size: var(--kv-text-body, 13px);
     text-decoration: none;
 }
 
@@ -3249,7 +3248,7 @@ body .main-content .kv-page-hero.kv-claims-hero h3.heading>a.v-btn.kv-claim-prim
     }
 
     .kv-page-hero .kv-hero-title>span {
-        font-size: 16px;
+        font-size: var(--kv-text-body, 16px);
     }
 
     .kv-reports-hero h3.heading {
@@ -3452,14 +3451,14 @@ body .main-content .kv-page-hero.kv-claims-hero h3.heading>a.v-btn.kv-claim-prim
 
 .kv-login-brand-mark b {
     color: #0e3767;
-    font-size: 14px;
+    font-size: var(--kv-text-body, 14px);
     transform: rotate(-45deg);
 }
 
 .kv-login-brand-name {
     position: relative;
     color: #fff;
-    font-size: 17px;
+    font-size: calc((17px + var(--kv-text-growth, 0px)) * var(--app-font-scale, 1));
     font-weight: 800;
     letter-spacing: 1px;
     white-space: nowrap;
@@ -3468,7 +3467,7 @@ body .main-content .kv-page-hero.kv-claims-hero h3.heading>a.v-btn.kv-claim-prim
 .kv-login-brand-name small {
     margin-left: 4px;
     color: #f4bc16;
-    font-size: 9px;
+    font-size: var(--kv-text-caption, 9px);
     letter-spacing: 1px;
 }
 
@@ -3489,7 +3488,7 @@ body .main-content .kv-page-hero.kv-claims-hero h3.heading>a.v-btn.kv-claim-prim
 .kv-login-story-copy h1 {
     margin: 0 0 8px;
     color: #fff;
-    font-size: 29px;
+    font-size: calc((29px + var(--kv-text-growth, 0px)) * var(--app-font-scale, 1));
     font-weight: 750;
     letter-spacing: -.5px;
 }
@@ -3497,7 +3496,7 @@ body .main-content .kv-page-hero.kv-claims-hero h3.heading>a.v-btn.kv-claim-prim
 .kv-login-story-copy>p {
     margin: 0;
     color: #d4e1f0;
-    font-size: 14px;
+    font-size: var(--kv-text-body, 14px);
     line-height: 1.6;
 }
 
@@ -3515,7 +3514,7 @@ body .main-content .kv-page-hero.kv-claims-hero h3.heading>a.v-btn.kv-claim-prim
     align-items: center;
     gap: 11px;
     color: #e5edf7;
-    font-size: 12px;
+    font-size: var(--kv-text-caption, 12px);
 }
 
 .kv-login-features li i {
@@ -3528,7 +3527,7 @@ body .main-content .kv-page-hero.kv-claims-hero h3.heading>a.v-btn.kv-claim-prim
     border-radius: 50%;
     color: #fff;
     background: rgba(15, 72, 129, .48);
-    font-size: 12px;
+    font-size: var(--kv-text-caption, 12px);
 }
 
 .kv-login-laptop {
@@ -3559,7 +3558,7 @@ body .main-content .kv-page-hero.kv-claims-hero h3.heading>a.v-btn.kv-claim-prim
     height: 20px;
     padding: 0 5px;
     color: #174274;
-    font-size: 7px;
+    font-size: var(--kv-text-caption, 7px);
     font-weight: 800;
 }
 
@@ -3646,7 +3645,7 @@ body .main-content .kv-page-hero.kv-claims-hero h3.heading>a.v-btn.kv-claim-prim
     margin: 0;
     color: #f1f5fb;
     font-family: Georgia, serif;
-    font-size: 16px;
+    font-size: var(--kv-text-body, 16px);
     font-style: italic;
     line-height: 1.2;
     transform: rotate(-8deg);
@@ -3728,7 +3727,7 @@ body .main-content .kv-page-hero.kv-claims-hero h3.heading>a.v-btn.kv-claim-prim
 .kv-login-panel-content h2 {
     margin: 0 0 3px;
     color: #102c54;
-    font-size: 33px;
+    font-size: calc((33px + var(--kv-text-growth, 0px)) * var(--app-font-scale, 1));
     font-weight: 750;
     letter-spacing: -.8px;
 }
@@ -3736,7 +3735,7 @@ body .main-content .kv-page-hero.kv-claims-hero h3.heading>a.v-btn.kv-claim-prim
 .kv-login-subtitle {
     margin: 0 0 27px;
     color: #6a83a5;
-    font-size: 16px;
+    font-size: var(--kv-text-body, 16px);
 }
 
 .kv-login-form .form-group {
@@ -3746,7 +3745,7 @@ body .main-content .kv-page-hero.kv-claims-hero h3.heading>a.v-btn.kv-claim-prim
 .kv-login-form label {
     margin-bottom: 7px;
     color: #19375f;
-    font-size: 12px;
+    font-size: var(--kv-text-caption, 12px);
     font-weight: 750;
 }
 
@@ -3756,7 +3755,7 @@ body .main-content .kv-page-hero.kv-claims-hero h3.heading>a.v-btn.kv-claim-prim
     border-color: #d3e0ef;
     border-radius: 9px;
     color: #183658;
-    font-size: 13px;
+    font-size: var(--kv-text-body, 13px);
 }
 
 .kv-login-input>i {
@@ -3769,7 +3768,7 @@ body .main-content .kv-page-hero.kv-claims-hero h3.heading>a.v-btn.kv-claim-prim
     padding: 5px;
     border-right: 1px solid #dbe5f0;
     color: #45678f;
-    font-size: 15px;
+    font-size: var(--kv-text-body, 15px);
     pointer-events: none;
     transform: translateY(-50%);
 }
@@ -3805,7 +3804,7 @@ body .main-content .kv-page-hero.kv-claims-hero h3.heading>a.v-btn.kv-claim-prim
 
 .kv-login-options>a {
     color: #2674d0;
-    font-size: 12px;
+    font-size: var(--kv-text-caption, 12px);
     font-weight: 600;
 }
 
@@ -3816,7 +3815,7 @@ body .main-content .kv-page-hero.kv-claims-hero h3.heading>a.v-btn.kv-claim-prim
 .kv-remember {
     margin: 0;
     color: #244569 !important;
-    font-size: 12px !important;
+    font-size: var(--kv-text-caption, 12px) !important;
     display: flex;
     justify-content: center;
     align-items: center;
@@ -3840,7 +3839,7 @@ body .main-content .kv-page-hero.kv-claims-hero h3.heading>a.v-btn.kv-claim-prim
     color: #fff;
     background: linear-gradient(100deg, #17477f, #123c70);
     box-shadow: 0 6px 16px rgba(21, 64, 115, .17);
-    font-size: 14px;
+    font-size: var(--kv-text-body, 14px);
     font-weight: 700;
 }
 
@@ -3851,11 +3850,11 @@ body .main-content .kv-page-hero.kv-claims-hero h3.heading>a.v-btn.kv-claim-prim
 }
 
 .kv-login-submit i {
-    font-size: 14px;
+    font-size: var(--kv-text-body, 14px);
 }
 
 .kv-login-errors {
-    font-size: 11px;
+    font-size: var(--kv-text-caption, 11px);
 }
 
 .kv-login-footer,
@@ -3870,7 +3869,7 @@ body .main-content .kv-page-hero.kv-claims-hero h3.heading>a.v-btn.kv-claim-prim
 
 .kv-location-label {
     color: #92a4bb;
-    font-size: 9px;
+    font-size: var(--kv-text-caption, 9px);
     font-weight: 700;
     letter-spacing: .45px;
     white-space: nowrap;
@@ -3904,13 +3903,13 @@ body .main-content .kv-page-hero.kv-claims-hero h3.heading>a.v-btn.kv-claim-prim
 
 .kv-location-table>thead>tr>th {
     padding: 11px 15px;
-    font-size: 9px;
+    font-size: var(--kv-text-caption, 9px);
     letter-spacing: .35px;
 }
 
 .kv-location-table>tbody>tr>td {
     padding: 10px 15px;
-    font-size: 11px;
+    font-size: var(--kv-text-caption, 11px);
 }
 
 .kv-location-rank {
@@ -3922,7 +3921,7 @@ body .main-content .kv-page-hero.kv-claims-hero h3.heading>a.v-btn.kv-claim-prim
     border-radius: 50%;
     color: #5d7088;
     background: #e8edf3;
-    font-size: 9px;
+    font-size: var(--kv-text-caption, 9px);
     font-weight: 700;
 }
 
@@ -3933,7 +3932,7 @@ body .main-content .kv-page-hero.kv-claims-hero h3.heading>a.v-btn.kv-claim-prim
     border-radius: 4px;
     color: #88640a;
     background: #fff8dd;
-    font-size: 9px;
+    font-size: var(--kv-text-caption, 9px);
     font-weight: 700;
 }
 
@@ -3943,7 +3942,7 @@ body .main-content .kv-page-hero.kv-claims-hero h3.heading>a.v-btn.kv-claim-prim
     border-radius: 5px;
     color: #915a00;
     background: #fffaf0;
-    font-size: 9px;
+    font-size: var(--kv-text-caption, 9px);
     font-weight: 700;
 }
 
@@ -3964,7 +3963,7 @@ body .main-content .kv-page-hero.kv-claims-hero h3.heading>a.v-btn.kv-claim-prim
     border-radius: 10px;
     color: #087d65;
     background: #e4f7f0;
-    font-size: 7px;
+    font-size: var(--kv-text-caption, 7px);
     font-weight: 800;
     vertical-align: middle;
 }
@@ -4091,7 +4090,7 @@ body .main-content .kv-page-hero.kv-claims-hero h3.heading>a.v-btn.kv-claim-prim
 .kv-weekly-ledger .page-heading h3.heading {
     margin: 0;
     color: #fff;
-    font-size: 19px;
+    font-size: calc((19px + var(--kv-text-growth, 0px)) * var(--app-font-scale, 1));
 }
 
 .kv-weekly-ledger .page-heading h3.heading span {
@@ -4133,7 +4132,7 @@ body .main-content .kv-page-hero.kv-claims-hero h3.heading>a.v-btn.kv-claim-prim
 }
 
 .kv-weekly-ledger>.container-fluid>.row:first-child .page-heading h3.heading {
-    font-size: 17px;
+    font-size: calc((17px + var(--kv-text-growth, 0px)) * var(--app-font-scale, 1));
     line-height: 1.45;
 }
 
@@ -4157,7 +4156,7 @@ body .main-content .kv-page-hero.kv-claims-hero h3.heading>a.v-btn.kv-claim-prim
     color: #fff;
     background: #1d5ff0;
     font-weight: 500;
-    font-size: 11px;
+    font-size: var(--kv-text-caption, 11px);
 }
 
 .kv-weekly-ledger>.container-fluid>.row:first-child .quick-info .v-btn,
@@ -4170,7 +4169,7 @@ body .main-content .kv-page-hero.kv-claims-hero h3.heading>a.v-btn.kv-claim-prim
     background-color: #f2bd3b !important;
     border-color: #f2bd3b !important;
     /* background: #1d5ff0; */
-    font-size: 13px;
+    font-size: var(--kv-text-body, 13px);
     font-weight: 700;
 
 }
@@ -4190,7 +4189,7 @@ body .main-content .kv-page-hero.kv-claims-hero h3.heading>a.v-btn.kv-claim-prim
 
 .kv-weekly-ledger .quick-info li {
     color: #f4c531;
-    font-size: 11px;
+    font-size: var(--kv-text-caption, 11px);
     font-weight: 700;
 }
 
@@ -4201,13 +4200,13 @@ body .main-content .kv-page-hero.kv-claims-hero h3.heading>a.v-btn.kv-claim-prim
     border-radius: 5px;
     color: #ffd347;
     background: rgba(255, 255, 255, .08);
-    font-size: 12px;
+    font-size: var(--kv-text-caption, 12px);
 }
 
 .kv-weekly-ledger .quick-info .form-control {
     min-height: 24px;
     color: #18314f;
-    font-size: 10px;
+    font-size: var(--kv-text-caption, 10px);
 }
 
 .kv-weekly-ledger .summary-bx {
@@ -4254,7 +4253,7 @@ body .main-content .kv-page-hero.kv-claims-hero h3.heading>a.v-btn.kv-claim-prim
     padding: 11px 12px !important;
     border: 0;
     color: inherit;
-    font-size: 10px;
+    font-size: var(--kv-text-caption, 10px);
     letter-spacing: .35px;
     text-transform: uppercase;
 }
@@ -4264,7 +4263,7 @@ body .main-content .kv-page-hero.kv-claims-hero h3.heading>a.v-btn.kv-claim-prim
     padding: 7px 12px !important;
     border-color: #edf1f6;
     color: #43566e;
-    font-size: 10px;
+    font-size: var(--kv-text-caption, 10px);
 }
 
 .kv-weekly-ledger .summary-bx .custom-table tfoot th {
@@ -4272,7 +4271,7 @@ body .main-content .kv-page-hero.kv-claims-hero h3.heading>a.v-btn.kv-claim-prim
     border-top: 1px solid #dce5ef;
     color: #163753;
     background: #e9f8f2;
-    font-size: 11px;
+    font-size: var(--kv-text-caption, 11px);
 }
 
 .kv-weekly-ledger .summary-bx>.widget-content>.row>[class*="col-"]:nth-child(2) thead {
@@ -4318,7 +4317,7 @@ body .main-content .kv-page-hero.kv-claims-hero h3.heading>a.v-btn.kv-claim-prim
     border-bottom: 1px solid #29405c;
     color: #ffc62e;
     background: #0b1f38;
-    font-size: 10px;
+    font-size: var(--kv-text-caption, 10px);
     line-height: 1.25;
     text-align: center;
 }
@@ -4328,7 +4327,7 @@ body .main-content .kv-page-hero.kv-claims-hero h3.heading>a.v-btn.kv-claim-prim
     border-color: #29405c;
     color: #dce7f5;
     background: #122b49;
-    font-size: 9px;
+    font-size: var(--kv-text-caption, 9px);
     text-align: center;
 }
 
@@ -4337,7 +4336,7 @@ body .main-content .kv-page-hero.kv-claims-hero h3.heading>a.v-btn.kv-claim-prim
     padding: 5px 8px !important;
     border-color: #e8edf3;
     color: #243c59;
-    font-size: 10px;
+    font-size: var(--kv-text-caption, 10px);
 }
 
 .kv-weekly-ledger .widget.form-layout:not(.summary-bx) table.custom-table tbody tr:nth-child(even) {
@@ -4352,7 +4351,7 @@ body .main-content .kv-page-hero.kv-claims-hero h3.heading>a.v-btn.kv-claim-prim
     border-color: #c8d5e5;
     border-radius: 6px;
     background: #fff;
-    font-size: 10px;
+    font-size: var(--kv-text-caption, 10px);
 }
 
 .kv-weekly-ledger .widget.form-layout:not(.summary-bx) table.custom-table tbody tr.thead-Dark th {
@@ -4450,7 +4449,7 @@ body .main-content .kv-page-hero.kv-claims-hero h3.heading>a.v-btn.kv-claim-prim
     }
 
     .kv-login-brand-name {
-        font-size: 13px;
+        font-size: var(--kv-text-body, 13px);
     }
 
     .kv-login-story-copy {
@@ -4458,11 +4457,11 @@ body .main-content .kv-page-hero.kv-claims-hero h3.heading>a.v-btn.kv-claim-prim
     }
 
     .kv-login-story-copy h1 {
-        font-size: 23px;
+        font-size: calc((23px + var(--kv-text-growth, 0px)) * var(--app-font-scale, 1));
     }
 
     .kv-login-story-copy>p {
-        font-size: 11px;
+        font-size: var(--kv-text-caption, 11px);
     }
 
     .kv-login-features,
@@ -4477,12 +4476,12 @@ body .main-content .kv-page-hero.kv-claims-hero h3.heading>a.v-btn.kv-claim-prim
     }
 
     .kv-login-panel-content h2 {
-        font-size: 29px;
+        font-size: calc((29px + var(--kv-text-growth, 0px)) * var(--app-font-scale, 1));
     }
 
     .kv-login-subtitle {
         margin-bottom: 20px;
-        font-size: 15px;
+        font-size: var(--kv-text-body, 15px);
     }
 
     .kv-location-label {
@@ -4534,7 +4533,7 @@ body .main-content .kv-page-hero.kv-claims-hero h3.heading>a.v-btn.kv-claim-prim
     .kv-tab {
         gap: 6px;
         padding: 6px 12px;
-        font-size: 11px;
+        font-size: var(--kv-text-caption, 11px);
     }
 }
 
@@ -4563,7 +4562,7 @@ body .main-content .kv-page-hero.kv-claims-hero h3.heading>a.v-btn.kv-claim-prim
     }
 
     .kv-store-identity h1 {
-        font-size: 17px;
+        font-size: calc((17px + var(--kv-text-growth, 0px)) * var(--app-font-scale, 1));
     }
 
     .kv-dashboard-tools {
@@ -4597,11 +4596,11 @@ body .main-content .kv-page-hero.kv-claims-hero h3.heading>a.v-btn.kv-claim-prim
     }
 
     .kv-login-story-copy h1 {
-        font-size: 25px;
+        font-size: calc((25px + var(--kv-text-growth, 0px)) * var(--app-font-scale, 1));
     }
 
     .kv-login-story-copy>p {
-        font-size: 12px;
+        font-size: var(--kv-text-caption, 12px);
     }
 
     .kv-login-features {
@@ -4611,7 +4610,7 @@ body .main-content .kv-page-hero.kv-claims-hero h3.heading>a.v-btn.kv-claim-prim
 
     .kv-login-features li {
         gap: 9px;
-        font-size: 11px;
+        font-size: var(--kv-text-caption, 11px);
     }
 
     .kv-login-features li i {
@@ -4625,12 +4624,12 @@ body .main-content .kv-page-hero.kv-claims-hero h3.heading>a.v-btn.kv-claim-prim
     }
 
     .kv-login-panel-content h2 {
-        font-size: 28px;
+        font-size: calc((28px + var(--kv-text-growth, 0px)) * var(--app-font-scale, 1));
     }
 
     .kv-login-subtitle {
         margin-bottom: 14px;
-        font-size: 14px;
+        font-size: var(--kv-text-body, 14px);
     }
 
     .kv-login-form .form-group {
@@ -4804,7 +4803,7 @@ body .main-content .kv-page-hero.kv-claims-hero h3.heading>a.v-btn.kv-claim-prim
     border-radius: 7px;
     color: #52647a;
     background: #f7f9fc;
-    font-size: 11px;
+    font-size: var(--kv-text-caption, 11px);
     font-weight: 700;
 }
 
@@ -4819,7 +4818,7 @@ body .main-content .kv-page-hero.kv-claims-hero h3.heading>a.v-btn.kv-claim-prim
     border-radius: 8px;
     color: #087e60;
     background: #d4f1e4;
-    font-size: 8px;
+    font-size: var(--kv-text-caption, 8px);
 }
 
 .kv-weekly-ledger .kv-ledger-day-strip {
@@ -4859,24 +4858,24 @@ body .main-content .kv-page-hero.kv-claims-hero h3.heading>a.v-btn.kv-claim-prim
 }
 
 .kv-weekly-ledger .kv-ledger-day-name {
-    font-size: 10px;
+    font-size: var(--kv-text-caption, 10px);
 }
 
 .kv-weekly-ledger .kv-ledger-day-date {
     color: #8290a1;
-    font-size: 9px;
+    font-size: var(--kv-text-caption, 9px);
 }
 
 .kv-weekly-ledger .kv-ledger-day-state {
     color: #078968;
-    font-size: 8px;
+    font-size: var(--kv-text-caption, 8px);
     font-weight: 700;
 }
 
 .kv-weekly-ledger .kv-ledger-view-hint {
     margin: 7px 0 0;
     color: #718198;
-    font-size: 9px;
+    font-size: var(--kv-text-caption, 9px);
 }
 
 .kv-weekly-ledger .kv-ledger-matrix.is-daily-focus {
@@ -4964,21 +4963,21 @@ body .main-content .kv-page-hero.kv-claims-hero h3.heading>a.v-btn.kv-claim-prim
     border-radius: 8px;
     color: #fff;
     background: #122b49;
-    font-size: 11px;
+    font-size: var(--kv-text-caption, 11px);
     font-weight: 800;
 }
 
 .kv-weekly-ledger .kv-daily-focus-heading h2 {
     margin: 0 0 2px;
     color: #193653;
-    font-size: 14px;
+    font-size: var(--kv-text-body, 14px);
     font-weight: 750;
 }
 
 .kv-weekly-ledger .kv-daily-focus-heading p {
     margin: 0;
     color: #7a8b9e;
-    font-size: 9px;
+    font-size: var(--kv-text-caption, 9px);
 }
 
 .kv-weekly-ledger .kv-daily-focus-status {
@@ -4988,13 +4987,13 @@ body .main-content .kv-page-hero.kv-claims-hero h3.heading>a.v-btn.kv-claim-prim
     border-radius: 14px;
     color: #078968;
     background: #ecfaf4;
-    font-size: 9px;
+    font-size: var(--kv-text-caption, 9px);
     font-weight: 700;
 }
 
 .kv-weekly-ledger .kv-daily-focus-status i {
     margin-right: 4px;
-    font-size: 7px;
+    font-size: var(--kv-text-caption, 7px);
 }
 
 .kv-weekly-ledger .kv-daily-focus-layout {
@@ -5029,7 +5028,7 @@ body .main-content .kv-page-hero.kv-claims-hero h3.heading>a.v-btn.kv-claim-prim
     border-bottom: 1px solid #e5ebf2;
     color: #304861;
     background: #f8fafc;
-    font-size: 12px;
+    font-size: var(--kv-text-caption, 12px);
     font-weight: 800;
 }
 
@@ -5042,7 +5041,7 @@ body .main-content .kv-page-hero.kv-claims-hero h3.heading>a.v-btn.kv-claim-prim
     border-radius: 5px;
     color: #fff;
     background: #079a73;
-    font-size: 9px;
+    font-size: var(--kv-text-caption, 9px);
 }
 
 .kv-weekly-ledger .kv-focus-sales h3 {
@@ -5104,7 +5103,7 @@ body .main-content .kv-page-hero.kv-claims-hero h3.heading>a.v-btn.kv-claim-prim
     margin: 0 0 7px;
     overflow-wrap: anywhere;
     color: #344c65;
-    font-size: 10px;
+    font-size: var(--kv-text-caption, 10px);
     font-weight: 700;
 }
 
@@ -5128,7 +5127,7 @@ body .main-content .kv-page-hero.kv-claims-hero h3.heading>a.v-btn.kv-claim-prim
 
 .kv-weekly-ledger .kv-daily-entry-field>small {
     color: #8996a6;
-    font-size: 10px;
+    font-size: var(--kv-text-caption, 10px);
     font-weight: 600;
 }
 
@@ -5138,7 +5137,7 @@ body .main-content .kv-page-hero.kv-claims-hero h3.heading>a.v-btn.kv-claim-prim
     align-items: center;
     gap: 3px;
     color: #7a8898;
-    font-size: 9px;
+    font-size: var(--kv-text-caption, 9px);
 }
 
 .kv-weekly-ledger .kv-daily-entry-input input:not([type="hidden"]) {
@@ -5152,14 +5151,14 @@ body .main-content .kv-page-hero.kv-claims-hero h3.heading>a.v-btn.kv-claim-prim
     border-radius: 5px !important;
     color: #24425f !important;
     background: #fff !important;
-    font-size: 10px !important;
+    font-size: var(--kv-text-caption, 10px) !important;
     text-align: left !important;
 }
 
 .kv-weekly-ledger .kv-daily-entry-input .getlist {
     flex: 0 0 auto;
     cursor: pointer;
-    font-size: 11px !important;
+    font-size: var(--kv-text-caption, 11px) !important;
 }
 
 .kv-weekly-ledger .kv-daily-reconciliation {
@@ -5173,7 +5172,7 @@ body .main-content .kv-page-hero.kv-claims-hero h3.heading>a.v-btn.kv-claim-prim
 .kv-weekly-ledger .kv-daily-reconciliation h3 {
     margin: 0 0 8px;
     color: #f4c53c;
-    font-size: 11px;
+    font-size: var(--kv-text-caption, 11px);
     font-weight: 800;
 }
 
@@ -5187,7 +5186,7 @@ body .main-content .kv-page-hero.kv-claims-hero h3.heading>a.v-btn.kv-claim-prim
     gap: 8px;
     padding: 5px 0;
     border-top: 1px solid rgba(255, 255, 255, .1);
-    font-size: 10px;
+    font-size: var(--kv-text-caption, 10px);
 }
 
 .kv-weekly-ledger .kv-daily-reconciliation dt {
@@ -5208,7 +5207,7 @@ body .main-content .kv-page-hero.kv-claims-hero h3.heading>a.v-btn.kv-claim-prim
 .kv-weekly-ledger .kv-daily-focus-footnote {
     margin: 9px 2px 0;
     color: #8190a2;
-    font-size: 9px;
+    font-size: var(--kv-text-caption, 9px);
 }
 
 .kv-weekly-ledger .kv-daily-focus-footnote i {
@@ -5338,13 +5337,13 @@ body .main-content .kv-page-hero.kv-claims-hero h3.heading>a.v-btn.kv-claim-prim
 
 .kv-weekly-ledger .summary-bx .custom-table thead th {
     padding: 7px 8px !important;
-    font-size: 9px;
+    font-size: var(--kv-text-caption, 9px);
 }
 
 .kv-weekly-ledger .summary-bx .custom-table tbody td,
 .kv-weekly-ledger .summary-bx .custom-table tbody th {
     padding: 3px 6px !important;
-    font-size: 9px;
+    font-size: var(--kv-text-caption, 9px);
 }
 
 .kv-weekly-ledger .summary-bx .custom-table tfoot {
@@ -5353,7 +5352,7 @@ body .main-content .kv-page-hero.kv-claims-hero h3.heading>a.v-btn.kv-claim-prim
 
 .kv-weekly-ledger .summary-bx .custom-table tfoot th {
     padding: 5px 7px !important;
-    font-size: 9px;
+    font-size: var(--kv-text-caption, 9px);
 }
 
 .kv-weekly-ledger .summary-bx .kv-summary-subhead th {
@@ -5361,7 +5360,7 @@ body .main-content .kv-page-hero.kv-claims-hero h3.heading>a.v-btn.kv-claim-prim
     border-top: 1px solid #eee4fb !important;
     color: #fff !important;
     background: #7629d7 !important;
-    font-size: 12px !important;
+    font-size: var(--kv-text-caption, 12px) !important;
     text-align: left;
 }
 
@@ -5374,7 +5373,7 @@ body .main-content .kv-page-hero.kv-claims-hero h3.heading>a.v-btn.kv-claim-prim
 
 .kv-weekly-ledger .kv-ledger-view-switch button {
     padding: 5px 8px;
-    font-size: 9px;
+    font-size: var(--kv-text-caption, 9px);
 }
 
 .kv-weekly-ledger .kv-ledger-day-strip {
@@ -5397,13 +5396,13 @@ body .main-content .kv-page-hero.kv-claims-hero h3.heading>a.v-btn.kv-claim-prim
 }
 
 .kv-weekly-ledger .kv-ledger-day-state {
-    font-size: 7px;
+    font-size: var(--kv-text-caption, 7px);
     text-transform: uppercase;
 }
 
 .kv-weekly-ledger .kv-ledger-day-amount {
     color: inherit;
-    font-size: 8px;
+    font-size: var(--kv-text-caption, 8px);
 }
 
 .kv-weekly-ledger .kv-daily-focus-panel {
@@ -5514,7 +5513,7 @@ body .main-content .kv-page-hero.kv-claims-hero h3.heading>a.v-btn.kv-claim-prim
 /* Keep weekly totals in a compact, scrollable sidebar beside the daily entry. */
 .kv-weekly-ledger .kv-weekly-workspace {
     display: grid;
-    grid-template-columns: minmax(210px, 210px) minmax(0, 1fr);
+    grid-template-columns: minmax(240px, 240px) minmax(0, 1fr);
     align-items: start;
     gap: 16px;
 }
@@ -5523,6 +5522,8 @@ body .main-content .kv-page-hero.kv-claims-hero h3.heading>a.v-btn.kv-claim-prim
     position: sticky;
     top: 12px;
     max-height: calc(100vh - 24px);
+    min-width: 0;
+    overflow-x: hidden;
     overflow-y: auto;
     overscroll-behavior: contain;
 }
@@ -5538,6 +5539,7 @@ body .main-content .kv-page-hero.kv-claims-hero h3.heading>a.v-btn.kv-claim-prim
     display: flex;
     flex-direction: column;
     gap: 4px;
+    overflow: visible;
 }
 
 .kv-weekly-ledger .kv-weekly-summary-sidebar .summary-bx>.widget-content>.kv-summary-grid>[class*="col-"] {
@@ -5560,6 +5562,7 @@ body .main-content .kv-page-hero.kv-claims-hero h3.heading>a.v-btn.kv-claim-prim
 .kv-weekly-ledger .kv-weekly-summary-sidebar .summary-bx .custom-table:not(.kv-summary-compact)>tbody {
     display: block !important;
     max-height: 190px !important;
+    overflow-x: hidden !important;
     overflow-y: auto !important;
 }
 
@@ -5572,24 +5575,33 @@ body .main-content .kv-page-hero.kv-claims-hero h3.heading>a.v-btn.kv-claim-prim
 
 .kv-weekly-ledger .kv-weekly-summary-sidebar .kv-summary-stack {
     order: -1;
-    flex-direction: row;
+    flex-direction: column;
     gap: 7px;
     margin-bottom: 2px;
 }
 
 .kv-weekly-ledger .kv-weekly-summary-sidebar .kv-summary-stack>.custom-table.kv-summary-compact {
-    flex: 1 1 0;
-    min-width: 0;
+    flex: none;
+    table-layout: auto;
+}
+
+.kv-weekly-ledger .kv-weekly-summary-sidebar .kv-summary-stack .kv-summary-compact>thead {
+    display: table-header-group !important;
+}
+
+.kv-weekly-ledger .kv-weekly-summary-sidebar .kv-summary-stack .kv-summary-compact tr {
+    display: table-row;
 }
 
 .kv-weekly-ledger .kv-weekly-summary-sidebar .kv-summary-stack .custom-table thead th {
     padding: 7px 4px !important;
-    font-size: 8px !important;
+    font-size: var(--kv-text-caption, 8px) !important;
 }
 
 .kv-weekly-ledger .kv-weekly-summary-sidebar .kv-summary-stack .custom-table tbody td {
+    white-space: nowrap;
     padding: 5px 4px !important;
-    font-size: 8px !important;
+    font-size: var(--kv-text-caption, 8px) !important;
 }
 
 .kv-weekly-ledger .kv-weekly-ledger-main {
@@ -5617,7 +5629,7 @@ body .main-content .kv-page-hero.kv-claims-hero h3.heading>a.v-btn.kv-claim-prim
 }
 
 .kv-weekly-ledger .kv-daily-entry-field>small {
-    font-size: 9px;
+    font-size: var(--kv-text-caption, 9px);
 }
 
 .kv-weekly-ledger .kv-daily-entry-input input:not([type="hidden"]) {
@@ -5656,7 +5668,20 @@ body .main-content .kv-page-hero.kv-claims-hero h3.heading>a.v-btn.kv-claim-prim
     height: 23px !important;
     min-height: 23px !important;
     padding: 2px 4px !important;
-    font-size: 12px !important;
+    font-size: var(--kv-text-caption, 12px) !important;
+}
+
+@media screen {
+    .kv-weekly-ledger .widget.form-layout:not(.summary-bx) .kv-ledger-matrix:not(.is-daily-focus) {
+        min-width: max(1200px, 100em);
+        font-size: var(--kv-text-caption);
+    }
+
+    .kv-weekly-ledger .kv-ledger-matrix:not(.is-daily-focus) tbody .form-control {
+        height: auto !important;
+        min-height: 1.9em !important;
+        max-width: 7em;
+    }
 }
 
 .kv-weekly-ledger .kv-ledger-matrix:not(.is-daily-focus) .sales-comment-trigger {
@@ -5664,11 +5689,11 @@ body .main-content .kv-page-hero.kv-claims-hero h3.heading>a.v-btn.kv-claim-prim
     width: 18px;
     height: 18px;
     padding: 1px;
-    font-size: 12px;
+    font-size: var(--kv-text-caption, 12px);
 }
 
 .kv-weekly-ledger .kv-daily-focus-layout {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: minmax(0, 1.25fr) repeat(3, minmax(0, 1fr));
     gap: 10px;
 }
 
@@ -5698,7 +5723,7 @@ body .main-content .kv-page-hero.kv-claims-hero h3.heading>a.v-btn.kv-claim-prim
 }
 
 .kv-weekly-ledger .kv-daily-entry-card h4 {
-    font-size: 9px;
+    font-size: var(--kv-text-caption, 9px);
 }
 
 .kv-weekly-ledger .kv-daily-entry-fields {
@@ -5706,7 +5731,7 @@ body .main-content .kv-page-hero.kv-claims-hero h3.heading>a.v-btn.kv-claim-prim
 }
 
 .kv-weekly-ledger .kv-daily-entry-field>small {
-    font-size: 8px;
+    font-size: var(--kv-text-caption, 8px);
     line-height: 1.1;
 }
 
@@ -5723,7 +5748,7 @@ body .main-content .kv-page-hero.kv-claims-hero h3.heading>a.v-btn.kv-claim-prim
     height: 22px !important;
     min-height: 22px !important;
     padding: 2px 3px !important;
-    font-size: 12px !important;
+    font-size: var(--kv-text-caption, 12px) !important;
 }
 
 .kv-weekly-ledger .kv-daily-entry-input input.sale {
@@ -5738,14 +5763,14 @@ body .main-content .kv-page-hero.kv-claims-hero h3.heading>a.v-btn.kv-claim-prim
     min-width: 18px !important;
     height: 18px;
     padding: 1px;
-    font-size: 12px;
+    font-size: var(--kv-text-caption, 12px);
 }
 
 .kv-weekly-ledger .kv-focus-row-subhead {
     padding: 7px 2px 4px;
     border-bottom: 1px solid #e4eaf1;
     color: #61748a;
-    font-size: 9px;
+    font-size: var(--kv-text-caption, 9px);
     font-weight: 800;
     text-transform: uppercase;
 }
@@ -5756,9 +5781,6 @@ body .main-content .kv-page-hero.kv-claims-hero h3.heading>a.v-btn.kv-claim-prim
         gap: 12px;
     }
 
-    .kv-weekly-ledger .kv-daily-focus-layout {
-        grid-template-columns: repeat(4, minmax(0, 1fr));
-    }
 }
 
 @media (max-width: 767px) {
@@ -5778,10 +5800,6 @@ body .main-content .kv-page-hero.kv-claims-hero h3.heading>a.v-btn.kv-claim-prim
     .kv-weekly-ledger .kv-daily-entry-card {
         grid-template-columns: minmax(58px, .55fr) minmax(0, 1.45fr);
         gap: 4px;
-    }
-
-    .kv-weekly-ledger .kv-weekly-summary-sidebar .kv-summary-stack {
-        flex-direction: row;
     }
 
     .kv-weekly-ledger .kv-daily-entry-fields.is-single-field {
@@ -5839,7 +5857,7 @@ body .main-content .kv-page-hero.kv-claims-hero h3.heading>a.v-btn.kv-claim-prim
         flex: 0 1 auto;
         min-width: 0;
         padding: 7px 8px;
-        font-size: 11px;
+        font-size: var(--kv-text-caption, 11px);
     }
 }
 
@@ -5867,7 +5885,7 @@ body .main-content .kv-page-hero.kv-claims-hero h3.heading>a.v-btn.kv-claim-prim
 
 .kv-settings-menu>li>a {
     padding: 5px 10px;
-    font-size: 11px;
+    font-size: var(--kv-text-caption, 11px);
 }
 
 .kv-settings-menu>li.kv-settings-heading {
@@ -5921,7 +5939,7 @@ body {
     color: #173a63;
     /* background: rgba(255,255,255,.12) !important; */
     box-shadow: none !important;
-    font-size: 12px;
+    font-size: var(--kv-text-caption, 12px);
     font-weight: 700;
     line-height: 1.4;
     vertical-align: middle;
@@ -5984,7 +6002,7 @@ body {
 .kv-module-screen label {
     margin-bottom: 5px;
     color: #000000;
-    font-size: 10px;
+    font-size: var(--kv-text-caption, 10px);
     font-weight: 700;
     letter-spacing: .25px;
 }
@@ -5998,7 +6016,7 @@ body {
     color: #263d59;
     background-color: #fff;
     box-shadow: none;
-    font-size: 13px;
+    font-size: var(--kv-text-body, 13px);
 }
 
 .kv-module-screen textarea {
@@ -6010,7 +6028,7 @@ body {
 .kv-module-screen button.btn,
 .kv-module-screen input.btn {
     border-radius: 6px;
-    font-size: 12px;
+    font-size: var(--kv-text-caption, 12px);
     font-weight: 700;
 }
 
@@ -6040,7 +6058,7 @@ body {
 
 .kv-module-screen table.table {
     width: 100%;
-    font-size: 10px;
+    font-size: var(--kv-text-caption, 10px);
 }
 
 .kv-module-screen table.table>thead>tr>th {
@@ -6048,7 +6066,7 @@ body {
     border-color: #dce5ef;
     color: #183653;
     background: #f2f6fa;
-    font-size: 9px;
+    font-size: var(--kv-text-caption, 9px);
     letter-spacing: .35px;
     white-space: nowrap;
 }
@@ -6057,7 +6075,7 @@ body {
     padding: 8px 9px;
     border-color: #edf1f6;
     color: #40566f;
-    font-size: 10px;
+    font-size: var(--kv-text-caption, 10px);
     vertical-align: middle;
 }
 
@@ -6072,7 +6090,7 @@ body {
 .kv-module-screen .dataTables_wrapper {
     padding: 12px;
     color: #63768c;
-    font-size: 10px;
+    font-size: var(--kv-text-caption, 10px);
 }
 
 .kv-module-screen .dataTables_wrapper .dataTables_filter,
@@ -6083,7 +6101,7 @@ body {
 .kv-module-screen .dataTables_wrapper .dataTables_filter input,
 .kv-module-screen .dataTables_wrapper .dataTables_length select {
     min-height: 31px;
-    font-size: 10px;
+    font-size: var(--kv-text-caption, 10px);
 }
 
 .kv-module-screen .dataTables_info {
@@ -6105,7 +6123,7 @@ body {
 
 .kv-module-screen .inline-list>li {
     color: #718198;
-    font-size: 10px;
+    font-size: var(--kv-text-caption, 10px);
 }
 
 .kv-module-screen .inline-list select {
@@ -6133,13 +6151,13 @@ body {
 
     .kv-module-screen .page-heading h3.heading {
         padding: 12px;
-        font-size: 15px;
+        font-size: var(--kv-text-body, 15px);
     }
 
     .kv-module-screen .page-heading h3.heading>.v-btn {
         margin: 4px 0 0 5px !important;
         padding: 6px 8px !important;
-        font-size: 9px;
+        font-size: var(--kv-text-caption, 9px);
     }
 
     .kv-module-screen .page-heading h3.heading>.v-btn.pull-right {
@@ -6246,7 +6264,7 @@ body {
     color: #fff;
     background: transparent;
     box-shadow: none;
-    font-size: 20px;
+    font-size: calc((20px + var(--kv-text-growth, 0px)) * var(--app-font-scale, 1));
     text-align: left;
 }
 
@@ -6327,7 +6345,7 @@ body {
     color: #fff;
     background: #122b49 !important;
     text-align: right;
-    font-size: 14px;
+    font-size: var(--kv-text-body, 14px);
 }
 
 .kv-section-order .fixed-cbm>.container-fluid {
@@ -6402,7 +6420,7 @@ body {
 
 .kv-section-order #dashboard-page>.container-fluid>form.widget>.row.hide+.row .widget-content .row>div {
     color: #304862;
-    font-size: 12px;
+    font-size: var(--kv-text-caption, 12px);
 }
 
 @media (max-width: 767px) {
@@ -6497,7 +6515,7 @@ body {
     border-radius: 18px;
     color: #233c59;
     background: #fffdf5;
-    font-size: 13px;
+    font-size: var(--kv-text-body, 13px);
     font-weight: 700;
     white-space: nowrap;
 }
@@ -6544,7 +6562,7 @@ body {
 
     .kv-tab-links .kv-tab {
         padding: 7px 8px;
-        font-size: 10px;
+        font-size: var(--kv-text-caption, 10px);
     }
 
     .kv-nav-context-wrap {
@@ -6556,7 +6574,7 @@ body {
     .kv-nav-context {
         margin-left: 0;
         padding: 5px 10px;
-        font-size: 9px;
+        font-size: var(--kv-text-caption, 9px);
     }
 }
 
@@ -6587,7 +6605,7 @@ body {
     border-radius: 12px;
     color: #fff;
     box-shadow: 0 7px 18px rgba(20, 48, 82, .13);
-    font-size: 24px;
+    font-size: calc((24px + var(--kv-text-growth, 0px)) * var(--app-font-scale, 1));
     font-weight: 750;
 }
 
@@ -6616,7 +6634,7 @@ body {
     border-radius: 7px;
     color: #203954;
     background: #fff;
-    font-size: 15px;
+    font-size: var(--kv-text-body, 15px);
 }
 
 .kv-labor-report h3.heading .v-btn {
@@ -6626,7 +6644,7 @@ body {
     border-radius: 7px;
     color: #152b47;
     background: #f2bd3b;
-    font-size: 13px;
+    font-size: var(--kv-text-body, 13px);
     font-weight: 750;
     display: flex;
     align-items: center;
@@ -6675,7 +6693,7 @@ body {
     border-spacing: 0;
     color: #334b66;
     font-family: 'Open Sans', Arial, sans-serif;
-    font-size: 13px;
+    font-size: var(--kv-text-body, 13px);
 }
 
 .kv-labor-report .kv-labor-table th,
@@ -6693,7 +6711,7 @@ body {
     height: 38px;
     color: #fff;
     background: #173f7b !important;
-    font-size: 11px;
+    font-size: var(--kv-text-caption, 11px);
     font-weight: 750;
     letter-spacing: .35px;
 }
@@ -6717,7 +6735,7 @@ body {
     height: 42px;
     color: #334b66;
     background: #f1f5fa !important;
-    font-size: 10px;
+    font-size: var(--kv-text-caption, 10px);
     font-weight: 750;
 }
 
@@ -6772,7 +6790,7 @@ body {
     color: #1e3857;
     background: #edf3fa !important;
     text-align: left !important;
-    font-size: 11px !important;
+    font-size: var(--kv-text-caption, 11px) !important;
     font-weight: 750 !important;
 }
 
@@ -6789,7 +6807,7 @@ body {
     border-radius: 6px;
     color: #fff;
     background: #3478e5;
-    font-size: 10px !important;
+    font-size: var(--kv-text-caption, 10px) !important;
 }
 
 .kv-labor-report .kv-labor-table input[type="text"] {
@@ -6823,7 +6841,7 @@ body {
         flex-direction: column;
         gap: 12px;
         padding: 16px;
-        font-size: 19px;
+        font-size: calc((19px + var(--kv-text-growth, 0px)) * var(--app-font-scale, 1));
     }
 
     .kv-labor-report h3.heading form,
@@ -6876,7 +6894,7 @@ body {
 
 .kv-labor-employee-modal .modal-title {
     color: #fff;
-    font-size: 18px;
+    font-size: calc((18px + var(--kv-text-growth, 0px)) * var(--app-font-scale, 1));
     font-weight: 700;
 }
 
@@ -6920,7 +6938,7 @@ body {
 .kv-labor-employee-modal .modal-body .row:nth-child(2)>label {
     margin: 0;
     color: #415872;
-    font-size: 13px;
+    font-size: var(--kv-text-body, 13px);
     font-weight: 650;
 }
 
@@ -6941,7 +6959,7 @@ body {
     min-height: 37px;
     padding: 8px 15px;
     border-radius: 7px;
-    font-size: 12px;
+    font-size: var(--kv-text-caption, 12px);
     font-weight: 700;
 }
 
@@ -7028,7 +7046,7 @@ body {
     border-radius: 10px;
     color: #f4c64b;
     background: rgba(255, 255, 255, .09);
-    font-size: 15px;
+    font-size: var(--kv-text-body, 15px);
 }
 
 .kv-labor-employee-modal .kv-employee-modal-title .modal-title {
@@ -7040,7 +7058,7 @@ body {
     order: 2;
     float: none;
     padding: 4px 6px;
-    font-size: 26px;
+    font-size: calc((26px + var(--kv-text-growth, 0px)) * var(--app-font-scale, 1));
 }
 
 .kv-labor-employee-modal .modal-body {
@@ -7068,13 +7086,13 @@ body {
 
 .kv-labor-employee-modal .kv-employee-modal-copy strong {
     color: #304862;
-    font-size: 12px;
+    font-size: var(--kv-text-caption, 12px);
 }
 
 .kv-labor-employee-modal .kv-employee-modal-copy span {
     overflow: hidden;
     color: #72839a;
-    font-size: 11px;
+    font-size: var(--kv-text-caption, 11px);
     text-overflow: ellipsis;
     white-space: nowrap;
 }
@@ -7099,7 +7117,7 @@ body {
 .kv-labor-employee-modal .kv-employee-select-row label {
     margin: 0;
     color: #405770;
-    font-size: 12px;
+    font-size: var(--kv-text-caption, 12px);
     font-weight: 700;
 }
 
@@ -7192,7 +7210,7 @@ body {
     order: 1;
     margin: 0;
     color: #fff;
-    font-size: 18px;
+    font-size: calc((18px + var(--kv-text-growth, 0px)) * var(--app-font-scale, 1));
     font-weight: 700;
 }
 
@@ -7234,14 +7252,14 @@ body {
 .kv-labor-create-employee-modal .kv-create-employee-field>label {
     margin: 0;
     color: #405770;
-    font-size: 12px;
+    font-size: var(--kv-text-caption, 12px);
     font-weight: 650;
 }
 
 .kv-labor-create-employee-modal .kv-create-employee-field>div {
     min-width: 0;
     color: #213b59;
-    font-size: 13px;
+    font-size: var(--kv-text-body, 13px);
 }
 
 .kv-labor-create-employee-modal .kv-create-employee-department {
@@ -7284,7 +7302,7 @@ body {
     border-radius: 7px;
     color: #fff;
     background: #173f7b;
-    font-size: 12px;
+    font-size: var(--kv-text-caption, 12px);
     font-weight: 700;
 }
 
@@ -7337,7 +7355,7 @@ body {
     width: 32px;
     height: 32px;
     flex-basis: 32px;
-    font-size: 13px;
+    font-size: var(--kv-text-body, 13px);
 }
 
 .kv-labor-employee-modal .kv-employee-modal-title {
@@ -7345,7 +7363,7 @@ body {
 }
 
 .kv-labor-employee-modal .modal-title {
-    font-size: 15px;
+    font-size: var(--kv-text-body, 15px);
 }
 
 .kv-labor-employee-modal .modal-body {
@@ -7359,17 +7377,17 @@ body {
 
 .kv-labor-employee-modal .kv-employee-modal-copy strong,
 .kv-labor-employee-modal .kv-employee-select-row label {
-    font-size: 11px;
+    font-size: var(--kv-text-caption, 11px);
 }
 
 .kv-labor-employee-modal .kv-employee-modal-copy span {
-    font-size: 10px;
+    font-size: var(--kv-text-caption, 10px);
 }
 
 .kv-labor-employee-modal .kv-create-employee {
     min-height: 31px;
     padding: 6px 9px;
-    font-size: 10px;
+    font-size: var(--kv-text-caption, 10px);
 }
 
 .kv-labor-employee-modal .kv-employee-select-row {
@@ -7380,7 +7398,7 @@ body {
 .kv-labor-employee-modal select.form-control {
     height: 34px;
     padding: 5px 8px;
-    font-size: 11px;
+    font-size: var(--kv-text-caption, 11px);
 }
 
 .kv-labor-employee-modal .modal-footer {
@@ -7390,7 +7408,7 @@ body {
 .kv-labor-employee-modal .modal-footer .btn {
     min-height: 31px;
     padding: 6px 12px;
-    font-size: 10px;
+    font-size: var(--kv-text-caption, 10px);
 }
 
 .kv-labor-create-employee-modal .modal-dialog {
@@ -7404,7 +7422,7 @@ body {
 }
 
 .kv-labor-create-employee-modal .modal-title {
-    font-size: 15px;
+    font-size: var(--kv-text-body, 15px);
 }
 
 .kv-labor-create-employee-modal .modal-body {
@@ -7420,22 +7438,22 @@ body {
 }
 
 .kv-labor-create-employee-modal .kv-create-employee-field>label {
-    font-size: 10px;
+    font-size: var(--kv-text-caption, 10px);
 }
 
 .kv-labor-create-employee-modal .kv-create-employee-field>div {
-    font-size: 11px;
+    font-size: var(--kv-text-caption, 11px);
 }
 
 .kv-labor-create-employee-modal .kv-create-employee-department>div {
     padding: 7px 9px;
-    font-size: 11px;
+    font-size: var(--kv-text-caption, 11px);
 }
 
 .kv-labor-create-employee-modal .modal-body input.form-control {
     height: 33px;
     padding: 5px 8px;
-    font-size: 11px;
+    font-size: var(--kv-text-caption, 11px);
 }
 
 .kv-labor-create-employee-modal .modal-footer {
@@ -7445,7 +7463,7 @@ body {
 .kv-labor-create-employee-modal .modal-footer .btn {
     min-height: 32px;
     padding: 6px 14px;
-    font-size: 10px;
+    font-size: var(--kv-text-caption, 10px);
 }
 
 /* Match employee dialogs to the left-aligned Locations modal treatment. */
@@ -7550,13 +7568,13 @@ body {
 
 .main-content .page-heading>h3.heading,
 .main-content .page-heading h3.heading {
-    font-size: 17px;
+    font-size: calc((17px + var(--kv-text-growth, 0px)) * var(--app-font-scale, 1));
 }
 
 .main-content .page-heading .v-btn,
 .main-content .page-heading .btn {
     padding: 7px 10px;
-    font-size: 10px;
+    font-size: var(--kv-text-caption, 10px);
     line-height: 1.35;
 }
 
@@ -7566,7 +7584,7 @@ body {
     height: 34px;
     min-height: 34px;
     padding: 6px 10px;
-    font-size: 11px;
+    font-size: var(--kv-text-caption, 11px);
 }
 
 /* .kv-assign-menu-heading { display: flex; align-items: center; justify-content: space-between; gap: 18px; min-height: 50px; margin: 0 0 12px; padding: 10px 16px; border-radius: 11px; background: linear-gradient(112deg,#122b49,#1b3d68); box-shadow: 0 4px 12px rgba(17,42,73,.14); } */
@@ -7594,7 +7612,7 @@ body {
     color: #fff;
     background: transparent;
     box-shadow: none;
-    font-size: 17px;
+    font-size: calc((17px + var(--kv-text-growth, 0px)) * var(--app-font-scale, 1));
     line-height: 1.3;
     text-align: left !important;
 }
@@ -7627,7 +7645,7 @@ body {
     margin: 0 !important;
     padding: 8px 11px !important;
     border-radius: 7px !important;
-    font-size: 10px !important;
+    font-size: var(--kv-text-caption, 10px) !important;
 }
 
 .kv-assign-menu-actions .kv-assign-back {
@@ -7716,7 +7734,7 @@ body {
 
 .main-content .widget.kv-category-table table#example>tbody>tr>td {
     padding: 4px 9px !important;
-    font-size: 12px;
+    font-size: var(--kv-text-caption, 12px);
     line-height: 1.25;
 }
 
@@ -7757,7 +7775,7 @@ body {
     right: 16px;
     float: none;
     color: #fff;
-    font-size: 25px;
+    font-size: calc((25px + var(--kv-text-growth, 0px)) * var(--app-font-scale, 1));
     opacity: .8;
     text-shadow: none;
 }
@@ -7769,7 +7787,7 @@ body {
 .kv-category-modal .modal-title {
     margin: 0 32px 4px 0;
     color: #fff;
-    font-size: 17px;
+    font-size: calc((17px + var(--kv-text-growth, 0px)) * var(--app-font-scale, 1));
     font-weight: 700;
     text-align: left;
 }
@@ -7777,7 +7795,7 @@ body {
 .kv-category-modal .modal-header p {
     margin: 0;
     color: #cfdaea;
-    font-size: 11px;
+    font-size: var(--kv-text-caption, 11px);
 }
 
 .kv-category-modal .modal-body {
@@ -7792,7 +7810,7 @@ body {
     display: block;
     margin-bottom: 6px;
     color: #405770;
-    font-size: 11px;
+    font-size: var(--kv-text-caption, 11px);
     font-weight: 700;
 }
 
@@ -7804,7 +7822,7 @@ body {
     border-radius: 7px;
     color: #263e59;
     box-shadow: none;
-    font-size: 12px;
+    font-size: var(--kv-text-caption, 12px);
 }
 
 .kv-category-modal .modal-body textarea.form-control {
@@ -7815,7 +7833,7 @@ body {
 .kv-category-modal .modal-body .help-block {
     margin: 4px 0 0;
     color: #b42318;
-    font-size: 11px;
+    font-size: var(--kv-text-caption, 11px);
 }
 
 .kv-category-modal .modal-footer {
@@ -7832,7 +7850,7 @@ body {
     margin: 0;
     padding: 8px 14px;
     border-radius: 7px;
-    font-size: 11px;
+    font-size: var(--kv-text-caption, 11px);
     font-weight: 700;
 }
 
@@ -7905,7 +7923,7 @@ body {
     display: block;
     margin: 0 0 5px;
     color: #405770;
-    font-size: 11px;
+    font-size: var(--kv-text-caption, 11px);
     font-weight: 700;
     letter-spacing: .025em;
 }
@@ -7917,7 +7935,7 @@ body {
     border-radius: 6px;
     color: #263e59;
     box-shadow: none;
-    font-size: 12px;
+    font-size: var(--kv-text-caption, 12px);
 }
 
 .kv-user-form-page .kv-user-field .form-control:focus {
@@ -7946,7 +7964,7 @@ body {
     margin: 0;
     padding: 3px 0;
     color: #405770;
-    font-size: 11px;
+    font-size: var(--kv-text-caption, 11px);
     font-weight: 400;
 }
 
@@ -7983,7 +8001,7 @@ body {
     color: #344d69;
     background: #fff;
     box-shadow: none;
-    font-size: 12px;
+    font-size: var(--kv-text-caption, 12px);
     text-align: left;
 }
 
@@ -8067,7 +8085,7 @@ body {
 .kv-user-form-page .kv-user-location-field .multiselect-container>li>a>label {
     padding: 6px 12px 6px 34px;
     color: #000000;
-    font-size: 12px;
+    font-size: var(--kv-text-caption, 12px);
 }
 
 .kv-user-form-page .kv-user-assigned-locations {
@@ -8085,7 +8103,7 @@ body {
 .kv-user-form-page .kv-user-assigned-label {
     flex: 0 0 100%;
     color: #71839a;
-    font-size: 10px;
+    font-size: var(--kv-text-caption, 10px);
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: .03em;
@@ -8100,7 +8118,7 @@ body {
     border-radius: 20px;
     color: #405770;
     background: #fff;
-    font-size: 11px;
+    font-size: var(--kv-text-caption, 11px);
 }
 
 .kv-user-form-page .kv-user-location-reset {
@@ -8112,7 +8130,7 @@ body {
     border-radius: 50%;
     color: #fff;
     background: #173f7b;
-    font-size: 13px;
+    font-size: var(--kv-text-body, 13px);
     line-height: 1;
     text-decoration: none;
 }
@@ -8125,7 +8143,7 @@ body {
 
 .kv-user-form-page .kv-user-field .help-block {
     margin: 4px 0 0;
-    font-size: 11px;
+    font-size: var(--kv-text-caption, 11px);
 }
 
 .kv-user-form-page .kv-user-form-actions {
@@ -8142,7 +8160,7 @@ body {
     min-height: 30px;
     padding: 8px 16px;
     border-radius: 6px;
-    font-size: 11px;
+    font-size: var(--kv-text-caption, 11px);
     font-weight: 700;
 }
 
@@ -8213,7 +8231,7 @@ body {
     right: 16px;
     float: none;
     color: #fff;
-    font-size: 25px;
+    font-size: calc((25px + var(--kv-text-growth, 0px)) * var(--app-font-scale, 1));
     opacity: .8;
     text-shadow: none;
 }
@@ -8225,7 +8243,7 @@ body {
 .kv-location-modal .modal-title {
     margin: 0 32px 4px 0;
     color: #fff;
-    font-size: 17px;
+    font-size: calc((17px + var(--kv-text-growth, 0px)) * var(--app-font-scale, 1));
     font-weight: 700;
     text-align: left;
 }
@@ -8233,7 +8251,7 @@ body {
 .kv-location-modal .modal-header p {
     margin: 0;
     color: #cfdaea;
-    font-size: 11px;
+    font-size: var(--kv-text-caption, 11px);
 }
 
 .kv-location-modal .modal-body {
@@ -8257,7 +8275,7 @@ body {
     display: block;
     margin-bottom: 6px;
     color: #405770;
-    font-size: 11px;
+    font-size: var(--kv-text-caption, 11px);
     font-weight: 700;
 }
 
@@ -8270,7 +8288,7 @@ body {
     border-radius: 7px;
     color: #263e59;
     box-shadow: none;
-    font-size: 12px;
+    font-size: var(--kv-text-caption, 12px);
 }
 
 .kv-location-fields .form-control:focus {
@@ -8281,14 +8299,14 @@ body {
 .kv-location-fields .help-block {
     margin: 4px 0 0;
     color: #b42318;
-    font-size: 11px;
+    font-size: var(--kv-text-caption, 11px);
 }
 
 .kv-location-note {
     display: block;
     margin-top: 5px;
     color: #76879b;
-    font-size: 10px;
+    font-size: var(--kv-text-caption, 10px);
     line-height: 1.4;
 }
 
@@ -8306,7 +8324,7 @@ body {
     margin: 0;
     padding: 8px 14px;
     border-radius: 7px;
-    font-size: 11px;
+    font-size: var(--kv-text-caption, 11px);
     font-weight: 700;
 }
 
@@ -8373,7 +8391,7 @@ body {
 #pageLoader .page-loader-content {
     text-align: center;
     color: #17263b;
-    font-size: 17px;
+    font-size: calc((17px + var(--kv-text-growth, 0px)) * var(--app-font-scale, 1));
     font-weight: 500;
 }
 
@@ -8398,55 +8416,6 @@ body {
 }
 
 
-/* Headings */
-h1 {
-    font-size: clamp(20px, 1.8vw, 28px) !important;
-}
-
-h2 {
-    font-size: clamp(18px, 1.5vw, 24px) !important;
-}
-
-h3 {
-    font-size: clamp(16px, 1.3vw, 20px) !important;
-}
-
-h4 {
-    font-size: clamp(10px, 1.1vw, 10px) !important;
-}
-
-h5 {
-    font-size: clamp(12px, 1vw, 16px) !important;
-}
-
-h6 {
-    font-size: clamp(11px, 0.9vw, 14px) !important;
-}
-
-/* Text tags */
-p,
-span,
-div,
-label,
-li,
-td,
-th {
-    font-size: clamp(10px, 0.75vw, 13px);
-}
-
-/* Form controls */
-input,
-select,
-textarea,
-button {
-    font-size: clamp(10px, 0.75vw, 13px) !important;
-}
-
-/* Small text */
-small,
-.small {
-    font-size: clamp(9px, 0.65vw, 11px) !important;
-}
 
 .card-header-box {
     display: flex;
@@ -8468,14 +8437,14 @@ small,
 }
 
 .card-header-box h5 {
-    font-size: 10px !important;
+    font-size: var(--kv-text-caption, 10px) !important;
     font-weight: 600;
 }
 
 .claim-equal-height h4 {
     color: #fff;
     font-weight: 750;
-    font-size: 14px !important;
+    font-size: var(--kv-text-body, 14px) !important;
     padding: 5px 0;
 }
 
@@ -8499,17 +8468,5 @@ small,
     .card-header-box>div+div {
         border-left: 0;
         padding-left: 0;
-    }
-}
-
-@media screen and (max-width: 1366px) {
-    :root {
-        --app-font-scale: 0.95;
-    }
-}
-
-@media screen and (min-width: 1600px) {
-    :root {
-        --app-font-scale: 1.10;
     }
 }
