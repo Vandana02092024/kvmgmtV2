@@ -2,6 +2,7 @@
 
 namespace App\Services\SalesReport;
 
+use App\Services\SalesReport\Pdf\CombinedSalesReportPdfParser;
 use App\Services\SalesReport\Pdf\SalesReportPdfExtractor;
 use App\Services\SalesReport\Pdf\SalesReportPdfParser;
 use RuntimeException;
@@ -26,7 +27,10 @@ class SalesReportPdfReader
 
     public function parse(array $extraction)
     {
-        $report = $this->parser->parse($extraction);
+        $combined = isset($extraction['combined_text']);
+        $report = $combined
+            ? (new CombinedSalesReportPdfParser())->parse($extraction['combined_text'])
+            : $this->parser->parse($extraction);
         if (count($report['errors'])) {
             throw new RuntimeException(implode(' ', $report['errors']));
         }
@@ -46,23 +50,29 @@ class SalesReportPdfReader
             throw new RuntimeException('Upload one daily report with matching From and To dates. Multi-day totals cannot be saved as a single day.');
         }
 
-        $employee = $this->employeeTotals($extraction['rows']);
-        // A digit repaired by reconciliation must also agree with an independent
-        // printed Total column; reconciliation alone is not evidence of a digit.
-        foreach ($report['summary'] as $item) {
-            $key = $this->key($item['name']);
-            $employeeKey = $key === 'loyaltydiscounts' ? 'rewards' : ($key === 'referralcredit' ? 'referralcredits' : $key);
-            if (isset($employee[$employeeKey]) && abs($employee[$employeeKey]['amount'] - $item['amount']) > 0.005) {
-                throw new RuntimeException('Summary and employee Total disagree for ' . $item['name'] . '. No data was saved.');
+        if (!$combined) {
+            $employee = $this->employeeTotals($extraction['rows']);
+            // A digit repaired by reconciliation must also agree with an independent
+            // printed Total column; reconciliation alone is not evidence of a digit.
+            foreach ($report['summary'] as $item) {
+                $key = $this->key($item['name']);
+                $employeeKey = $key === 'loyaltydiscounts' ? 'rewards' : ($key === 'referralcredit' ? 'referralcredits' : $key);
+                if (isset($employee[$employeeKey]) && abs($employee[$employeeKey]['amount'] - $item['amount']) > 0.005) {
+                    throw new RuntimeException('Summary and employee Total disagree for ' . $item['name'] . '. No data was saved.');
+                }
+                if (!empty($item['ocr_corrected']) && !isset($employee[$employeeKey])) {
+                    throw new RuntimeException('An uncertain OCR value for ' . $item['name'] . ' could not be independently verified.');
+                }
             }
-            if (!empty($item['ocr_corrected']) && !isset($employee[$employeeKey])) {
-                throw new RuntimeException('An uncertain OCR value for ' . $item['name'] . ' could not be independently verified.');
-            }
+            $report['employee_totals'] = array_values($employee);
         }
-        $report['employee_totals'] = array_values($employee);
+        $report['raw_text'] = $extraction['raw_text'];
         $report['page_count'] = $extraction['page_count'];
         $report['warnings'] = array();
-        $report['daily_metrics'] = $this->dailyMetrics(array_merge($extraction['rows'], isset($extraction['metric_rows']) ? $extraction['metric_rows'] : array()));
+        $rows = $combined
+            ? array_map(fn ($line) => ['text' => $line], preg_split('/\R|\f/', $extraction['combined_text']))
+            : array_merge($extraction['rows'], $extraction['metric_rows'] ?? []);
+        $report['daily_metrics'] = $this->dailyMetrics($rows);
         foreach (SalesReportDailyMetrics::fields() as $field => $label) {
             if ($report['daily_metrics'][$field] === null) {
                 $report['warnings'][] = $label . ' could not be read. Its existing count will remain unchanged.';
@@ -71,7 +81,7 @@ class SalesReportPdfReader
         // A missing tender is not a zero and is never inferred as a residual.
         foreach (array('Cash', 'Credit Card') as $tender) {
             $found = false;
-            foreach ($employee as $item) {
+            foreach ($report['employee_totals'] as $item) {
                 if (in_array($this->key($item['name']), $tender === 'Cash' ? array('cash', 'cashsales', 'netcash') : array('creditcard', 'creditcards', 'creditcardsales'), true)) {
                     $found = true;
                 }

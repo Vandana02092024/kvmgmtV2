@@ -48,6 +48,17 @@
       max-width: 30px !important;
       box-sizing: border-box;
    }
+   .kv-ledger-matrix .sales-daily-metric {
+      font-size: var(--kv-text-caption, 12px);
+   }
+   [data-focus-metric] .sales-daily-metric {
+      appearance: textfield;
+   }
+   [data-focus-metric] .sales-daily-metric::-webkit-inner-spin-button,
+   [data-focus-metric] .sales-daily-metric::-webkit-outer-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+   }
    .kv-ledger-matrix .units-col {
       width: 40px;
    }
@@ -443,15 +454,11 @@
          </div>
          <div class="kv-daily-focus-heading">
             <div class="card-header-box">
-               <div class="">
+               <div data-focus-metric="ez_drop_signups">
                   <h5>EZ Drop Signups</h5>
-                  <input class="form-control" />
-                  <button type="button" class="sales-comment-trigger" data-sales-comment="" aria-label="Add or view comment" title="Add or view comment"><i class="fa fa-comment-o" aria-hidden="true"></i></button>
                </div>
-               <div>
+               <div data-focus-metric="new_customers">
                   <h5>New Customers</h5>
-                  <input class="form-control" />
-                  <button type="button" class="sales-comment-trigger" data-sales-comment="" aria-label="Add or view comment" title="Add or view comment"><i class="fa fa-comment-o" aria-hidden="true"></i></button>
                </div>
             </div>
             <div class="card-header-box" style="margin-left: 0; margin-right:0; gap: 15px">
@@ -487,7 +494,6 @@
             <section class="kv-focus-section kv-focus-discounts" data-focus-group="dis"><h3><span>2</span> Discounts &amp; Credits</h3><div class="kv-focus-card-grid"></div></section>
             <section class="kv-focus-section kv-focus-adjustments" data-focus-group="adj"><h3><span>3</span> Adjustments &amp; Tax</h3><div class="kv-focus-card-grid"></div></section>
             <section class="kv-focus-section kv-focus-receipts" data-focus-group="rec"><h3><span>4</span> Receipts</h3><div class="kv-focus-card-grid"></div></section>
-            <section class="kv-focus-section" data-focus-group="metrics"><h3><span>5</span> Customer Activity</h3><div class="kv-focus-card-grid"></div></section>
          </div>
          <p class="kv-daily-focus-footnote"><i class="fa fa-info-circle"></i> Use Full Week Matrix to compare or edit multiple days together.</p>
       </div>
@@ -3133,12 +3139,19 @@
       focusPanel.querySelector('.kv-daily-focus-date-icon').textContent = selectedDayName.slice(0, 3);
       focusPanel.querySelector('.kv-daily-focus-heading p').textContent = 'Daily Operational Input Matrix · ' + selectedDate;
 
+      Array.prototype.forEach.call(table.tBodies[0].querySelectorAll('tr.metricColumn'), function (row) {
+         var cell = row.cells[selectedStart];
+         var input = cell && cell.querySelector('input.sales-daily-metric');
+         if (!input) return;
+         var target = focusPanel.querySelector('[data-focus-metric="' + input.dataset.metricField + '"]');
+         if (target) moveCellContent(input.parentNode, target);
+      });
+
       var groups = [
          {key:'sale', rows:[{selector:'saleColumn'}]},
          {key:'dis', rows:[{selector:'disColumn'}]},
          {key:'adj', rows:[{selector:'adjColumn'}]},
-         {key:'rec', rows:[{selector:'recColumn'}]},
-         {key:'metrics', rows:[{selector:'metricColumn'}]}
+         {key:'rec', rows:[{selector:'recColumn'}]}
       ];
       groups.forEach(function (group) {
          var section = focusPanel.querySelector('[data-focus-group="' + group.key + '"] .kv-focus-card-grid');

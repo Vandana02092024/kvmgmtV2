@@ -19,7 +19,7 @@
             @foreach($pending['sources'] as $index => $source)
                 <?php $selected = old('mapping.'.$index, $pending['mapping'][$index]); ?>
                 <tr><td>{{ $source['name'] }}<br><small>{{ $source['section'] }}</small></td>
-                    <td>{{ $source['unit'] }}</td><td>${{ $source['pdf_amount'] }}</td><td class="pdf-daily-amount" data-pdf-amount="{{ $source['pdf_amount'] }}">${{ $source['amount'] }}</td>
+                    <td>{{ $source['unit'] }}</td><td>${{ $source['pdf_amount'] }}</td><td class="pdf-daily-amount" data-pdf-amount="{{ $source['pdf_amount'] }}" data-daily-amount="{{ $source['amount'] }}">${{ $source['amount'] }}</td>
                     <td><select class="form-control pdf-mapping" name="mapping[{{ $index }}]" required style="min-width:210px">
                         <option value="">Select field…</option>
                         @if((float)$source['amount'] == 0 && ($source['unit'] === '' || (float)$source['unit'] == 0))
@@ -79,7 +79,8 @@
         $(this).closest('tr').find('.pdf-existing').text(text);
         var amount = $(this).closest('tr').find('.pdf-daily-amount');
         var pdfAmount = parseFloat(amount.attr('data-pdf-amount'));
-        amount.text('$' + (this.value.indexOf('dis_') === 0 ? -pdfAmount : pdfAmount).toFixed(2));
+        var dailyAmount = parseFloat(amount.attr('data-daily-amount'));
+        amount.text('$' + (this.value.indexOf('dis_') === 0 ? -pdfAmount : dailyAmount).toFixed(2));
     }).trigger('change');
     $('#sales-pdf-import-form').on('submit', function () {
         $('#sales-pdf-import-button').prop('disabled', true).text('Importing…');

@@ -150,7 +150,7 @@
                 .always(function () { if (state.loadVersion !== version) return; state.loading = false; renderStatus(); if (active === state && !state.loadFailed) input.focus(); });
         }
         document.querySelectorAll('.sales-comment-trigger').forEach(function (button) {
-            var parent = button.closest('td, .kv-daily-entry-input'), el = parent && parent.querySelector('input[unit="amt"], input.sales-daily-metric');
+            var parent = button.closest('td, .kv-daily-entry-input, [data-focus-metric]'), el = parent && parent.querySelector('input[unit="amt"], input.sales-daily-metric');
             if (!el) return;
             var metricField = el.dataset.metricField;
             var day = el.getAttribute('dayno'), nameId = metricField ? 'daily_metrics_0' : el.getAttribute('nameId');

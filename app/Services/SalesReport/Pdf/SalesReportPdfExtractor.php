@@ -22,10 +22,11 @@ class SalesReportPdfExtractor
 
     public function extract($pdfPath)
     {
-        $this->toolchain->assertReady();
-        if (!is_file($pdfPath) || !is_readable($pdfPath)) {
+        $stream = is_file($pdfPath) ? @fopen($pdfPath, 'rb') : false;
+        if ($stream === false) {
             throw new RuntimeException('The uploaded PDF cannot be read.');
         }
+        fclose($stream);
 
         $timeout = (int) config('sales_report_pdf.command_timeout', 240);
         $info = $this->runner->run($this->toolchain->pdfinfo(), array($pdfPath), $timeout);
@@ -35,6 +36,12 @@ class SalesReportPdfExtractor
             throw new RuntimeException('PDF page count must be between 1 and ' . $maxPages . '.');
         }
 
+        $combinedText = $this->combinedSummaryText($pdfPath, $timeout);
+        if ($combinedText !== null) {
+            return array('combined_text' => $combinedText, 'raw_text' => $combinedText, 'page_count' => $pageCount);
+        }
+
+        $this->toolchain->assertReady();
         $temporaryDirectory = $this->createTemporaryDirectory();
         try {
             $prefix = $temporaryDirectory . DIRECTORY_SEPARATOR . 'page';
@@ -99,6 +106,24 @@ class SalesReportPdfExtractor
         } finally {
             $this->removeTemporaryDirectory($temporaryDirectory);
         }
+    }
+
+    private function combinedSummaryText($pdfPath, $timeout): ?string
+    {
+        try {
+            $result = $this->runner->run($this->toolchain->pdftotext(),
+                ['-layout', '-enc', 'UTF-8', $pdfPath, '-'], $timeout);
+        } catch (\Symfony\Component\Process\Exception\ExceptionInterface | RuntimeException $exception) {
+            // The original scan flow also works on installations without pdftotext.
+            return null;
+        }
+
+        $text = $result['stdout'];
+
+        return preg_match('/^\h*Combined Sales Summary\h*\r?$/mi', $text)
+            && preg_match('/^\h*Retail Sales @ Regular Price\h*\r?$/mi', $text)
+            && preg_match('/\bRoyalty Net Sales\h*:/i', $text)
+            ? $text : null;
     }
 
     private function pageCount($pdfInfo)

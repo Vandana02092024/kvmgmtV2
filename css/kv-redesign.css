@@ -93,6 +93,30 @@ body>header.kv-topbar {
     object-position: left center;
 }
 
+.kv-settings-status-filter {
+    display: flex;
+    justify-content: flex-end;
+    margin: 0 0 12px;
+}
+
+.kv-settings-status-field {
+    width: min(100%, 220px);
+}
+
+.kv-settings-status-field label {
+    display: block;
+    margin-bottom: 5px;
+    color: var(--kv-ink);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.kv-settings-status-field select.form-control {
+    width: 100%;
+    min-height: 38px;
+    padding: 6px 10px;
+}
+
 .kv-company-form {
     max-width: 760px;
     margin-inline: auto;

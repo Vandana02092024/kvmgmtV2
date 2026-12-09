@@ -9,6 +9,7 @@ return array(
     'poppler_path' => env('SALES_REPORT_PDF_POPPLER_PATH', is_dir($projectPoppler) ? $projectPoppler : (is_dir($bundledPoppler) ? $bundledPoppler : '')),
     'pdftoppm_binary' => env('SALES_REPORT_PDF_PDFTOPPM_BINARY', 'pdftoppm'),
     'pdfinfo_binary' => env('SALES_REPORT_PDF_PDFINFO_BINARY', 'pdfinfo'),
+    'pdftotext_binary' => env('SALES_REPORT_PDF_PDFTOTEXT_BINARY', 'pdftotext'),
     'tesseract_binary' => env('SALES_REPORT_PDF_TESSERACT_BINARY', is_file($windowsTesseract) ? $windowsTesseract : 'tesseract'),
     'tessdata_path' => env('SALES_REPORT_PDF_TESSDATA_PATH', ''),
     'language' => env('SALES_REPORT_PDF_LANGUAGE', 'eng'),

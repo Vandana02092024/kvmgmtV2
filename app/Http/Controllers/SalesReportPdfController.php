@@ -54,6 +54,7 @@ class SalesReportPdfController extends Controller
             if ($report['report_date'] !== $entryDate) {
                 throw new \RuntimeException('PDF date is ' . $report['report_date'] . ', but the selected day is ' . $entryDate . '. Select the matching day and upload again.');
             }
+            $this->assertPdfStoreMatches($report, $context);
             $catalog = $importer->catalog($context);
             $sources = $importer->sources($report);
             $mapping = array();
@@ -174,6 +175,27 @@ class SalesReportPdfController extends Controller
             return 'The PDF could not be processed. No sales data was saved. Check the PDF reader configuration and server log.';
         }
         return $exception->getMessage();
+    }
+
+    private function assertPdfStoreMatches(array $report, array $context): void
+    {
+        if (!isset($report['store_number'])) {
+            return;
+        }
+
+        $activeCode = trim((string) $context['location_code']);
+        $pdfNumber = ltrim((string) $report['store_number'], '0');
+        if (preg_match('/^(?:ZIPS[\s-]*)?(\d+)$/i', $activeCode, $storeCode)
+            && ltrim($storeCode[1], '0') === $pdfNumber) {
+            return;
+        }
+
+        $activeStore = $context['location'] . ($activeCode === '' ? '' : ' (' . $activeCode . ')');
+        throw new \RuntimeException(
+            'This PDF is for store ' . $report['store_number'] . '. Your active location is ' . $activeStore
+            . '. Select the location with code ZIPS' . $report['store_number'] . ' in the Location menu and upload again.'
+            . ' If it is unavailable or already selected under a different code, ask your admin to check the location code and your store assignment.'
+        );
     }
 
     private function authorizedLocationId()

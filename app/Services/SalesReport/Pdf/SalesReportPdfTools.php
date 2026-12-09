@@ -91,6 +91,13 @@ class SalesReportPdfTools
         return $this->popplerBinary(config('sales_report_pdf.pdfinfo_binary'));
     }
 
+    public function pdftotext()
+    {
+        $binary = config('sales_report_pdf.pdftotext_binary', 'pdftotext');
+
+        return is_file($binary) ? $binary : $this->popplerBinary($binary);
+    }
+
     public function tesseract()
     {
         return (string) config('sales_report_pdf.tesseract_binary', 'tesseract');

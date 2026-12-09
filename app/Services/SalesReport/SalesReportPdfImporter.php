@@ -32,6 +32,7 @@ class SalesReportPdfImporter
         'cash' => array('rec', 'Cash'), 'cashsales' => array('rec', 'Cash'), 'netcash' => array('rec', 'Cash'),
         'creditcard' => array('rec', 'Credit Card'), 'creditcards' => array('rec', 'Credit Card'),
         'creditcardsales' => array('rec', 'Credit Card'), 'coins' => array('rec', 'Coins'),
+        'creditcardecommerce' => array('rec', 'Credit Card Ecommerce'),
         'giftcardredeemed' => array('rec', 'Gift Card Redeemed'),
         'salesbyvirtualterminal' => array('rec', 'Credit Card Ecommerce'),
         'zipsdeliveryfee' => array('sale', 'Delivery'), 'deliveryfee' => array('sale', 'Delivery'),
@@ -101,6 +102,10 @@ class SalesReportPdfImporter
                 if (in_array($key, array('grosssales', 'grosssalestotal', 'royaltynetsales', 'netsales', 'drawertotal', 'overshort'), true)) {
                     continue; // Derived totals are never ledger fields.
                 }
+                if (isset($report['store_number']) && $key === 'salesbyvirtualterminal' && abs($item['amount']) < 0.005) {
+                    // This separate royalty figure is zero even when the E-Commerce receipt is nonzero.
+                    continue;
+                }
                 $alias = isset($this->aliases[$key]) ? $this->aliases[$key] : null;
                 $identity = $alias ? implode('|', $alias) : $key;
                 if (isset($seen[$identity])) {
@@ -122,7 +127,7 @@ class SalesReportPdfImporter
                 }
                 $sources[] = array('name' => $item['name'], 'section' => $label,
                     'group' => $alias ? $alias[0] : null, 'unit' => '', 'amount' => $this->number($amount),
-                    'pdf_amount' => $this->number($item['amount']));
+                    'pdf_amount' => $this->number($item['pdf_amount'] ?? $item['amount']));
             }
         }
         return $sources;
