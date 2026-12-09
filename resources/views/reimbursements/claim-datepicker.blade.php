@@ -20,7 +20,7 @@
     }
 
     .kv-claim-calendar .ui-datepicker-title { margin: 0; line-height: 30px; }
-    .kv-claim-calendar .ui-datepicker-title span { font-size: 15px; }
+    .kv-claim-calendar .ui-datepicker-title span { font-size: var(--kv-text-body, 15px); }
 
     .kv-claim-calendar :is(.ui-datepicker-prev, .ui-datepicker-next) {
         top: 5px;
@@ -52,7 +52,7 @@
     .kv-claim-calendar .ui-datepicker-next::before { transform: rotate(-45deg); }
     .kv-claim-calendar .ui-datepicker-calendar { table-layout: fixed; margin: 6px 0 0; }
     .kv-claim-calendar .ui-datepicker-calendar th { padding: 6px 0; }
-    .kv-claim-calendar .ui-datepicker-calendar th span { color: #536980; font-size: 12px; }
+    .kv-claim-calendar .ui-datepicker-calendar th span { color: #536980; font-size: var(--kv-text-caption, 12px); }
     .kv-claim-calendar .ui-datepicker-calendar td { padding: 2px; }
 
     .kv-claim-calendar .ui-datepicker-calendar td a {
@@ -61,7 +61,7 @@
         border-radius: 6px;
         background: #f3f6fa;
         color: #18314f;
-        font-size: 14px;
+        font-size: var(--kv-text-body, 14px);
         line-height: 32px;
         text-align: center;
     }

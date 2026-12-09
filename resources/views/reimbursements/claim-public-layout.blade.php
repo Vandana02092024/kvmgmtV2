@@ -10,9 +10,7 @@
 body.kv-public-claim .main-content{float:none;width:100%;padding:0!important;margin:0!important}
 
 body.kv-public-claim {
-    --kv-text-body: clamp(14px, calc(13px + .2vw), 16px);
-    --kv-text-caption: clamp(13px, calc(12px + .16vw), 14px);
-    font-size: var(--kv-text-body);
+    font-size: var(--kv-text-body, 16px);
     line-height: 1.5;
 }
 
@@ -46,7 +44,7 @@ body.kv-public-claim {
 }
 
 .kv-public-claim .claim-card-heading h4 {
-    font-size: clamp(15px, calc(14px + .18vw), 17px) !important;
+    font-size: var(--kv-text-field, 16px) !important;
     line-height: 1.35;
 }
 

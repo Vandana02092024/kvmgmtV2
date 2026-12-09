@@ -5786,6 +5786,82 @@ body .main-content .kv-page-hero.kv-claims-hero h3.heading>a.v-btn.kv-claim-prim
     font-size: var(--kv-text-caption, 12px);
 }
 
+.kv-weekly-ledger .kv-weekly-count-controls {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 38px), 1fr));
+    gap: 3px;
+    align-items: center;
+}
+
+.kv-weekly-ledger .kv-ledger-matrix:not(.is-daily-focus) .metricColumn input.sales-daily-metric {
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    appearance: textfield;
+}
+
+.kv-weekly-count-controls input::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+}
+
+.kv-weekly-ledger .kv-ledger-matrix:not(.is-daily-focus) .metricColumn .sales-comment-trigger {
+    justify-self: center;
+    width: 32px;
+    height: 32px;
+    line-height: 1;
+}
+
+@media screen and (min-width: 1200px) {
+    .kv-full-week-content > .row {
+        margin-inline: 0;
+    }
+
+    .kv-full-week-content > .row > .col-md-12 {
+        padding-inline: 0;
+    }
+
+    .kv-weekly-ledger .widget.form-layout:not(.summary-bx) .kv-ledger-matrix:not(.is-daily-focus) {
+        min-width: 0;
+    }
+
+    .kv-full-week-content .kv-ledger-matrix col:first-child {
+        width: 16%;
+    }
+
+    .kv-full-week-content .kv-ledger-matrix .units-col {
+        width: 7%;
+    }
+
+    .kv-full-week-content .kv-ledger-matrix .amount-col {
+        width: 10%;
+    }
+
+    .kv-full-week-content .kv-ledger-matrix :is(th, td) {
+        white-space: normal;
+        overflow-wrap: anywhere;
+    }
+
+    .kv-full-week-content .kv-ledger-matrix td > div {
+        flex-wrap: nowrap;
+        align-items: center;
+    }
+
+    .kv-full-week-content .kv-ledger-matrix:not(.is-daily-focus) td > div > input.form-control {
+        flex: 1 1 0;
+        min-width: 0 !important;
+        width: 0 !important;
+    }
+
+    .kv-full-week-content .kv-ledger-matrix td > div > .sales-comment-trigger {
+        flex-shrink: 0;
+    }
+
+    .kv-full-week-content .kv-ledger-matrix input.input-width-30 {
+        min-width: 0 !important;
+        max-width: 100% !important;
+    }
+}
+
 .kv-weekly-ledger .kv-daily-focus-layout {
     grid-template-columns: minmax(0, 1.25fr) repeat(3, minmax(0, 1fr));
     gap: 10px;

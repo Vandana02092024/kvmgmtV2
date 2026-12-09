@@ -72,7 +72,7 @@
     }
 
     .kv-sales-week-calendar .ui-datepicker-title span {
-        font-size: 15px;
+        font-size: var(--kv-text-body, 15px);
         font-weight: 700;
     }
 
@@ -111,7 +111,7 @@
     }
 
     .kv-sales-week-calendar .ui-datepicker-calendar th { padding: 6px 0; }
-    .kv-sales-week-calendar .ui-datepicker-calendar th span { color: #536980; font-size: 12px; }
+    .kv-sales-week-calendar .ui-datepicker-calendar th span { color: #536980; font-size: var(--kv-text-caption, 12px); }
     .kv-sales-week-calendar .ui-datepicker-calendar td { padding: 2px; }
 
     .kv-sales-week-calendar .ui-datepicker-calendar td a {
@@ -120,7 +120,7 @@
         border-radius: 6px;
         background: #f3f6fa;
         color: #18314f;
-        font-size: 14px;
+        font-size: var(--kv-text-body, 14px);
         line-height: 32px;
         text-align: center;
     }
