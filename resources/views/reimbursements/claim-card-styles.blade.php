@@ -1,26 +1,26 @@
 <style>
     .kv-claim-card-form .claim-equal-height {
-    	display: flex;
-    	flex-wrap: wrap;
-    	align-items: stretch;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: stretch;
     }
 
     .kv-claim-card-form .claim-column {
-    	display: flex;
-    	margin-bottom: 15px;
+        display: flex;
+        margin-bottom: 15px;
     }
 
     .kv-claim-card-form .claim-card {
-    	width: 100%;
-    	height: 100%;
-    	background-color: #fff;
-    	border-radius: 10px;
-    	display: flex;
-    	flex-direction: column;
+        width: 100%;
+        height: 100%;
+        background-color: #fff;
+        border-radius: 10px;
+        display: flex;
+        flex-direction: column;
     }
 
-    .kv-claim-card-form .claim-card > div:last-child {
-    	flex: 1;
+    .kv-claim-card-form .claim-card>div:last-child {
+        flex: 1;
     }
 
     .kv-claim-card-form .kv-claim-details-grid,
@@ -41,20 +41,37 @@
         margin-bottom: 14px;
     }
 
-    .kv-claim-card-form .kv-claim-grid-field { min-width: 0; }
-    .kv-claim-card-form .kv-claim-grid-wide { grid-column: 1 / -1; }
-    .kv-claim-card-form .kv-claim-grid-field .form-group { margin: 0; }
+    .kv-claim-card-form .kv-claim-grid-field {
+        min-width: 0;
+    }
 
-    .kv-claim-card-form .kv-claim-grid-field > label,
-    .kv-claim-card-form .kv-claim-grid-field .form-group > label {
+    .kv-claim-card-form .kv-claim-grid-wide {
+        grid-column: 1 / -1;
+    }
+
+    .kv-claim-card-form .kv-claim-grid-field .form-group {
+        margin: 0;
+    }
+
+    .kv-claim-card-form .kv-claim-grid-field>label,
+    .kv-claim-card-form .kv-claim-grid-field .form-group>label {
         display: block;
         margin: 0 0 6px;
         line-height: 1.4;
     }
 
-    .kv-claim-card-form .kv-claim-grid-field .form-control { min-height: 36px; }
-    .kv-claim-card-form .form-control[aria-invalid="true"] { border-color: #b42318; }
-    .kv-claim-card-form .kv-claim-grid-field textarea.form-control { min-height: 48px; }
+    .kv-claim-card-form .kv-claim-grid-field .form-control {
+        min-height: 36px;
+    }
+
+    .kv-claim-card-form .form-control[aria-invalid="true"] {
+        border-color: #b42318;
+    }
+
+    .kv-claim-card-form .kv-claim-grid-field textarea.form-control {
+        min-height: 48px;
+    }
+
     .kv-claim-card-form .kv-claim-grid-field .kv-claim-options {
         display: flex !important;
         flex-wrap: wrap;
@@ -85,10 +102,16 @@
         margin: 0;
     }
 
-    .kv-claim-card-form .kv-claim-office-payments { display: contents; }
-    .kv-claim-card-form .kv-claim-office-payments > .row { grid-column: 1 / -1; }
+    .kv-claim-card-form .kv-claim-office-payments {
+        display: contents;
+    }
+
+    .kv-claim-card-form .kv-claim-office-payments>.row {
+        grid-column: 1 / -1;
+    }
 
     @media (max-width: 540px) {
+
         .kv-claim-card-form .kv-claim-details-grid,
         .kv-claim-card-form .kv-claim-office-bottom {
             grid-template-columns: minmax(0, 1fr);
@@ -123,18 +146,36 @@
         gap: 6px 10px;
     }
 
-    .kv-claim-card-form .claim-items-heading { justify-content: space-between; }
-    .kv-claim-card-form .claim-items-total label { margin: 0; color: inherit; }
-    .kv-claim-card-form .claim-items-total .form-control { width: 96px; min-height: 28px; }
+    .kv-claim-card-form .claim-items-heading {
+        justify-content: space-between;
+    }
+
+    .kv-claim-card-form .claim-items-total label {
+        margin: 0;
+        color: inherit;
+    }
+
+    .kv-claim-card-form .claim-items-total .form-control {
+        width: 96px;
+        min-height: 28px;
+    }
 
     .kv-claim-card-form .claim-items-scroll {
-        max-height: 170px;
+        max-height: 200px;
         overflow: auto;
     }
 
-    .kv-claim-card-form .claim-items-scroll table { margin: 0; }
-    .kv-claim-card-form .claim-items-scroll .form-control { min-width: 75px; }
-    .kv-claim-card-form .claim-items-scroll input[type="date"] { min-width: 122px; }
+    .kv-claim-card-form .claim-items-scroll table {
+        margin: 0;
+    }
+
+    .kv-claim-card-form .claim-items-scroll .form-control {
+        min-width: 75px;
+    }
+
+    .kv-claim-card-form .claim-items-scroll input[type="date"] {
+        min-width: 122px;
+    }
 
     .kv-claim-card-form .claim-terms-box {
         margin-bottom: 10px;
@@ -144,13 +185,38 @@
         background: #f8fafc;
     }
 
-    .kv-claim-card-form .claim-terms-box > :last-child { margin-bottom: 0; }
-    .kv-claim-card-form .claim-right-column { margin-bottom: 15px; min-width: 0; }
-    .kv-claim-card-form .claim-right-column .claim-card { height: auto; }
-    .kv-claim-card-form .claim-items-card { margin-bottom: 8px; }
-    .kv-claim-card-form .claim-acknowledgment { display: flex; gap: 7px; align-items: baseline; font-weight: normal; }
-    .kv-claim-card-form .claim-acknowledgment input { flex: 0 0 auto; }
-    .kv-claim-card-form .kv-claim-grid-field.form-group { margin: 0; }
+    .kv-claim-card-form .claim-terms-box> :last-child {
+        margin-bottom: 0;
+    }
+
+    .kv-claim-card-form .claim-right-column {
+        margin-bottom: 15px;
+        min-width: 0;
+    }
+
+    .kv-claim-card-form .claim-right-column .claim-card {
+        height: auto;
+    }
+
+    .kv-claim-card-form .claim-items-card {
+        margin-bottom: 8px;
+    }
+
+    .kv-claim-card-form .claim-acknowledgment {
+        display: flex;
+        gap: 7px;
+        align-items: baseline;
+        font-weight: normal;
+    }
+
+    .kv-claim-card-form .claim-acknowledgment input {
+        flex: 0 0 auto;
+    }
+
+    .kv-claim-card-form .kv-claim-grid-field.form-group {
+        margin: 0;
+    }
+
     .kv-claim-card-form .claim-approval {
         display: flex;
         flex-wrap: wrap;
@@ -159,10 +225,18 @@
         gap: 6px 10px;
         margin: 0 auto 8px;
     }
-    .kv-claim-card-form .claim-approval label { margin: 0; }
-    .kv-claim-card-form .claim-approval .form-control { width: 150px; }
+
+    .kv-claim-card-form .claim-approval label {
+        margin: 0;
+    }
+
+    .kv-claim-card-form .claim-approval .form-control {
+        width: 150px;
+    }
 
     @media (max-width: 991px) {
-        .kv-claim-card-form .claim-equal-height > [class*="col-md-"] { width: 100%; }
+        .kv-claim-card-form .claim-equal-height>[class*="col-md-"] {
+            width: 100%;
+        }
     }
 </style>
