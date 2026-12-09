@@ -199,7 +199,32 @@
     }
 
     .kv-claim-card-form .claim-items-card {
-        margin-bottom: 8px;
+        margin-bottom: 15px;
+    }
+
+    @media screen {
+        .kv-claim-card-form .claim-right-column .claim-items-card {
+            max-height: 260px;
+            height: 260px;
+            overflow: hidden;
+        }
+
+        .kv-claim-card-form .claim-items-card > .claim-card-body {
+            display: flex;
+            flex-direction: column;
+            min-height: 0;
+        }
+
+        .kv-claim-card-form .claim-items-scroll thead th {
+            font-size: 0.75em;
+            white-space: nowrap;
+            overflow-wrap: anywhere;
+        }
+
+        .kv-claim-card-form .claim-items-scroll td:last-child ul {
+            padding: 0;
+            margin: 0;
+        }
     }
 
     .kv-claim-card-form .claim-acknowledgment {

@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
+use App\Company;
 use App\User;
 use App\Location;
 use Closure;
@@ -28,22 +29,12 @@ class UserController extends Controller
 
     private function locationOptions(): array
     {
-        $query = Location::query()->orderBy('locations.location');
-        $columns = ['locations.id', 'locations.location', 'locations.status'];
-        if (Schema::hasColumn('locations', 'company_id')) {
-            $query->leftJoin('companies', 'companies.id', '=', 'locations.company_id');
-            $columns[] = 'companies.name as company_name';
-        }
-
-        $locations = $query->get($columns);
+        $locations = Location::query()->orderBy('location')->get(['id', 'location', 'status']);
 
         return [
             $locations->pluck('location', 'id'),
             $locations->mapWithKeys(function (Location $location) {
                 $label = $location->location;
-                if ($location->company_name) {
-                    $label .= ' — '.$location->company_name;
-                }
                 if ((string) $location->status !== '1') {
                     $label .= ' (Archived)';
                 }
@@ -54,6 +45,13 @@ class UserController extends Controller
         ];
     }
 
+    private function companyOptions(): ?\Illuminate\Support\Collection
+    {
+        return Schema::hasColumn('users', 'company_id')
+            ? Company::orderBy('name')->pluck('name', 'id')
+            : null;
+    }
+
     /**
      * Display a listing of the resource.
      *
@@ -61,7 +59,7 @@ class UserController extends Controller
      */
     public function index()
     {
-        $users = \App\Support\SettingsRecordStatus::apply(User::query(), 'users.status')->get();
+        $users = \App\Support\SettingsRecordStatus::apply(User::with('company:id,name'), 'users.status')->get();
         // $users = \DB::table('users')
         //     ->leftJoin('user_locations', 'users.id', '=', 'user_locations.user')
         //     ->leftJoin('locations', 'locations.id', '=', 'user_locations.location')
@@ -79,8 +77,8 @@ class UserController extends Controller
     {
         $roles = $this->roles;
         [$locations, $accessLocations, $activeLocationIds] = $this->locationOptions();
-
-        return view('users.create', compact('roles', 'locations', 'accessLocations', 'activeLocationIds'));
+        $companies = $this->companyOptions();
+        return view('users.create', compact('roles', 'locations', 'accessLocations', 'activeLocationIds', 'companies'));
     }
 
     /**
@@ -130,6 +128,7 @@ class UserController extends Controller
 
         $roles = $this->roles;
         [$locations, $accessLocations, $activeLocationIds] = $this->locationOptions();
+        $companies = $this->companyOptions();
 
         $module_data = array_filter(
             explode(',', (string) $user->module_access),
@@ -150,6 +149,7 @@ class UserController extends Controller
             'locations',
             'accessLocations',
             'activeLocationIds',
+            'companies',
             'selLocations',
             'selEmailLocations',
             'module_data'
@@ -227,6 +227,7 @@ class UserController extends Controller
         return [
             'name' => ['required', 'string', 'max:255'],
             'role' => ['required', Rule::in(array_keys($this->roles))],
+            'company_id' => ['sometimes', 'nullable', 'integer', 'exists:companies,id'],
             'location' => ['required', 'array', 'min:1'],
             'location.*' => ['integer', 'distinct', Rule::exists('locations', 'id')->where(
                 fn ($query) => $query->where(fn ($available) => $available->where('status', '1')->orWhereIn('id', $assignedIds))
@@ -240,13 +241,18 @@ class UserController extends Controller
 
     private function userDetails(Request $request, array $data): array
     {
-        return [
+        $details = [
             'name' => $data['name'],
             'phone' => $request->input('phone'),
             'role' => $data['role'],
             'module_access' => implode(',', $data['moduleList'] ?? []),
             'claim' => $request->input('claim'),
         ];
+        if (array_key_exists('company_id', $data)) {
+            $details['company_id'] = $data['company_id'] ?: null;
+        }
+
+        return $details;
     }
 
     private function syncLocations(User $user, array $data): void

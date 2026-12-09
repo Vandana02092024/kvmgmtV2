@@ -48,7 +48,6 @@
 			margin: 0;
 		}
 	}
-
 	.office-use-section {
 		padding: 10px 20px;
 		background: #eee;
@@ -176,6 +175,14 @@
 										<label>Telephone Number <span class="text-danger">*</span></label>
 										<div>
 											<input type="text" name="telephone_number" id="telephone_number" class="form-control fetch_results">
+										</div>
+									</div>
+								</div>
+								<div class="kv-claim-grid-field">
+									<div class="form-group">
+										<label>Address <span class="text-danger">*</span></label>
+										<div>
+											<textarea class="form-control fetch_results" name="address" id="address" rows="1" style="min-height:48px"></textarea>
 										</div>
 									</div>
 								</div>
@@ -364,14 +371,6 @@
 										<input type="text" id="staff-original-claim-number" name="claim_detail" class="form-control" value="{{ old('claim_detail') }}">
 									</div>
 								</div>
-								<div class="kv-claim-grid-field kv-claim-grid-wide">
-									<div class="form-group">
-										<label>Address <span class="text-danger">*</span></label>
-										<div>
-											<textarea class="form-control fetch_results" name="address" id="address" rows="1" style="min-height:48px"></textarea>
-										</div>
-									</div>
-								</div>
 							</div>
 						</div>
 					</div>
@@ -379,7 +378,7 @@
 
 				<!-- right side -->
 				<div class="col-md-6 col-12 claim-right-column">
-					<div class="claim-card claim-items-card" style="margin-bottom: 15px;">
+					<div class="claim-card claim-items-card">
 						<div class="claim-card-heading claim-items-heading" l>
 							<div>
 								<h4>DESCRIBE ITEM(S):</h4>

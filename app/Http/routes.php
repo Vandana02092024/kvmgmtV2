@@ -110,7 +110,7 @@ Route::resource('order', 'OrderController');
 Route::resource('location', 'LocationController');
 Route::middleware(\Illuminate\Routing\Middleware\SubstituteBindings::class)->group(function () {
     Route::get('company/{company}/logo', 'CompanyController@logo')->name('company.logo');
-    Route::resource('company', 'CompanyController')->only(['index', 'create', 'store', 'edit', 'update']);
+    Route::resource('company', 'CompanyController')->only(['index', 'create', 'store', 'edit', 'update', 'destroy']);
 });
 Route::resource('report', 'Customer_problemController');
 Route::resource('service', 'Customer_serviceController');

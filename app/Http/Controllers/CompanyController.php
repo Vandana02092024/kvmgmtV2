@@ -3,9 +3,9 @@
 namespace App\Http\Controllers;
 
 use App\Company;
-use App\Location;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Validation\Rule;
 use Illuminate\Validation\ValidationException;
@@ -15,37 +15,61 @@ class CompanyController extends Controller
     public function index(Request $request)
     {
         $this->authorizeSettings($request);
-        return view('companies.index', ['companies' => Company::with('locations:id,company_id,location')->orderBy('name')->get()]);
+        return view('companies.index', ['companies' => Company::orderBy('name')->get()]);
     }
 
     public function create(Request $request)
     {
         $this->authorizeSettings($request);
-        return $this->form(new Company());
+        return view('companies.form', ['company' => new Company()]);
     }
 
     public function edit(Request $request, Company $company)
     {
-        $this->authorizeSettings($request);
-        return $this->form($company);
+        $this->authorizeOwner($request);
+        return view('companies.form', compact('company'));
     }
 
     public function store(Request $request)
     {
+        $this->authorizeSettings($request);
         return $this->save($request, new Company());
     }
 
     public function update(Request $request, Company $company)
     {
+        $this->authorizeOwner($request);
         return $this->save($request, $company);
+    }
+
+    public function destroy(Request $request, Company $company)
+    {
+        $this->authorizeOwner($request);
+        $logoPath = DB::transaction(function () use ($company) {
+            $record = Company::lockForUpdate()->findOrFail($company->id);
+            if (Schema::hasColumn('users', 'company_id') && $record->users()->exists()) {
+                throw ValidationException::withMessages([
+                    'company_delete' => 'This company is assigned to users. Reassign them or clear their company in Settings → Users before deleting it.',
+                ]);
+            }
+
+            // The earlier location-assignment feature used a restrictive FK.
+            $record->locations()->update(['company_id' => null]);
+            $record->delete();
+
+            return $record->logo_path;
+        });
+
+        if ($logoPath) {
+            Storage::disk('local')->delete($logoPath);
+        }
+
+        return redirect()->route('company.index')->with('message', 'Company deleted.');
     }
 
     public function logo(Request $request, Company $company)
     {
-        abort_unless($this->canManage($request) || $company->locations()
-            ->where('locations.status', '1')
-            ->whereIn('locations.id', DB::table('user_locations')->where('user', $request->user()->id)->select('location'))
-            ->exists(), 404);
+        abort_unless($this->canManage($request) || (string) $request->user()->company_id === (string) $company->id, 404);
 
         $disk = Storage::disk('local');
         abort_unless($company->logo_path && $disk->exists($company->logo_path), 404);
@@ -55,23 +79,8 @@ class CompanyController extends Controller
         ]);
     }
 
-    private function form(Company $company)
-    {
-        $locations = Location::query()->where(function ($query) use ($company) {
-            $query->where(function ($available) {
-                $available->whereNull('company_id')->where('status', '1');
-            });
-            if ($company->exists) {
-                $query->orWhere('company_id', $company->id);
-            }
-        })->orderBy('location')->get(['id', 'location', 'location_code', 'company_id', 'status']);
-
-        return view('companies.form', compact('company', 'locations'));
-    }
-
     private function save(Request $request, Company $company)
     {
-        $this->authorizeSettings($request);
         $request->merge(['name' => is_string($request->input('name')) ? trim($request->input('name')) : $request->input('name')]);
         $nameRule = Rule::unique('companies', 'name');
         if ($company->exists) {
@@ -80,8 +89,6 @@ class CompanyController extends Controller
         $data = $request->validate([
             'name' => ['required', 'string', 'max:120', $nameRule],
             'logo' => ['nullable', 'image', 'mimes:png,jpg,jpeg,webp', 'max:2048', 'dimensions:max_width=2000,max_height=2000'],
-            'locations' => ['sometimes', 'array'],
-            'locations.*' => ['integer', 'distinct', 'exists:locations,id'],
         ]);
 
         $disk = Storage::disk('local');
@@ -98,19 +105,6 @@ class CompanyController extends Controller
                     $record->logo_path = $newLogo;
                 }
                 $record->save();
-
-                $selected = $data['locations'] ?? [];
-                $locations = Location::whereIn('id', $selected)->orderBy('id')->lockForUpdate()->get();
-                if ($locations->count() !== count($selected) || $locations->contains(function ($location) use ($record) {
-                    return $location->company_id !== null
-                        ? (int) $location->company_id !== (int) $record->id
-                        : (string) $location->status !== '1';
-                })) {
-                    throw ValidationException::withMessages(['locations' => 'A selected location is no longer available. Review the assignments and try again.']);
-                }
-
-                $record->locations()->whereNotIn('id', $selected)->update(['company_id' => null]);
-                Location::whereIn('id', $selected)->update(['company_id' => $record->id]);
 
                 return $oldLogo;
             });
@@ -131,6 +125,11 @@ class CompanyController extends Controller
     private function authorizeSettings(Request $request): void
     {
         abort_unless($this->canManage($request), 403);
+    }
+
+    private function authorizeOwner(Request $request): void
+    {
+        abort_unless($request->user()?->role === 'Owner', 403);
     }
 
     private function canManage(Request $request): bool

@@ -1,6 +1,5 @@
 <!-- @php
     $currentSection = Request::segment(1);
-    $activeLocationName = collect(session()->get('all_locations', []))->get(session()->get('location_id'), 'Current Store');
     $companyOverview = $currentSection == 'dashboard' && !request()->query('location_scope');
     $navigation = [
         ['key' => 'dashboard', 'label' => 'Store Dashboard', 'icon' => 'fa-th-large', 'url' => url('/dashboard?location_scope='.session()->get('location_id')), 'sections' => ['dashboard']],
@@ -137,7 +136,7 @@
         <div class="kv-topbar-right">
             <form class="kv-location" method="POST" action="{{ url('/setlocation') }}" aria-label="Change current location">
                 {{ csrf_field() }}
-                <i class="fa fa-building-o"></i>
+                <span class="kv-location-dot" aria-hidden="true"></span>
                 <label class="sr-only" for="kvCurrentLocation">Current location</label>
                 <span class="kv-location-label">LOCATION:</span>
                 @if($currentSection === 'dashboard' && request()->has('week') && isset($dashboardWeekStart))
@@ -195,18 +194,6 @@
             <a class="kv-tab kv-tab-dashboard {{ $currentSection == 'dashboard' ? 'is-active' : '' }}" href="{{ url('/dashboard') }}">
                 <i class="fa fa-building-o"></i><span>Company Dashboard</span>
             </a>
-            @php $companySettingsSections = ['company', 'location', 'user', 'product', 'seller', 'vendor', 'category']; @endphp
-            <div class="dropdown kv-settings-nav {{ in_array($currentSection, $companySettingsSections) ? 'is-active' : '' }} kv-settings-nav-company">
-                <button class="kv-tab dropdown-toggle {{ in_array($currentSection, $companySettingsSections) ? 'is-active' : '' }}" type="button" id="kvSettingsMenu" aria-haspopup="true" aria-expanded="false">
-                    <i class="fa fa-cog"></i><span>Settings</span><i class="fa fa-chevron-down kv-settings-caret"></i>
-                </button>
-                <ul class="dropdown-menu dropdown-menu-right kv-settings-menu" aria-labelledby="kvSettingsMenu">
-                    <li class="kv-settings-heading">Company settings</li>
-                    @foreach(array_slice($companySettingsNavigation, 1) as $item)
-                        <li class="{{ in_array($currentSection, $item['sections']) ? 'active' : '' }}"><a href="{{ $item['url'] }}"><i class="fa {{ $item['icon'] }}"></i> {{ $item['label'] }}</a></li>
-                    @endforeach
-                </ul>
-            </div>
         @else
             @foreach($navigation as $item)
                 @continue($currentSection === 'dashboard' && $item['key'] !== 'dashboard' && (
@@ -218,9 +205,25 @@
                     <i class="fa {{ $item['icon'] }}"></i><span>{{ $item['label'] }}</span>
                 </a>
             @endforeach
-        @if(in_array(Auth::user()->role, ['Owner', 'Admin']))
+        @endif
+        </div>
+
+        @if($showCompanySettingsTabs)
+            @php $companySettingsSections = ['company', 'location', 'user', 'product', 'seller', 'vendor', 'category']; @endphp
+            <div class="dropdown kv-settings-nav {{ in_array($currentSection, $companySettingsSections) ? 'is-active' : '' }}">
+                <button class="kv-tab dropdown-toggle {{ in_array($currentSection, $companySettingsSections) ? 'is-active' : '' }}" type="button" id="kvSettingsMenu" aria-haspopup="true" aria-expanded="false">
+                    <i class="fa fa-cog"></i><span>Settings</span><i class="fa fa-chevron-down kv-settings-caret"></i>
+                </button>
+                <ul class="dropdown-menu dropdown-menu-right kv-settings-menu" aria-labelledby="kvSettingsMenu">
+                    <li class="kv-settings-heading">Company settings</li>
+                    @foreach(array_slice($companySettingsNavigation, 1) as $item)
+                        <li class="{{ in_array($currentSection, $item['sections']) ? 'active' : '' }}"><a href="{{ $item['url'] }}"><i class="fa {{ $item['icon'] }}"></i> {{ $item['label'] }}</a></li>
+                    @endforeach
+                </ul>
+            </div>
+        @elseif($canOpenCompanyDashboard)
             @php $settingsSections = ['company', 'location', 'user', 'menu', 'category', 'product', 'seller', 'vendor', 'sale', 'discount', 'adjustment', 'receipt', 'payrollcategory', 'payrolldepartment', 'payrollemployee', 'asign_loaction']; @endphp
-            <div class="dropdown kv-settings-nav {{ in_array($currentSection, $settingsSections) ? 'is-active' : '' }} {{ $companyOverview ? 'kv-settings-nav-company' : '' }}">
+            <div class="dropdown kv-settings-nav {{ in_array($currentSection, $settingsSections) ? 'is-active' : '' }}">
                 <button class="kv-tab dropdown-toggle {{ in_array($currentSection, $settingsSections) ? 'is-active' : '' }}" type="button" id="kvSettingsMenu" aria-haspopup="true" aria-expanded="false">
                     <i class="fa fa-cog"></i><span>Settings</span><i class="fa fa-chevron-down kv-settings-caret"></i>
                 </button>
@@ -248,14 +251,6 @@
                 </ul>
             </div>
         @endif
-        @endif
-        </div>
-        <div class="kv-nav-context-wrap">
-            <div class="kv-nav-context" aria-label="Current store">
-                <i class="fa fa-map-marker"></i>
-                <span>{{ $companyOverview ? 'Company Overview' : ($dashboardStore->location ?? $activeLocationName) }}</span>
-            </div>
-        </div>
     </div>
     
 <!-- Page Loading Overlay -->

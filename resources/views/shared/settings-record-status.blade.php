@@ -12,7 +12,7 @@
         <input type="hidden" name="location" value="{{ request('location') }}">
     @endif
     <div class="kv-settings-status-field">
-        <label for="settings-record-status">Record status</label>
+        <label class="sr-only" for="settings-record-status">Record status</label>
         <select class="form-control" id="settings-record-status" name="record_status" onchange="this.form.requestSubmit()">
             <option value="active" @selected($recordStatus === 'active')>Active</option>
             <option value="inactive" @selected($recordStatus === 'inactive')>Inactive / Archived</option>
@@ -20,3 +20,28 @@
         </select>
     </div>
 </form>
+<script>
+(function (form) {
+    const scope = form.closest('.container-fluid') || form.parentElement;
+
+    function placeBesideSearch(wrapper) {
+        const search = wrapper && wrapper.querySelector('.dataTables_filter');
+        if (!search || search.contains(form) || !scope.contains(search)) return;
+
+        search.classList.add('kv-settings-table-search');
+        const column = search.parentElement;
+        if (column.matches('.col-sm-6') && column.parentElement.matches('.row')) {
+            column.classList.add('kv-settings-search-column');
+            column.parentElement.classList.add('kv-settings-table-toolbar');
+        }
+        search.appendChild(form);
+    }
+
+    $(document).on('init.dt.kvSettingsStatus', function (event, settings) {
+        placeBesideSearch(settings.nTableWrapper);
+    });
+    $(function () {
+        placeBesideSearch(scope.querySelector('.dataTables_wrapper'));
+    });
+})(document.currentScript.previousElementSibling);
+</script>

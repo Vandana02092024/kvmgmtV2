@@ -218,7 +218,7 @@
 
                         <a class="v-btn v-btn-primary pull-right"
                            href="{{ url('/salesection/create') }}">
-                            <i class="fa fa-plus"></i> New Week Report
+                            <i class="fa fa-plus"></i> NEW WEEK REPORT
                         </a>
                     </h3>
                 </div>

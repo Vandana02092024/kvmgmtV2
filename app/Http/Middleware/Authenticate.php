@@ -31,7 +31,8 @@ class Authenticate
         $user = Auth::guard($guard)->user();
         $globalSettings = in_array($user->role, ['Owner', 'Admin'], true)
             && $request->routeIs('company.*', 'user.*');
-        if (!$globalSettings && $request->segment(1) !== 'setlocation' && $session->has('location_id')) {
+        if (!$globalSettings && !$request->routeIs('company.logo')
+            && $request->segment(1) !== 'setlocation' && $session->has('location_id')) {
             $locationId = $session->get('location_id');
             $stillAssigned = $locationId && DB::table('user_locations')
                 ->join('locations', 'locations.id', '=', 'user_locations.location')

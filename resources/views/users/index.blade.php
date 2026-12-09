@@ -46,6 +46,7 @@
 							                <th>EMAIL</th>
 							                <th>PHONE</th>
 							                <th>ROLE</th>
+							                <th>COMPANY</th>
 							                <th>ACTION</th>
 							            </tr>
 							        </thead>
@@ -56,6 +57,7 @@
 			                                <td>{{ $user->email }}</td>
 			                                <td>{{ $user->phone }}</td>
 			                                <td>{{ $user->role }}</td>
+			                                <td>{{ $user->company?->name ?? '—' }}</td>
 			                                <td>
 			                                    {!! Form::open(array('route' => ['user.destroy', $user->id], 'method'=>'DELETE', 'class' => 'delete')) !!}
 

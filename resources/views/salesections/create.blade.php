@@ -255,7 +255,7 @@ $dates = getDatesFromRange($sDate, $eDate);
                         </li>
                         <input class="v-btn v-btn-primary" type="submit" name="submit" id="weekDatapick" value="FILTER">
                   </form>
-                  <input type="button" name="" value="Labor Report" onclick="gotoLaborRep()" class="v-btn v-btn-primary pull-right bg-light">
+                  <input type="button" name="" value="LABOR REPORT" onclick="gotoLaborRep()" class="v-btn v-btn-primary pull-right bg-light">
                   <a class="v-btn v-btn-primary" href="{{ url('/salesection') }}"><i class="fa fa-arrow-left " style="margin-right: 5px"> </i>BACK</a>
 
                   </ul>

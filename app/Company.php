@@ -13,26 +13,9 @@ class Company extends Model
         return $this->hasMany(Location::class);
     }
 
-    public static function forUserLocation(User $user, ?int $locationId): ?self
+    public function users()
     {
-        if (!\Illuminate\Support\Facades\Schema::hasColumn('locations', 'company_id')) {
-            return null;
-        }
-
-        $assigned = Location::query()
-            ->join('user_locations', 'user_locations.location', '=', 'locations.id')
-            ->where('user_locations.user', $user->id)
-            ->where('locations.status', '1');
-
-        if ($locationId) {
-            $location = (clone $assigned)->where('locations.id', $locationId)->first(['locations.company_id']);
-            if ($location) {
-                return $location->company_id ? self::find($location->company_id) : null;
-            }
-        }
-
-        $companyIds = $assigned->distinct()->pluck('locations.company_id');
-        return $companyIds->count() === 1 && $companyIds->first() ? self::find($companyIds->first()) : null;
+        return $this->hasMany(User::class);
     }
 
     public function logoUrl(): ?string

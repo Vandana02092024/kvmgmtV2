@@ -7,80 +7,20 @@
 @endforeach
 @include('reimbursements.claim-card-styles')
 <style>
-body.kv-public-claim .main-content{float:none;width:100%;padding:0!important;margin:0!important}
-
-body.kv-public-claim {
-    font-size: var(--kv-text-body, 16px);
-    line-height: 1.5;
-}
-
-.kv-public-claim .kv-claim-form-page {
-    padding: clamp(12px, 2vw, 28px) clamp(12px, 2.2vw, 32px) 24px;
-}
-
-.kv-public-claim .kv-claim-form-page > .container-fluid {
-    max-width: 1500px;
-    margin-inline: auto;
-}
-
-.kv-public-claim .kv-claims-hero {
-    margin-top: 0;
-    margin-bottom: 16px;
-    padding: 14px 18px;
-    text-align: center;
-}
-
-.kv-public-claim .kv-claims-hero .kv-claim-page-title {
-    margin: 0;
-    font-size: clamp(19px, calc(15px + .8vw), 26px);
-    line-height: 1.25;
-    letter-spacing: .02em;
+@font-face {
+    font-family: 'Open Sans';
+    src: url('{{ asset('fonts/open-sans.ttf') }}') format('truetype');
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
 }
 
 .kv-public-claim .kv-public-claim-store {
-    margin: 4px 0 0;
+    align-self: center;
     color: #e3eef8;
-    font-size: var(--kv-text-body);
-}
-
-.kv-public-claim .claim-card-heading h4 {
-    font-size: var(--kv-text-field, 16px) !important;
-    line-height: 1.35;
-}
-
-.kv-public-claim .kv-claim-card-form :is(label, p, button) {
-    font-size: var(--kv-text-body);
-}
-
-.kv-public-claim .kv-claim-card-form :is(.form-control, .kv-claim-proof-amount) {
-    font-size: var(--kv-text-field, var(--kv-text-body));
-}
-
-.kv-public-claim .claim-items-scroll th {
     font-size: var(--kv-text-caption);
-}
-
-.kv-public-claim .kv-claim-proof-amount {
-    max-width: 100%;
-    min-height: 32px;
-    padding: 4px 8px;
-    border: 1px solid #b9c9dc;
-    border-radius: 6px;
-}
-
-.kv-public-claim #claimSubmitButton {
-    min-height: 40px;
-    padding-inline: 20px;
-}
-
-.kv-public-claim .claim-items-card {
-    margin-bottom: 16px;
-}
-
-@media (max-width: 767px) {
-    .kv-public-claim .kv-claim-form-page > .container-fluid { padding-inline: 8px; }
-    .kv-public-claim .kv-claim-form-page .row.claim-equal-height { margin-inline: -8px; }
-    .kv-public-claim .kv-claim-form-page .claim-equal-height > [class*="col-md-"] { padding-inline: 8px; }
+    font-weight: 600;
+    text-align: end;
 }
 
 .kv-public-claim .kv-claim-card-form input[readonly]{background:#f8fafc}
@@ -93,6 +33,7 @@ body.kv-public-claim {
 .kv-public-claim .claim-item-amount input{padding-left:20px!important}
 .kv-public-claim .claim-item-amount .dolor{position:absolute;top:10px;left:9px}
 .kv-public-claim .errors{padding:12px 16px;margin-bottom:16px;border:1px solid #ebc1bd;border-radius:8px;background:#fff0ef;color:#8b2b25}
+.kv-public-claim .main-content:has(.kv-claim-result) { padding: 0; }
 .kv-public-claim .kv-claim-result {
     display: grid;
     align-items: center;

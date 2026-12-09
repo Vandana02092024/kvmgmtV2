@@ -93,6 +93,68 @@ body>header.kv-topbar {
     object-position: left center;
 }
 
+.kv-company-table.table {
+    margin-bottom: 0;
+}
+
+.kv-section-company .main-content .widget .kv-company-table.table > thead > tr > th,
+.kv-section-company .main-content .widget .kv-company-table.table > tbody > tr > :is(th, td) {
+    padding: 6px 12px;
+    vertical-align: middle;
+}
+
+.kv-company-table .kv-company-logo-column {
+    width: 96px;
+}
+
+.kv-company-table .kv-company-actions-column {
+    width: 112px;
+}
+
+.kv-company-table .kv-company-logo-preview {
+    display: block;
+    width: 56px;
+    height: 28px;
+    margin: 0;
+}
+
+.kv-company-actions {
+    display: flex;
+    gap: 6px;
+}
+
+.kv-company-actions form {
+    margin: 0;
+}
+
+.kv-company-action {
+    display: inline-grid;
+    width: 32px;
+    height: 32px;
+    place-items: center;
+    padding: 0;
+    border: 1px solid #dce5ef;
+    border-radius: 6px;
+    color: #205488;
+    background: #fff;
+    font-size: 14px;
+}
+
+.kv-company-action:hover,
+.kv-company-action:focus-visible {
+    color: #153f68;
+    background: #ebf4ff;
+}
+
+.kv-company-action.kv-company-delete {
+    color: #ad3028;
+}
+
+.kv-company-action.kv-company-delete:hover,
+.kv-company-action.kv-company-delete:focus-visible {
+    background: #fff0ef;
+}
+
 .kv-settings-status-filter {
     display: flex;
     justify-content: flex-end;
@@ -103,18 +165,48 @@ body>header.kv-topbar {
     width: min(100%, 220px);
 }
 
-.kv-settings-status-field label {
-    display: block;
-    margin-bottom: 5px;
-    color: var(--kv-ink);
-    font-size: 13px;
-    font-weight: 600;
-}
-
 .kv-settings-status-field select.form-control {
     width: 100%;
     min-height: 38px;
     padding: 6px 10px;
+}
+
+.kv-settings-table-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+}
+
+.kv-settings-table-toolbar > .col-sm-6 {
+    float: none;
+    width: auto;
+}
+
+.kv-settings-table-toolbar > .kv-settings-search-column {
+    flex: 1 1 370px;
+    min-width: 0;
+}
+
+.dataTables_wrapper .dataTables_filter.kv-settings-table-search {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    align-items: flex-end;
+    gap: 8px 12px;
+}
+
+.kv-settings-table-search > label {
+    margin: 0;
+}
+
+.dataTables_wrapper .dataTables_filter.kv-settings-table-search input[type="search"] {
+    min-height: 38px;
+}
+
+.kv-settings-table-search .kv-settings-status-filter {
+    flex: 0 1 190px;
+    min-width: min(100%, 170px);
+    margin: 0;
 }
 
 .kv-company-form {
@@ -180,9 +272,13 @@ body>header.kv-topbar {
     font-size: var(--kv-text-caption, 12px);
 }
 
-.kv-location i {
-    color: var(--kv-gold);
-    font-size: var(--kv-text-body, 13px);
+.kv-location-dot {
+    width: 8px;
+    height: 8px;
+    flex: 0 0 8px;
+    border-radius: 50%;
+    background: #38d596;
+    box-shadow: 0 0 0 3px rgba(56, 213, 150, .16);
 }
 
 .kv-location strong {
@@ -844,12 +940,18 @@ label {
     background: var(--kv-gold) !important;
     font-size: var(--kv-text-caption, 12px);
     font-weight: 700;
-    text-transform: none;
 }
 
 .kv-page-hero .v-btn:hover {
     border-color: #ffc247;
     background: #ffc247;
+}
+
+:is(.page-heading, .quick-info, .kv-dashboard-selection, .kv-dashboard-switch, .kv-daily-focus-heading)
+    :is(button, .btn, .v-btn, .y-btn, .kv-panel-link, [role="button"], input[type="button"], input[type="submit"], input[type="reset"]),
+.kv-settings-nav > button,
+.kv-topbar .kv-logout-button {
+    text-transform: uppercase;
 }
 
 /* .kv-page-hero .v-btn i { margin-right: 5px; } */
@@ -6035,11 +6137,6 @@ body .main-content .kv-page-hero.kv-claims-hero h3.heading>a.v-btn.kv-claim-prim
     position: relative;
 }
 
-.kv-settings-nav-company .kv-settings-menu {
-    right: auto !important;
-    left: 0 !important;
-}
-
 .kv-settings-menu {
     right: 0 !important;
     left: auto !important;
@@ -6170,7 +6267,7 @@ body {
 }
 
 .kv-module-screen label {
-    margin-bottom: 5px;
+    /* margin-bottom: 5px; */
     color: #000000;
     font-size: var(--kv-text-caption, 10px);
     font-weight: 700;
@@ -6632,29 +6729,15 @@ body {
     }
 }
 
-/* Keep the edited navigation tabs grouped instead of stretching them across the bar. */
 .kv-tabbar-inner {
-    justify-content: flex-start !important;
-    gap: 8px !important;
-}
-
-@media (min-width: 1280px) {
-    .kv-tabbar-inner {
-        justify-content: flex-start !important;
-        gap: 8px !important;
-    }
-}
-
-/* Spread the tabs across the bar and separate the location badge at the right. */
-.kv-tabbar-inner {
-    justify-content: space-between !important;
-    gap: 20px !important;
+    flex-wrap: nowrap;
+    gap: 16px;
 }
 
 .kv-tab-links {
     display: flex;
     flex: 1 1 auto;
-    flex-wrap: nowrap;
+    flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
     gap: 8px;
@@ -6665,69 +6748,20 @@ body {
     flex: 0 0 auto;
 }
 
-.kv-nav-context-wrap {
-    display: flex;
-    flex: 0 0 auto;
-    align-items: center;
-    min-height: 38px;
-    padding-left: 20px;
-    border-left: 1px solid #dfe6ef;
-}
-
-.kv-nav-context {
-    display: inline-flex;
-    flex: 0 0 auto;
-    align-items: center;
-    gap: 8px;
-    margin-left: 0;
-    padding: 7px 13px;
-    border: 1px solid #e2e8ef;
-    border-radius: 18px;
-    color: #233c59;
-    background: #fffdf5;
-    font-size: var(--kv-text-body, 13px);
-    font-weight: 700;
-    white-space: nowrap;
-}
-
-.kv-nav-context:before {
-    width: 9px;
-    height: 9px;
-    border-radius: 50%;
-    background: #f2ae32;
-    content: "";
-}
-
-.kv-nav-context>i {
-    display: none;
+.kv-tabbar-inner > .kv-settings-nav {
+    margin-inline-start: auto;
 }
 
 @media (max-width: 1279px) {
-    .kv-tabbar-inner {
-        flex-wrap: wrap !important;
-    }
-
     .kv-tab-links {
-        flex: 1 1 100%;
-        flex-wrap: wrap;
+        flex: 1 1 0;
         justify-content: flex-start;
-    }
-
-    .kv-nav-context-wrap {
-        margin-left: auto;
     }
 }
 
 @media (max-width: 767px) {
     .kv-tabbar-inner {
-        align-items: flex-start;
-        gap: 6px !important;
-    }
-
-    .kv-tab-links {
-        width: 100%;
-        flex-wrap: wrap;
-        justify-content: flex-start;
+        gap: 6px;
     }
 
     .kv-tab-links .kv-tab {
@@ -6735,17 +6769,6 @@ body {
         font-size: var(--kv-text-caption, 10px);
     }
 
-    .kv-nav-context-wrap {
-        min-height: 0;
-        padding-left: 0;
-        border-left: 0;
-    }
-
-    .kv-nav-context {
-        margin-left: 0;
-        padding: 5px 10px;
-        font-size: var(--kv-text-caption, 9px);
-    }
 }
 
 /* Bi-weekly labor report: give the wide editable matrix a clear report shell. */

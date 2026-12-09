@@ -31,13 +31,12 @@
 								<tbody>
 									@foreach($records as $record)
 									<tr>
-										<td>{{ $record->start_week }}-{{ $record->end_week }}</td>
-										<td>{{ date("m-d-Y", strtotime($record->start_date)) }} - {{ date("m-d-Y", strtotime($record->end_date)) }}</td>
-										<td>${{ number_format($record->total_amount, 2) }} </td>
+										<td data-order="{{ $record->start_week }}">{{ $record->start_week }}-{{ $record->end_week }}</td>
+										<td data-order="{{ strtotime($record->start_date) }}">{{ date("m-d-Y", strtotime($record->start_date)) }} - {{ date("m-d-Y", strtotime($record->end_date)) }}</td>
+										<td data-order="{{ $record->total_amount }}">${{ number_format($record->total_amount, 2) }}</td>
 										<td>
 											{{ link_to_route('laboursection.edit','',[$record->id],['class' => 'fa fa-pencil','data-toggle'=>"tooltip", 'data-placement'=>"left", 'title'=>"edit"]) }}
 										</td>
-										</form>
 									</tr>
 									@endforeach
 								</tbody>
@@ -49,4 +48,13 @@
 		</div>
 	</div>
 </section>
+<script>
+	$(function () {
+		$('#example').DataTable({
+			order: [],
+			pageLength: 10,
+			columnDefs: [{ targets: -1, orderable: false, searchable: false }]
+		});
+	});
+</script>
 @endsection

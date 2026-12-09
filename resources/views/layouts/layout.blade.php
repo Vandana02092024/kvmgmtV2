@@ -1,9 +1,6 @@
 <!DOCTYPE html>
 @php
-    $brandingLocation = $dashboardStore->id ?? session('location_id');
-    $brandCompany = Auth::check()
-        ? \App\Company::forUserLocation(Auth::user(), $brandingLocation ? (int) $brandingLocation : null)
-        : null;
+    $brandCompany = Auth::user()?->company;
 @endphp
 <html>
 <head>

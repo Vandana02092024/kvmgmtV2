@@ -20,7 +20,7 @@
 						LOCATIONS
 						<!-- <a class="v-btn v-btn-primary pull-right" href="{{ url('/dashboard') }}">MENU</a> -->
 						<a class="v-btn v-btn-primary pull-right" href="#addLocationModal" data-toggle="modal">NEW LOCATION</a>
-						<a href="{{url('/asign_loaction')}}"class="v-btn v-btn-primary pull-right" > Menu Asign</a>
+						<a href="{{ url('/asign_loaction') }}" class="v-btn v-btn-primary pull-right">ASSIGN MENU</a>
 					</h3>
 				</div>
 				<br />

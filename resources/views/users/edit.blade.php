@@ -75,6 +75,7 @@
                                 </select>
                                 @if ($errors->has('email_location'))<span class="help-block"><strong>{{ $errors->first('email_location') }}</strong></span>@endif
                             </div>
+                            @include('users.company-field', ['assignedCompany' => $user->company_id])
                             @include('users.location-field', ['assignedLocations' => array_values($selLocations)])
                             <div class="kv-user-field{{ $errors->has('npassword') ? ' has-error' : '' }}">
                                 <label for="npassword">NEW PASSWORD</label>
