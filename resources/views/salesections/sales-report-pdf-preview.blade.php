@@ -9,7 +9,11 @@
         · <a href="{{ route('sales-pdf.file', $pending['token']) }}" target="_blank" rel="noopener">View original PDF</a></p>
     @if($errors->any())<div class="alert alert-danger">@foreach($errors->all() as $error)<p>{{ $error }}</p>@endforeach</div>@endif
     @foreach($pending['report']['warnings'] as $warning)<div class="alert alert-warning">{{ $warning }}</div>@endforeach
-    <div class="alert alert-info">Review each PDF row against this store's daily entry field. Only matching configured fields are available. If a nonzero row has no matching field, update the store's sales settings and upload again. Discounts are positive deductions, just like manual entry. Gross sales, net sales and drawer totals are checks and are not added again. Unreadable fields remain unchanged.</div>
+    <div class="alert alert-info">Review each PDF row against this store's daily entry field. If a sales category has no name match, select its corresponding Sales field. Fields matched to another PDF row are reserved. If the correct field is missing, assign it in the store's Sales settings. Discounts are positive deductions, just like manual entry. Gross sales, net sales and drawer totals are checks and are not added again. Unreadable fields remain unchanged.</div>
+    @php
+        $mappingOptions = app(\App\Services\SalesReport\SalesReportPdfImporter::class)->mappingOptions($pending['sources'], $catalog);
+        $groupLabels = ['sale' => 'Sales', 'dis' => 'Discounts', 'adj' => 'Adjustments', 'rec' => 'Receipts'];
+    @endphp
     <form action="{{ route('sales-pdf.import') }}" method="POST" id="sales-pdf-import-form">
         {{ csrf_field() }}
         <input type="hidden" name="token" value="{{ $pending['token'] }}">
@@ -17,26 +21,25 @@
             <thead><tr><th>PDF row</th><th>Units</th><th>PDF amount</th><th>Daily amount</th><th>Daily entry field</th><th>Existing daily value</th></tr></thead>
             <tbody>
             @foreach($pending['sources'] as $index => $source)
-                <?php $selected = old('mapping.'.$index, $pending['mapping'][$index]); ?>
+                @php
+                    $selected = old('mapping.'.$index, $pending['mapping'][$index]);
+                    $canSkip = (float) $source['amount'] == 0 && ($source['unit'] === '' || (float) $source['unit'] == 0);
+                @endphp
                 <tr><td>{{ $source['name'] }}<br><small>{{ $source['section'] }}</small></td>
                     <td>{{ $source['unit'] }}</td><td>${{ $source['pdf_amount'] }}</td><td class="pdf-daily-amount" data-pdf-amount="{{ $source['pdf_amount'] }}" data-daily-amount="{{ $source['amount'] }}">${{ $source['amount'] }}</td>
                     <td><select class="form-control pdf-mapping" name="mapping[{{ $index }}]" required style="min-width:210px">
                         <option value="">Select field…</option>
-                        @if((float)$source['amount'] == 0 && ($source['unit'] === '' || (float)$source['unit'] == 0))
+                        @if($canSkip)
                             <option value="skip" {{ $selected === 'skip' ? 'selected' : '' }}>Leave unchanged (zero row)</option>
                         @endif
-                        @foreach(['sale' => 'Sales', 'dis' => 'Discounts', 'adj' => 'Adjustments', 'rec' => 'Receipts'] as $group => $label)
-                            @if(!$source['group'] || $source['group'] === $group)
-                            <optgroup label="{{ $label }}">
-                                @foreach($catalog as $key => $field)
-                                    @if($field['group'] === $group && app(\App\Services\SalesReport\SalesReportPdfImporter::class)->compatibleTarget($source, $field))
-                                    <option value="{{ $key }}" {{ $selected === $key ? 'selected' : '' }}>{{ $label }} — {{ $field['name'] }}</option>
-                                    @endif
-                                @endforeach
-                            </optgroup>
-                            @endif
+                        @foreach($mappingOptions[$index] as $key => $field)
+                            <option value="{{ $key }}" @selected($selected === $key)>{{ $groupLabels[$field['group']] }} — {{ $field['name'] }}</option>
                         @endforeach
-                    </select></td><td class="pdf-existing"></td>
+                    </select>
+                    @if(!$mappingOptions[$index] && !$canSkip)
+                        <small class="help-block">No eligible field is assigned to this store for this row.</small>
+                    @endif
+                    </td><td class="pdf-existing"></td>
                 </tr>
             @endforeach
             </tbody>

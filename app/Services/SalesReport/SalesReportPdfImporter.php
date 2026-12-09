@@ -154,11 +154,32 @@ class SalesReportPdfImporter
         return (!$source['group'] || $source['group'] === $target['group']) && $this->key($target['name']) === $key;
     }
 
+    public function mappingOptions(array $sources, array $catalog): array
+    {
+        $options = [];
+        $reserved = [];
+        foreach ($sources as $index => $source) {
+            $options[$index] = array_filter($catalog, fn ($target) => $this->compatibleTarget($source, $target));
+            $reserved += $options[$index];
+        }
+
+        $availableSales = array_filter(array_diff_key($catalog, $reserved), fn ($target) => $target['group'] === 'sale');
+        foreach ($sources as $index => $source) {
+            if (!$options[$index] && $source['group'] === 'sale' && ($source['section'] ?? null) === 'Sales category'
+                && !isset($this->aliases[$this->key($source['name'])])) {
+                $options[$index] = $availableSales;
+            }
+        }
+
+        return $options;
+    }
+
     public function plan(array $sources, array $mapping, array $catalog, array $context)
     {
         if (count($mapping) !== count($sources)) {
             throw new RuntimeException('Review every PDF row before importing.');
         }
+        $options = $this->mappingOptions($sources, $catalog);
         $rows = array();
         foreach ($sources as $index => $source) {
             $key = isset($mapping[$index]) ? $mapping[$index] : '';
@@ -169,8 +190,8 @@ class SalesReportPdfImporter
                 throw new RuntimeException('Select a configured field for ' . $source['name'] . '. Only zero rows can be omitted.');
             }
             $target = $catalog[$key];
-            if (!$this->compatibleTarget($source, $target)) {
-                throw new RuntimeException('Incorrect daily entry field for ' . $source['name'] . '. Configure the matching field for this store before importing.');
+            if (!isset($options[$index][$key])) {
+                throw new RuntimeException('Incorrect daily entry field for ' . $source['name'] . '. Select an available field for this row in the preview.');
             }
             if (isset($rows[$key])) {
                 throw new RuntimeException('Two PDF rows map to ' . $target['name'] . '. They must not be combined silently.');

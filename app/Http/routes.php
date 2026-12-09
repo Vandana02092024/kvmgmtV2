@@ -118,6 +118,7 @@ Route::middleware(\Illuminate\Routing\Middleware\SubstituteBindings::class)->gro
 Route::resource('report', 'Customer_problemController');
 Route::resource('service', 'Customer_serviceController');
 Route::resource('menu', 'MenuController');
+Route::match(['GET', 'POST'], 'reimbursement/filter', 'ReimbursementController@index')->name('reimbursement/filter');
 Route::resource('reimbursement', 'ReimbursementController');
 Route::post('claim-form-links/send', 'ClaimFormLinkController@send')->middleware('throttle:5,1')->name('claim-links.send');
 Route::post('claim-form-links/send-prefilled', 'ClaimFormLinkController@sendPrefilled')->middleware('throttle:5,1')->name('claim-links.send-prefilled');
@@ -144,8 +145,6 @@ Route::get('salesection/filter/data/{count?}', ['as' => 'salesection.filter.data
 
 Route::get('products/{id?}', 'ProductController@index');
 
-Route::post('reimbursement/filter', ['as' => 'reimbursement/filter', 'uses' => 'ReimbursementController@index']);
-Route::get('reimbursement/filter', ['as' => 'reimbursement/filter', 'uses' => 'ReimbursementController@index']);
 Route::get('history', ['as' => 'history', 'uses' => 'LaboursectionController@history']);
 Route::get('vArchive/{id}', ['as' => 'seller.vArchive', 'uses' => 'SellerController@vArchive']);
 
@@ -177,13 +176,12 @@ Route::get('resetlocationreceipt/{id}', ['as' => 'resetlocationreceipt', 'uses' 
 
 Route::post('showSeller', ['as' => 'showSeller', 'uses' => 'OrderController@showSeller']);
 Route::post('searchOrder', ['as' => 'searchOrder', 'uses' => 'OrderController@searchOrder']);
-Route::get('searchOrder', ['as' => 'searchOrder', 'uses' => 'OrderController@index']);
+Route::get('searchOrder', 'OrderController@index');
 Route::post('changeSessionValue', ['as' => 'changeSessionValue', 'uses' => 'SetlocationController@changeSessionValue']);
 Route::post('changeVendor', ['as' => 'changeVendor', 'uses' => 'OrderController@changeVendor']);
 Route::post('addToCart', ['as' => 'addToCart', 'uses' => 'OrderController@addToCart']);
 Route::post('changeCart', ['as' => 'changeCart', 'uses' => 'OrderController@changeCart']);
-Route::post('showOrder', ['as' => 'showOrder', 'uses' => 'OrderController@showOrder']);
-Route::get('showOrder', ['as' => 'showOrder', 'uses' => 'OrderController@showOrder']);
+Route::match(['GET', 'POST'], 'showOrder', 'OrderController@showOrder')->name('showOrder');
 Route::post('saveOrder', ['as' => 'saveOrder', 'uses' => 'OrderController@saveOrder']);
 Route::get('emptyCart', ['as' => 'emptyCart', 'uses' => 'OrderController@emptyCart']);
 Route::post('sendOrderAgain', ['as' => 'sendOrderAgain', 'uses' => 'OrderController@sendOrderAgain']);
@@ -195,7 +193,7 @@ Route::post('showCategory', ['as' => 'showCategory', 'uses' => 'OrderController@
 Route::post('removeProblemSub', ['as' => 'removeProblemSub', 'uses' => 'Customer_problemController@removeProblemSub']);
 Route::post('searchGarments', ['as' => 'searchGarments', 'uses' => 'Customer_problemController@searchGarments']);
 Route::post('searchReport', ['as' => 'searchReport', 'uses' => 'Customer_problemController@searchReport']);
-Route::get('searchReport', ['as' => 'searchReport', 'uses' => 'Customer_problemController@index']);
+Route::get('searchReport', 'Customer_problemController@index');
 Route::post('changeCartUpdate', ['as' => 'changeCartUpdate', 'uses' => 'OrderController@changeCartUpdate']);
 Route::post('removeSub', ['as' => 'removeSub', 'uses' => 'ReimbursementController@removeSub']);
 Route::post('reportData', ['as' => 'reportData', 'uses' => 'ReimbursementController@reportData']);
