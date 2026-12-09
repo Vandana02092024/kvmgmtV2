@@ -18,7 +18,7 @@
                 <div class="page-heading kv-page-hero kv-claims-hero">
                     <h3 class="heading">
                         <span class="kv-claim-page-title">ZIPS REIMBURSEMENT FORM</span>
-                        <span class="kv-public-claim-store">{{ $context['store']->location }}</span>
+                        <small class="kv-public-claim-store">{{ $context['store']->location }}</small>
                     </h3>
                 </div>
             </div>
@@ -46,7 +46,7 @@
                                     @foreach(explode('|', 'Alabama|Alaska|Arizona|Arkansas|California|Colorado|Connecticut|Delaware|District of Columbia|Florida|Georgia|Hawaii|Idaho|Illinois|Indiana|Iowa|Kansas|Kentucky|Louisiana|Maine|Maryland|Massachusetts|Michigan|Minnesota|Mississippi|Missouri|Montana|Nebraska|Nevada|New Hampshire|New Jersey|New Mexico|New York|North Carolina|North Dakota|Ohio|Oklahoma|Oregon|Pennsylvania|Rhode Island|South Carolina|South Dakota|Tennessee|Texas|Utah|Vermont|Virginia|Washington|West Virginia|Wisconsin|Wyoming') as $state)<option value="{{ $state }}" @selected($claimValue('state') === $state)>{{ $state }}</option>@endforeach
                                 </select></div>
                                 @include('reimbursements.claim-public-field', ['field'=>'zip_code', 'label'=>'Zip Code', 'required'=>true])
-                                @include('reimbursements.claim-public-choice', ['field'=>'original_claim_check', 'label'=>'Do you have your original Claim check?', 'options'=>['1'=>'Yes', '0'=>'No'], 'required'=>!$handoff])
+                                @include('reimbursements.claim-public-choice', ['field'=>'original_claim_check', 'label'=>'Do you have your original Claim check?', 'options'=>['1'=>'Yes', '0'=>'No'], 'required'=>true])
                                 @include('reimbursements.claim-public-choice', ['field'=>'item', 'label'=>'Item was?', 'options'=>['1'=>'Dry Cleaned', '0'=>'Laundered', '2'=>'Alterations', '3'=>'Household'], 'locked'=>$handoff])
                                 @include('reimbursements.claim-public-choice', ['field'=>'compensation', 'label'=>'Compensation', 'options'=>['1'=>'Store Credit', '0'=>'Check', '2'=>'Split', '3'=>'Cash'], 'locked'=>$handoff, 'required'=>!$handoff])
                                 @if(!$handoff || !empty($prefill['claim_detail']))

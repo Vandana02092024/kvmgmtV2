@@ -15,6 +15,17 @@
     font-display: swap;
 }
 
+.kv-public-claim .kv-claims-hero h3.heading {
+    flex-wrap: wrap;
+    overflow: visible;
+}
+
+.kv-public-claim .kv-claims-hero :is(.kv-claim-page-title, .kv-public-claim-store) {
+    min-width: 0;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+}
+
 .kv-public-claim .kv-public-claim-store {
     align-self: center;
     color: #e3eef8;

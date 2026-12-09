@@ -101,7 +101,7 @@ class ClaimHandoff
     public static function customerSubmission(array $input, array $prefill): array
     {
         $rules = [
-            'original_claim_check' => 'nullable|in:0,1',
+            'original_claim_check' => 'required|in:0,1',
             'address' => 'required|string|max:2000',
             'city' => 'required|string|max:50',
             'state' => 'required|string|max:50',
@@ -123,10 +123,10 @@ class ClaimHandoff
             $rules[$row.'.purchase_location'] = 'required|string|max:50';
             $rules[$row.'.amount_paid'] = self::amountRules('required', 0);
         }
-        $validated = Validator::make($input, $rules)->validate();
+        $validated = Validator::make($input, $rules, [
+            'original_claim_check.required' => 'Select Yes or No for the original claim check.',
+        ])->validate();
         $result = array_replace($prefill, Arr::only($validated, self::CUSTOMER_FIELDS));
-        // An omitted optional choice is deliberately blank, including after the customer clears it.
-        $result['original_claim_check'] = $validated['original_claim_check'] ?? '';
         foreach ($prefill['items'] as $index => $item) {
             $result['items'][$index] = array_replace($item, Arr::only($validated['items'][$index], self::CUSTOMER_ITEM_FIELDS));
         }
