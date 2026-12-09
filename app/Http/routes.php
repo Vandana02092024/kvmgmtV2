@@ -36,9 +36,6 @@ Route::post('password/email', 'Auth\\PasswordController@sendResetLinkEmail')->na
 Route::get('password/reset/{token}', 'Auth\\PasswordController@showResetForm')->name('password.reset');
 Route::post('password/reset', 'Auth\\PasswordController@reset')->name('password.update');
 Route::get('/', function () {
-	return view('auth.login');
-});
-Route::get('/', function () {
 	if( Auth::check() ){
 		return redirect(url('setlocation'));
 	}
