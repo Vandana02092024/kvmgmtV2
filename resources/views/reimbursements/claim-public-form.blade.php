@@ -49,6 +49,15 @@
                                 @include('reimbursements.claim-public-choice', ['field'=>'original_claim_check', 'label'=>'Do you have your original Claim check?', 'options'=>['1'=>'Yes', '0'=>'No'], 'required'=>true])
                                 @include('reimbursements.claim-public-choice', ['field'=>'item', 'label'=>'Item was?', 'options'=>['1'=>'Dry Cleaned', '0'=>'Laundered', '2'=>'Alterations', '3'=>'Household'], 'locked'=>$handoff])
                                 @include('reimbursements.claim-public-choice', ['field'=>'compensation', 'label'=>'Compensation', 'options'=>['1'=>'Store Credit', '0'=>'Check', '2'=>'Split', '3'=>'Cash'], 'locked'=>$handoff, 'required'=>!$handoff])
+                                <div class="kv-claim-grid-field form-group">
+                                    <label for="claim_status">Claim Status <span aria-hidden="true">*</span></label>
+                                    <select id="claim_status" name="claim_status" class="form-control" required>
+                                        <option value="">Select claim status</option>
+                                        @foreach(array_keys(\App\Services\Claims\ClaimHandoff::CUSTOMER_STATUSES) as $claimStatus)
+                                            <option value="{{ $claimStatus }}" @selected(old('claim_status') === $claimStatus)>{{ $claimStatus }}</option>
+                                        @endforeach
+                                    </select>
+                                </div>
                                 @if(!$handoff || !empty($prefill['claim_detail']))
                                     <div class="kv-claim-grid-field kv-claim-grid-wide form-group" id="claimDetail" @if(!$handoff) hidden @endif><label for="claim_detail">Original Claim Check #</label><input class="form-control" id="claim_detail" name="claim_detail" maxlength="255" value="{{ $claimValue('claim_detail') }}" @disabled($handoff)></div>
                                 @endif

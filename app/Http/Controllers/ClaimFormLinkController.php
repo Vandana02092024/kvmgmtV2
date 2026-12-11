@@ -109,7 +109,7 @@ class ClaimFormLinkController extends Controller
     {
         $input = $request->only(['claim_check', 'claim_check_date', 'special_claim_check', 'original_claim_check', 'claim_detail',
             'compensation', 'item', 'first_name', 'last_name', 'address', 'city', 'state', 'zip_code', 'telephone_number',
-            'proof_purchase', 'claim_type', 'damaged_desc', 'receipts_attached', 'acknowledged', 'agreement', 'email_address']);
+            'proof_purchase', 'claim_type', 'damaged_desc', 'receipts_attached', 'acknowledged', 'agreement', 'email_address', 'claim_status']);
         foreach ($input as $key => $value) if (!is_scalar($value)) unset($input[$key]);
         if (is_array($request->input('items'))) {
             $input['items'] = [];

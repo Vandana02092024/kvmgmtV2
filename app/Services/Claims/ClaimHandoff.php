@@ -5,16 +5,28 @@ namespace App\Services\Claims;
 use DateTimeImmutable;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\Validator;
+use Illuminate\Validation\Rule;
 
 class ClaimHandoff
 {
+    public const CUSTOMER_STATUSES = [
+        'Filed' => 'Approved Pending',
+        'Processed' => 'Payment Pending',
+        'Paid' => 'Paid',
+    ];
+
     public const CUSTOMER_FIELDS = [
         'original_claim_check', 'address', 'city', 'state', 'zip_code',
         'email_address', 'telephone_number', 'receipts_attached', 'proof_purchase',
-        'agreement', 'acknowledged',
+        'agreement', 'acknowledged', 'claim_status',
     ];
 
     public const CUSTOMER_ITEM_FIELDS = ['material', 'color', 'date_purchase', 'purchase_location', 'amount_paid'];
+
+    public static function customerStatusRules(): array
+    {
+        return ['required', 'string', Rule::in(array_keys(self::CUSTOMER_STATUSES))];
+    }
 
     public static function prepare(array $input): array
     {
@@ -101,6 +113,7 @@ class ClaimHandoff
     public static function customerSubmission(array $input, array $prefill): array
     {
         $rules = [
+            'claim_status' => self::customerStatusRules(),
             'original_claim_check' => 'required|in:0,1',
             'address' => 'required|string|max:2000',
             'city' => 'required|string|max:50',

@@ -92,6 +92,7 @@ class ClaimFormLinkService
     public function validate(array $input, $email)
     {
         return Validator::make($input, [
+            'claim_status' => ClaimHandoff::customerStatusRules(),
             'email_address' => ['required', 'string', Rule::in([$email])],
             'claim_check' => 'nullable|string|max:50',
             'claim_check_date' => 'nullable|date_format:Y-m-d|before_or_equal:today',
@@ -128,8 +129,7 @@ class ClaimFormLinkService
                 : ClaimHandoff::customerSubmission($input, $prefill);
             $totalCents = 0;
             foreach ($data['items'] as $item) $totalCents += $this->cents($item['amount_paid']);
-            // Every legacy non-null field gets a deliberate default. Public
-            // input never supplies store, staff, IDs, status or payment fields.
+            // Store, staff, IDs and payment fields are controlled by the system.
             $record = array_fill_keys((new Reimbursement)->getFillable(), '');
             foreach (['claim_check', 'special_claim_check', 'first_name', 'last_name', 'address', 'city', 'state',
                 'zip_code', 'telephone_number', 'original_claim_check', 'claim_detail', 'compensation', 'item',
@@ -144,9 +144,7 @@ class ClaimFormLinkService
             $record['report_id'] = $prefill['report_id'] ?? 0;
             $record['total_desc'] = $this->decimal($totalCents);
             $record['proof_purchase'] = $this->decimal($this->cents($data['proof_purchase']));
-            $record['status'] = $context['sender']->role !== 'Owner' &&
-                $this->cents($data['proof_purchase']) > (int) round((float) $context['sender']->claim * 100)
-                ? 'Approved Pending' : 'Pending';
+            $record['status'] = ClaimHandoff::CUSTOMER_STATUSES[$data['claim_status']];
             $claim = Reimbursement::create($record);
             foreach ($data['items'] as $item) {
                 Reimbursement_describe_item::create([
