@@ -15,10 +15,6 @@
 .amcharts-chart-div a {
     display: none!important;
     }
-#chartdiv {
-    width: 100%;
-    height: 100%;
-}
  td.details-control {
     background: url('img/details_open.png') no-repeat center center;
     cursor: pointer;
@@ -51,7 +47,7 @@ table.dataTable thead .sorting_asc, .sorting_desc, .sorting {
 					<h3 class="heading">
 						<span class="kv-hero-title"><i class="fa fa-bar-chart"></i><span>Reports &amp; Analytics</span></span>
 						<span class="kv-report-actions">
-							<a class="v-btn v-btn-primary kv-report-primary-action" id="print_data" href="{{'#'}}">Print / PDF</a>
+							<a class="v-btn v-btn-primary kv-report-primary-action" id="print_data" href="#" aria-disabled="true">Print / PDF</a>
 							<!-- <a class="v-btn v-btn-primary kv-report-secondary-action" href="{{ url('/dashboard') }}">MENU</a> -->
 						</span>
 					</h3>
@@ -225,11 +221,48 @@ table.dataTable thead .sorting_asc, .sorting_desc, .sorting {
 	.kv-report-filter-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 10px 16px; margin-top: 14px; padding-top: 12px; border-top: 1px solid #e3eaf2; }
 	#report-status { flex: 1 1 180px; margin: 0; font-size: var(--kv-text-body, 14px); color: #425c79; }
 	#report-status[data-state="error"] { color: #9d2525; }
+	#print_data[aria-disabled="true"] { opacity: .65; cursor: not-allowed; }
 	.kv-report-submit { min-height: 38px; padding: 8px 18px; border: 1px solid #193d66; border-radius: 6px; background: #193d66; color: #fff; font-size: var(--kv-text-body, 14px); font-weight: 700; }
 	.kv-report-submit:hover { background: #24537f; }
 	.kv-report-submit:disabled { opacity: .7; cursor: wait; }
 	.kv-report-submit:focus-visible, .kv-report-detail-toggle:focus-visible { outline: 2px solid #2863a5; outline-offset: 2px; }
 	.kv-report-page .widget-header h4 { margin: 0; color: #183653; font-size: calc((17px + var(--kv-text-growth, 0px)) * var(--app-font-scale, 1)); }
+	.kv-report-period-summary { margin-bottom: 14px; }
+	.kv-report-summary-heading { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 6px 12px; margin-bottom: 10px; }
+	.kv-report-summary-heading .stats-row { margin: 0; }
+	.kv-report-flow-link { display: inline-flex; align-items: center; gap: 6px; font-size: var(--kv-text-body, 16px); }
+	.kv-report-overview-row {
+		--report-card-height: clamp(420px, 66vh, 620px);
+		display: flex;
+		flex-wrap: wrap;
+	}
+	.kv-report-overview-row > .col-md-6 {
+		display: flex;
+		min-width: 0;
+	}
+	.kv-report-overview-row::before,
+	.kv-report-overview-row::after { display: none; }
+	.kv-report-overview-card {
+		display: flex;
+		flex-direction: column;
+		width: 100%;
+		height: var(--report-card-height);
+		min-width: 0;
+	}
+	.kv-report-overview-card > .widget-content {
+		display: flex;
+		flex: 1 1 auto;
+		flex-direction: column;
+		min-height: 0;
+		min-width: 0;
+	}
+	.kv-report-overview-card #chartdiv,
+	.kv-report-overview-card #report_data { flex: 1 1 0; min-height: 0; min-width: 0; }
+	.kv-report-overview-card #chartdiv { width: 100%; }
+	.kv-report-overview-card #report_data { overflow: auto; }
+	@media (max-width: 991px) {
+		.kv-report-overview-row > .col-md-6 { width: 100%; }
+	}
 	.kv-report-table-scroll, .kv-report-page #report_data { overflow-x: auto; }
 	.kv-report-page #current_date { min-width: 405px; margin: 0; }
 	.kv-report-table td, .kv-report-table th, .kv-report-detail-table td, .kv-report-detail-table th { white-space: nowrap; }
@@ -239,46 +272,170 @@ table.dataTable thead .sorting_asc, .sorting_desc, .sorting {
 	.ui-datepicker { z-index: 1201 !important; }
 	#chartdiv-pre {width: 100%; height: 300px;}
 	#chartdiv-month {width: 100%;height: 300px;}
-	#linechart-test1 {width: 100%; height: 300px;}
-	#linechart-test2 {width: 100%; height: 300px;}
-	.chart-icon .fa-line-chart:before {background-color: transparent;};
+	#linechart-test1,
+	#linechart-test2 {width: 100%; height: 340px;}
+	.chart-icon .fa-line-chart:before {background-color: transparent;}
 </style>
 
-		<div class="row">
-			<div class="col-md-12">
-				<div class="widget">
-					<div class="widget-header" style="padding-bottom: 0">
+		<section class="kv-report-period-summary" aria-label="Weekly and monthly totals">
+			<div class="row">
+				<div class="col-xs-12 kv-report-summary-heading">
+					<h4 class="stats-row">Last Week - Total Amount</h4>
+					<a href="#myModal" class="kv-report-flow-link chart-icon" aria-label="View weekly and monthly flow charts" data-toggle="modal" data-target="#myModal">
+						Flow Chart <i class="fa fa-line-chart" aria-hidden="true"></i>
+					</a>
+				</div>
+			</div>
+			<div class="row">
+				@foreach($preWeek as $key3=>$val3)
+				<div class="col-xs-6 col-sm-3">
+					<div class="stats">
+						<h4>Sales</h4>
+						<p>${{$val3->sale_sales}}</p>
+					</div>
+				</div>
+
+				<div class="col-xs-6 col-sm-3">
+					<div class="stats">
+						<h4>Discounts</h4>
+						<p>${{$val3->dis_sales}}</p>
+					</div>
+				</div>
+				<div class="col-xs-6 col-sm-3">
+					<div class="stats">
+						<h4>Adjustment</h4>
+						<p>${{$val3->adj_sales}}</p>
+					</div>
+				</div>
+				<div class="col-xs-6 col-sm-3">
+					<div class="stats">
+						<h4>Receipts</h4>
+						<p>${{$val3->rec_sales}}</p>
+					</div>
+				</div>
+					@endforeach
+			</div>
+			<div class="row">
+				<div class="col-md-12">
+					<h4 class="stats-row">Last Month - Total Amount</h4>
+				</div>
+			</div>
+			<div class="row">
+				@foreach($preMonth as $key4=>$val4)
+				<div class="col-xs-6 col-sm-3">
+					<div class="stats">
+						<h4>Sales</h4>
+						<p>${{$val4->sale_sales}}</p>
+					</div>
+				</div>
+				<div class="col-xs-6 col-sm-3">
+					<div class="stats">
+						<h4>Discounts</h4>
+						<p>${{$val4->dis_sales}}</p>
+					</div>
+				</div>
+				<div class="col-xs-6 col-sm-3">
+					<div class="stats">
+						<h4>Adjustment</h4>
+						<p>${{$val4->adj_sales}}</p>
+					</div>
+				</div>
+				<div class="col-xs-6 col-sm-3">
+					<div class="stats">
+						<h4>Receipts</h4>
+						<p>${{$val4->rec_sales}}</p>
+					</div>
+				</div>
+				@endforeach
+			</div>
+			<div class="modal fade kv-report-flow-modal" id="myModal" role="dialog" aria-labelledby="report-flow-title">
+				<div class="modal-dialog modal-lg">
+					<div class="modal-content">
+						<div class="modal-header">
+							<button type="button" class="close" data-dismiss="modal">&times;</button>
+							<h4 class="modal-title" id="report-flow-title">Monthly and weekly flow charts</h4>
+							<span style="font-size: var(--kv-text-body, 16px);">{{ $locationName }}</span>
+						</div>
+						<div class="modal-body">
+							<div class="container-fluid">
+								<div class="row">
+									<div class="col-md-6">
+										<h4>Last Week - Total Amount</h4>
+										<div id="chartdiv-pre" style="width: 100%"></div>
+									</div>
+									<div class="col-md-6">
+										<h4>Last Month - Total Amount</h4>
+										<div id="chartdiv-month"  style="width: 100%"></div>
+									</div>
+								</div>
+							</div>
+						</div>
+						<div class="modal-footer">
+							<button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+						</div>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<div class="row kv-report-overview-row">
+			<div class="col-md-6">
+				<div class="widget kv-report-overview-card">
+					<div class="widget-header">
 						<h4 id="report-overview-title">Amounts by category and location</h4>
 					</div>
 					<div class="widget-content"  style=" padding: 0;">
-						<div id="chartdiv" style="height:300px;width: 100%;"></div>
+						<div id="chartdiv"></div>
 					</div>
-					<div class="widget-footer">
-
+				</div>
+			</div>
+			<div class="col-md-6">
+				<div class="widget kv-report-overview-card">
+					<div class="widget-header"><h4 id="report-results-title">Report results</h4></div>
+					<div class="widget-content">
+						<p class="text-muted">Each row shows sales totals by location. Expand a row for the category breakdown.</p>
+						<div class="responsive-table" id="report_data" tabindex="0" role="region" aria-labelledby="report-results-title"><p class="kv-report-empty">Select filters to view results.</p></div>
 					</div>
 				</div>
 			</div>
 		</div>
 		<div class="row">
-      <div class="col-md-12">
-        <div class="widget">
-          <div class="widget-header"><h4>Report results</h4></div>
-          <div class="widget-content">
-            <p class="text-muted">Each row shows sales totals by location. Expand a row for the category breakdown.</p>
-            <div class="responsive-table" id="report_data"><p class="kv-report-empty">Select filters to view results.</p></div>
-          </div>
-        </div>
-      </div>
+			<div class="col-md-6" id="report-sales-amounts">
+
+				<div class="widget">
+					<div class="widget-header">
+						<h4>Sales amount by location</h4>
+					</div>
+					<div class="widget-content">
+						<div id="linechart-test1">	</div>
+					</div>
+				</div>
+
+
+
+
+			</div>
+
+			<div class="col-md-6" id="report-sales-units">
+				<div class="widget">
+					<div class="widget-header">
+				<h4>Sales units by location</h4>
+				</div>
+				<div class="widget-content">
+						<div id="linechart-test2"></div>
+					</div>
+				</div>
+			</div>
 		</div>
 		<div class="row">
-			<div class="col-md-6">
+			<div class="col-xs-12 col-md-6">
 				<div class="widget">
 					<div class="widget-header" style="padding-bottom: 10px;">
-						<h4 class="">Current Reporting Data - <span style="font-size: var(--kv-text-body, 16px);">{{ $locationName }}</span>
+						<h4 id="current-reporting-title">Current Reporting Data - <span style="font-size: var(--kv-text-body, 16px);">{{ $locationName }}</span>
 						</h4>
 					</div>
 					<div class="widget-content"  style=" padding: 0;">
-						<div class="kv-report-table-scroll">
+						<div class="kv-report-table-scroll" tabindex="0" role="region" aria-labelledby="current-reporting-title">
 							<table id="current_date" class="table display nowrap" style="width:100%; border: 1px solid #fff;">
 
 								@foreach($currentData as $key=>$val)
@@ -331,137 +488,6 @@ table.dataTable thead .sorting_asc, .sorting_desc, .sorting {
 					<div class="widget-footer">
 					</div>
 				</div>
-			</div>
-			<div class="col-md-6">
-				<div class="row">
-					<div class="col-md-12">
-						<h4 class="stats-row" style="float: left;">Last Week - Total Amount</h4>
-						<div style="float: right; font-size: calc((22px + var(--kv-text-growth, 0px)) * var(--app-font-scale, 1));">
-						<span style="font-size: var(--kv-text-body, 16px);">Flow Chart - </span><a href="#myModal" class="chart-icon" aria-label="View weekly and monthly flow charts" data-toggle="modal" data-target="#myModal"><i class="fa fa-line-chart" aria-hidden="true"></i></a>
-						</div>
-					</div>
-				</div>
-				<div class="row">
-					@foreach($preWeek as $key3=>$val3)
-					<div class="col-md-3">
-						<div class="stats">
-							<h4>Sales</h4>
-							<p>${{$val3->sale_sales}}</p>
-						</div>
-					</div>
-
-					<div class="col-md-3">
-						<div class="stats">
-							<h4>Discounts</h4>
-							<p>${{$val3->dis_sales}}</p>
-						</div>
-					</div>
-					<div class="col-md-3">
-						<div class="stats">
-							<h4>Adjustment</h4>
-							<p>${{$val3->adj_sales}}</p>
-						</div>
-					</div>
-					<div class="col-md-3">
-						<div class="stats">
-							<h4>Receipts</h4>
-							<p>${{$val3->rec_sales}}</p>
-						</div>
-					</div>
-						@endforeach
-				</div>
-				<div class="row">
-					<div class="col-md-12">
-						<h4 class="stats-row">Last Month - Total Amount</h4>
-					</div>
-				</div>
-				<div class="row">
-					@foreach($preMonth as $key4=>$val4)
-					<div class="col-md-3">
-						<div class="stats">
-							<h4>Sales</h4>
-							<p>${{$val4->sale_sales}}</p>
-						</div>
-					</div>
-					<div class="col-md-3">
-						<div class="stats">
-							<h4>Discounts</h4>
-							<p>${{$val4->dis_sales}}</p>
-						</div>
-					</div>
-					<div class="col-md-3">
-						<div class="stats">
-							<h4>Adjustment</h4>
-							<p>${{$val4->adj_sales}}</p>
-						</div>
-					</div>
-					<div class="col-md-3">
-						<div class="stats">
-							<h4>Receipts</h4>
-							<p>${{$val4->rec_sales}}</p>
-						</div>
-					</div>
-					@endforeach
-				</div>
-				<div>
-				<!-- <a href="#" data-toggle="modal" data-target="#myModal"><i class="fa fa-line-chart" aria-hidden="true"></i></a> -->
-				<div class="modal fade kv-report-flow-modal" id="myModal" role="dialog" aria-labelledby="report-flow-title">
-    				<div class="modal-dialog modal-lg">
-    					 <div class="modal-content">
-    					 	<div class="modal-header">
-					          <button type="button" class="close" data-dismiss="modal">&times;</button>
-					          <h4 class="modal-title" id="report-flow-title">Monthly and weekly flow charts</h4>
-					          <span style="font-size: var(--kv-text-body, 16px);">{{ $locationName }}</span>
-					        </div>
-					        <div class="modal-body">
-					        	<div class="container-fluid">
-					        		<div class="row">
-					        			<div class="col-md-6">
-							        		<h4>Last Week - Total Amount</h4>
-							        		<div id="chartdiv-pre" style="width: 100%"></div>
-					        			</div>
-					        			<div class="col-md-6">
-							        		<h4>Last Month - Total Amount</h4>
-							        		<div id="chartdiv-month"  style="width: 100%"></div>
-					        			</div>
-					        		</div>
-					        	</div>
-					        </div>
-					         <div class="modal-footer">
-					          <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
-					        </div>
-    					 </div>
-    				</div>
-    			</div>
-			</div>
-			</div>
-		</div>
-		<div class="row">
-			<div class="col-md-6">
-
-				<div class="widget">
-					<div class="widget-header">
-						<h4>Sales amount by location</h4>
-					</div>
-					<div class="widget-content">
-						<div id="linechart-test1">	</div>
-					</div>
-				</div>
-
-
-
-
-			</div>
-
-			<div class="col-md-6">
-				<div class="widget">
-					<div class="widget-header">
-				<h4>Sales units by location</h4>
-				</div>
-				<div class="widget-content">
-						<div id="linechart-test2"></div>
-					</div>
-
 			</div>
 		</div>
 	</div>
@@ -630,10 +656,14 @@ var monthlyChart = AmCharts.makeChart("chartdiv-month", {
 });
 function chart(graphdata,graphs,sign) {
     return AmCharts.makeChart("chartdiv", {
-    "fontSize": 14,
+    "fontSize": 12,
 		"legend": {
 	    "useGraphSettings": true,
-	    "position": "top"
+	    "position": "top",
+        "fontSize": 11,
+        "markerSize": 10,
+        "horizontalGap": 10,
+        "equalWidths": false
 		  },
 		  "type": "serial",
 		     "theme": "light",
@@ -735,6 +765,9 @@ function chartUnit(result2,graphUnit2) {
             "parseDates": false,
             "dashLength": 1,
             "minorGridEnabled": true,
+            "labelRotation": 60,
+            "fontSize": 13,
+            "minHorizontalGap": 28,
             "position": "bottom"
         },
         exportConfig:{

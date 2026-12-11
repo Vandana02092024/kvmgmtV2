@@ -35,7 +35,11 @@
     stores.forEach(function (store) { columns.push({data:'location_' + store.id, defaultContent:'—', render:safeText}); });
     var table = tableElement.DataTable({
         data:rows, columns:columns, scrollX:true, order:[[1,'desc']],
-        language:{emptyTable:'No results for these filters.', zeroRecords:'No matching rows.'}
+        language:{emptyTable:'No results for these filters.', zeroRecords:'No matching rows.'},
+        initComplete:function () {
+            $(this.api().table().container()).find('.dataTables_scrollBody')
+                .attr({tabindex:'0', role:'region', 'aria-label':'Scroll to more report columns'});
+        }
     });
     tableElement.on('click', '.kv-report-detail-toggle', function () {
         var button = $(this), row = table.row(button.closest('tr'));

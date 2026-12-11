@@ -116,7 +116,7 @@
 
 @php $brandLogo = $brandCompany?->logoUrl(); @endphp
 <header class="kv-topbar">
-    <div class="kv-topbar-inner">
+    <div class="kv-topbar-inner header-box">
         <a class="kv-brand" href="{{ url('/dashboard') }}">
             @if($brandLogo)
                 <span class="kv-brand-mark kv-brand-mark-company"><img src="{{ $brandLogo }}" alt=""></span>
@@ -188,7 +188,7 @@
 
 @if(!$companyOverview || in_array(Auth::user()->role, ['Owner', 'Admin']))
 <nav class="kv-tabbar" aria-label="Main navigation">
-    <div class="kv-tabbar-inner">
+    <div class="kv-tabbar-inner header-box">
         <div class="kv-tab-links">
         @if($showCompanySettingsTabs)
             <a class="kv-tab kv-tab-dashboard {{ $currentSection == 'dashboard' ? 'is-active' : '' }}" href="{{ url('/dashboard') }}">

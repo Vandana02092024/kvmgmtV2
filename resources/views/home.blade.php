@@ -14,7 +14,7 @@
 @endphp
 
 <section id="dashboard-page" class="wrap kv-dashboard">
-    <div class="container">
+    <div class="container-fluid">
         <div class="kv-dashboard-context">
             <div class="kv-store-identity">
                 <span class="kv-store-badge">{{ $dashboardStoreBadge }}</span>

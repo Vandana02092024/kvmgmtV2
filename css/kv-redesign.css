@@ -4384,7 +4384,7 @@ body .main-content .kv-page-hero.kv-claims-hero h3.heading>a.v-btn.kv-claim-prim
 }
 
 .kv-weekly-ledger .quick-info li {
-    color: #f4c531;
+    color: #f4c531!important;
     font-size: var(--kv-text-caption, 11px);
     font-weight: 700;
 }
@@ -6399,11 +6399,6 @@ body {
     border: 1px solid #d7e0eb;
     border-radius: 6px;
     background: #fff;
-}
-
-.kv-section-reportingsection #chartdiv {
-    min-height: 360px !important;
-    height: min(58vh, 620px) !important;
 }
 
 .kv-section-reportingsection .multiselect-container {
@@ -8662,4 +8657,13 @@ body {
         border-left: 0;
         padding-left: 0;
     }
+}
+
+.kv-topbar-inner.header-box,
+.kv-tabbar-inner.header-box{
+    width: 100%!important;
+    max-width: 100% !important;
+    padding-left: 15px!important;
+    padding-right: 15px!important;
+    margin: 0!important;
 }

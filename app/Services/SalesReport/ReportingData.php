@@ -57,9 +57,14 @@ class ReportingData
             throw ValidationException::withMessages(['location' => 'Select locations assigned to your account.']);
         }
 
+        $mode = (int) $filters['sortBy1'];
         $catalog = $this->categories();
         $ids = $departments = $categoryTotals = $periods = $locationTotals = [];
         foreach (self::GROUPS as $key => [, $label]) {
+            if ($mode === 2 && $key !== 'sale') {
+                $departments[$label] = [];
+                continue;
+            }
             $ids[$key] = $catalog[$key]->only(explode(',', $filters[$key]))->keys()->all();
             $departments[$label] = $catalog[$key]->only($ids[$key])->all();
         }
@@ -67,7 +72,16 @@ class ReportingData
         $groups = array_filter($ids);
         $daily = !$groups ? [] : DB::table('salesections')->whereIn('location_id', $locationIds)
             ->whereBetween('dataDate', [$start, $end])
-            ->where(fn ($query) => $query->where('amount', '<>', '')->orWhere('unit', '<>', ''))
+            ->where(function ($query) use ($mode) {
+                if ($mode === 2) {
+                    $query->whereRaw('LENGTH(TRIM(unit)) > 0');
+                    return;
+                }
+                $query->whereRaw('LENGTH(TRIM(amount)) > 0');
+                if ($mode === 0) {
+                    $query->orWhere(fn ($sale) => $sale->where('nameDep', 'sale')->whereRaw('LENGTH(TRIM(unit)) > 0'));
+                }
+            })
             ->where(function ($query) use ($groups) {
                 foreach ($groups as $group => $selected) {
                     $query->orWhere(fn ($field) => $field->where('nameDep', $group)->whereIn('nameId', $selected));
@@ -99,7 +113,6 @@ class ReportingData
         }
 
         $rows = $trend = $unitRows = $overview = $graphs = $trendGraphs = [];
-        $mode = (int) $filters['sortBy1'];
         ksort($periods);
         foreach ($periods as $date => $period) {
             $label = match ((int) $filters['sortBy']) {
@@ -131,9 +144,9 @@ class ReportingData
             foreach ($emptyStores as $store => $zero) $point['location_' . $store] = round($values[$store] ?? 0, 2);
             $unitRows[] = $point;
         }
-        if ($daily && count($daily)) {
+        if ($locationTotals) {
             foreach (self::GROUPS as $group => [, $label]) {
-                if (!isset($locationTotals[$group]) || ($mode === 2 && $group !== 'sale')) continue;
+                if (!isset($locationTotals[$group])) continue;
                 $point = ['department' => $label];
                 foreach ($emptyStores as $store => $zero) {
                     $totals = $locationTotals[$group][$store] ?? [0, 0];
@@ -150,8 +163,8 @@ class ReportingData
 
         return ['allLocations' => $stores, 'departmentArr' => array_keys($departments), 'reportRows' => array_reverse($rows),
             'charts' => ['overview' => ['graph_data' => $overview, 'graphs' => $graphs],
-                'sales' => ['result' => isset($locationTotals['sale']) ? $trend : [], 'graphline' => $trendGraphs],
-                'units' => ['result' => $unitRows, 'graphUnit' => $trendGraphs]]] + $departments;
+                'sales' => ['result' => $mode !== 2 && isset($locationTotals['sale']) ? $trend : [], 'graphline' => $trendGraphs],
+                'units' => ['result' => $mode !== 1 ? $unitRows : [], 'graphUnit' => $trendGraphs]]] + $departments;
     }
 
     private function display($amount, $units, int $mode, bool $sale): string

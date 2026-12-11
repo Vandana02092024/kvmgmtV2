@@ -3,8 +3,47 @@
 @section('content')
 <style>
 .kv-report-print { padding: 16px; }
+.kv-report-print .report-print-header { position: static; width: auto; z-index: auto; }
 .kv-report-print .table th, .kv-report-print .table td { white-space: normal; }
 .kv-report-print .report-breakdown { margin-top: 20px; }
+@media screen {
+    .kv-report-print .report-print-header {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 14px 24px;
+        padding: 16px 20px;
+        border: 1px solid #d8e2ee;
+        border-radius: 12px;
+        background: #fff;
+    }
+    .kv-report-print .report-print-header h2 { margin: 0 0 4px; color: #183653; }
+    .kv-report-print .report-print-header p { margin: 0; color: #425c79; }
+    .kv-report-print .report-print-actions {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: flex-end;
+        gap: 8px;
+        margin-inline-start: auto;
+    }
+    .kv-report-print .report-print-actions .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 7px;
+        min-height: 38px;
+        padding: 7px 12px;
+        border-radius: 7px;
+        font-size: var(--kv-text-body, 14px);
+        font-weight: 700;
+    }
+    .kv-report-print .report-print-actions .btn:focus-visible {
+        outline: 2px solid #2863a5;
+        outline-offset: 2px;
+    }
+}
 @media print {
     body * { visibility: hidden; }
     .kv-report-print, .kv-report-print * { visibility: visible; }
@@ -15,12 +54,16 @@
 }
 </style>
 <section class="kv-report-print">
-    <div class="report-print-actions">
-        <a class="btn btn-default" href="{{ route('reportingsection.index') }}">Back to reports</a>
-        <button class="btn btn-primary" type="button" onclick="window.print()">Print / Save as PDF</button>
-    </div>
-    <h2>Sales report</h2>
-    <p>{{ $start }} to {{ $end }}</p>
+    <header class="report-print-header">
+        <div>
+            <h2>Sales report</h2>
+            <p>{{ $start }} to {{ $end }}</p>
+        </div>
+        <div class="report-print-actions">
+            <a class="btn btn-default" href="{{ route('reportingsection.index') }}"><i class="fa fa-arrow-left" aria-hidden="true"></i> BACK TO REPORTS</a>
+            <button class="btn btn-primary" type="button" onclick="window.print()"><i class="fa fa-print" aria-hidden="true"></i> PRINT / SAVE AS PDF</button>
+        </div>
+    </header>
     @forelse($reportRows as $row)
         <section class="report-breakdown">
             <h3>{{ $row['sortBy'] }}</h3>

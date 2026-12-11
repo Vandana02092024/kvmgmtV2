@@ -8,8 +8,10 @@
         var base = form.data('baseUrl');
         var button = $('#submit_alert');
         var status = $('#report-status');
+        var printLink = $('#print_data');
         var busy = false;
         var charts = {};
+        var appliedFilters;
 
         function showStatus(message, error) {
             status.attr('data-state', error ? 'error' : 'info').text(message);
@@ -28,19 +30,32 @@
             return ($('#' + id).val() || []).join(',') || '0';
         }
 
+        function filterValues() {
+            return {
+                strDate:$('#weeklyDatePicker').val().trim(), endDate:$('#weeklyDatePicker1').val().trim(),
+                sortBy:$('#sort-by').val(), sortBy1:$('#sort-by1').val(), location:selected('loc'),
+                sale:selected('sales'), dis:selected('discount'), adj:selected('adjustment'), rec:selected('receipt')
+            };
+        }
+
         function readFilters() {
-            var start = $('#weeklyDatePicker').val().trim();
-            var end = $('#weeklyDatePicker1').val().trim();
-            var startKey = dateKey(start), endKey = dateKey(end);
-            var sortBy = $('#sort-by').val(), sortBy1 = $('#sort-by1').val();
-            var location = selected('loc');
+            var filters = filterValues();
+            var startKey = dateKey(filters.strDate), endKey = dateKey(filters.endDate);
             if (!startKey || !endKey) throw new Error('Enter valid start and end dates in MM-DD-YYYY format.');
             if (startKey > endKey) throw new Error('Start Date must be on or before End Date.');
-            if (sortBy === '' || sortBy1 === '') throw new Error('Select a Sort By and Data By option.');
-            if (location === '0') throw new Error('Select at least one location.');
-            return {strDate:start, endDate:end, sortBy:sortBy, sortBy1:sortBy1, location:location,
-                sale:selected('sales'), dis:selected('discount'), adj:selected('adjustment'), rec:selected('receipt'),
-                _token:form.find('[name="_token"]').val()};
+            if (!['0', '1', '2', '3'].includes(filters.sortBy) || !['0', '1', '2'].includes(filters.sortBy1)) {
+                throw new Error('Select a Sort By and Data By option.');
+            }
+            if (filters.location === '0') throw new Error('Select at least one location.');
+            return filters;
+        }
+
+        function printReady() {
+            return !busy && appliedFilters && JSON.stringify(filterValues()) === JSON.stringify(appliedFilters);
+        }
+
+        function updatePrintLink() {
+            printLink.attr('aria-disabled', printReady() ? 'false' : 'true');
         }
 
         function clearPanel(panel) {
@@ -78,16 +93,18 @@
             var failures = 0;
             busy = true;
             button.prop('disabled', true).text('Applying…');
+            updatePrintLink();
             form.attr('aria-busy', 'true');
             showStatus('Updating report…', false);
 
-            panels.forEach(function (panel) { panelMessage(panel, 'Loading report data…'); });
-            $.ajax({url:base + '/viewReportingData', method:'POST', dataType:'json', data:filters, timeout:45000, global:false})
+            if (!appliedFilters) panels.forEach(function (panel) { panelMessage(panel, 'Loading report data…'); });
+            var requestData = Object.assign({_token:form.find('[name="_token"]').val()}, filters);
+            $.ajax({url:base + '/viewReportingData', method:'POST', dataType:'json', data:requestData, timeout:45000, global:false})
                     .done(function (response) {
                         if (!response || typeof response.table !== 'string' || !response.charts) {
-                            failures++;
-                            panels.forEach(function (panel) { panelMessage(panel, 'The report response could not be read. Apply filters to retry.'); });
-                            showStatus('The report response could not be read.', true);
+                            if (!appliedFilters) panels.forEach(function (panel) { panelMessage(panel, 'Report unavailable.'); });
+                            showStatus('The report response could not be read. Apply filters to retry.' +
+                                (appliedFilters ? ' Previous results are still displayed.' : ''), true);
                             return;
                         }
                         function renderPanel(panel, render) {
@@ -96,45 +113,65 @@
                                 panelMessage(panel, 'Could not display this section. Apply filters to retry.');
                             }
                         }
-                        renderPanel('report_data', function () { $('#report_data').html(response.table); });
+                        renderPanel('report_data', function () {
+                            clearPanel('report_data');
+                            $('#report_data').html(response.table);
+                        });
                         var overview = response.charts.overview, sales = response.charts.sales, units = response.charts.units;
-                        $('#report-overview-title').text(filters.sortBy1 === '2' ? 'Sales units by location' : 'Amounts by category and location');
+                        var showAmounts = filters.sortBy1 !== '2';
+                        var showUnits = filters.sortBy1 !== '1';
+                        $('#report-sales-amounts').toggleClass('hidden', !showAmounts);
+                        $('#report-sales-units').toggleClass('hidden', !showUnits);
+                        $('#report-overview-title').text(showAmounts ? 'Amounts by category and location' : 'Sales units by location');
                         renderPanel('chartdiv', function () {
-                            draw('chartdiv', overview.graph_data, function () { return window.chart(overview.graph_data, overview.graphs, filters.sortBy1 === '2' ? '' : '$'); });
+                            draw('chartdiv', overview.graph_data, function () { return window.chart(overview.graph_data, overview.graphs, showAmounts ? '$' : ''); });
                         });
                         renderPanel('linechart-test1', function () {
-                            draw('linechart-test1', sales.result, function () { return window.chartline(sales.result, sales.graphline); });
+                            if (showAmounts) draw('linechart-test1', sales.result, function () { return window.chartline(sales.result, sales.graphline); });
+                            else clearPanel('linechart-test1');
                         });
                         renderPanel('linechart-test2', function () {
-                            draw('linechart-test2', units.result, function () { return window.chartUnit(units.result, units.graphUnit); });
+                            if (showUnits) draw('linechart-test2', units.result, function () { return window.chartUnit(units.result, units.graphUnit); });
+                            else clearPanel('linechart-test2');
                         });
-                        showStatus(failures ? 'Some report sections could not display. Apply filters to retry.'
-                            : response.count ? 'Showing ' + response.count + ' reporting periods · ' + filters.strDate + ' to ' + filters.endDate
-                            : 'No records match these filters. Try another date range or location.', failures > 0);
+                        appliedFilters = filters;
+                        var message = failures ? 'Some report sections could not display. Apply filters to retry.'
+                            : response.count ? 'Showing ' + response.count + (response.count === 1 ? ' reporting period' : ' reporting periods') + ' · ' + filters.strDate + ' to ' + filters.endDate
+                            : 'No records match these filters.';
+                        if (JSON.stringify(filterValues()) !== JSON.stringify(filters)) message += ' Apply your changes to update the report.';
+                        showStatus(message, failures > 0);
                     })
                     .fail(function (xhr) {
                         var errors = xhr.responseJSON && xhr.responseJSON.errors;
                         var message = errors ? Object.values(errors)[0][0] : 'Could not load the report. Apply filters to retry.';
-                        panels.forEach(function (panel) { panelMessage(panel, 'Report unavailable.'); });
-                        showStatus(message, true);
+                        if (!appliedFilters) panels.forEach(function (panel) { panelMessage(panel, 'Report unavailable.'); });
+                        showStatus(message + (appliedFilters ? ' Previous results are still displayed.' : ''), true);
                     })
                     .always(function () {
                         busy = false;
                         button.prop('disabled', false).text('Apply filters');
                         form.removeAttr('aria-busy');
+                        updatePrintLink();
                     });
         }
 
         form.on('submit', function (event) { event.preventDefault(); loadReport(); });
+        form.on('input change', 'select, #weeklyDatePicker, #weeklyDatePicker1', function () {
+            updatePrintLink();
+            if (!busy) {
+                showStatus(printReady() ? 'Showing results for the applied filters.' : 'Apply filters to update the report and Print / PDF.', false);
+            }
+        });
         form.on('keydown', '.multiselect-search', function (event) { if (event.key === 'Enter') event.preventDefault(); });
-        $('#print_data').on('click', function (event) {
+        printLink.on('click', function (event) {
             event.preventDefault();
             if (busy) return;
-            try {
-                var filters = readFilters();
-                var path = ['strDate','endDate','sortBy','sortBy1','location','sale','dis','adj','rec'].map(function (key) { return encodeURIComponent(filters[key]); });
-                window.location.assign(base + '/reportingsections/printReportData/' + path.join('/'));
-            } catch (error) { showStatus(error.message, true); }
+            if (!printReady()) {
+                showStatus('Apply filters before opening Print / PDF.', true);
+                return;
+            }
+            var path = Object.values(appliedFilters).map(encodeURIComponent);
+            window.location.assign(base + '/reportingsections/printReportData/' + path.join('/'));
         });
         loadReport();
     });

@@ -220,7 +220,7 @@ $dates = getDatesFromRange($sDate, $eDate);
       cursor: pointer;
    }
 </style>
-<section id="dashboard-page" class="wrap kv-weekly-ledger">
+<!-- <section id="dashboard-page" class="wrap kv-weekly-ledger">
    <div class="container-fluid">
       @if(Session::has('message'))
       <div class="alert alert-success">
@@ -229,12 +229,13 @@ $dates = getDatesFromRange($sDate, $eDate);
       @endif
       @if($errors->any())
       <div class="alert alert-danger">{{ $errors->first() }}</div>
-      @endif
-      <section id="dashboard-page" class="wrap kv-weekly-ledger">
-         <div class="container-fluid">
+      @endif -->
+      <section id="dashboard-page" class="wrap">
+         <div class="container-fluid kv-weekly-ledger">
             <div class="row">
                <div class="col-sm-12">
-                  <div class="page-heading inline" style="margin-bottom:0;margin-top: 0">
+                  <div class="page-heading">
+                     <div class="inline" style="margin-bottom:0;margin-top: 0">
                      <h3 class="heading text-left" style="font-size: calc((20px + var(--kv-text-growth, 0px)) * var(--app-font-scale, 1));"> {{ $entity }} <!-- {{ session()->get('entityName') }} --> Weekly Sales Report ( <span style="margin-left: 0;"> {{ session()->get('locationCode') }} - {{ session()->get('locationName') }}</span>)
                      </h3>
 
@@ -259,6 +260,7 @@ $dates = getDatesFromRange($sDate, $eDate);
                   <a class="v-btn v-btn-primary" href="{{ url('/salesection') }}"><i class="fa fa-arrow-left " style="margin-right: 5px"> </i>BACK</a>
 
                   </ul>
+                  </div>
                </div>
             </div>
             <input type="hidden" id="startDate" value="{{ $startDatestore }}">
@@ -1597,8 +1599,8 @@ $dates = getDatesFromRange($sDate, $eDate);
       <div id="sales-save-error" class="alert alert-danger" role="alert" hidden></div>
    </div>
       </main>
-      </div>
-</section>
+      <!-- </div> -->
+<!-- </section> -->
 @include('salesections.sales-comments')
 <!--
    <div class="modal fade" id="modalDepData" role="dialog">
